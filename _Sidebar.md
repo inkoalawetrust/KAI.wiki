@@ -39,3 +39,4 @@
      - [[Humanoid functions]]
 * [[Guides]]
    - [[Loading the library/Using it in your projects]]
+   - [[Making a simple vehicle NPC]]

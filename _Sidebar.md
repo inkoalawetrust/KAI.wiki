@@ -23,7 +23,12 @@
 * [[Functions]]
   - Base NPC functions
      - [[Virtual functions]]
+        - [[AssessThreatLevel()]]
      - [[AI functions]]
+        - [[KAI_MoveTowards()]]
+        - [[KAI_MoveAway()]]
+        - [[KAI_Wander()]]
+        - [[FindRandomMovePos()]]
      - [[Movement functions]]
      - [[Check functions]]
      - [[Misc & utility functions]]

@@ -8,7 +8,7 @@ These are lists of functions shared by all NPCs, and are part of [[KAI_Actor]]. 
 - [[AI functions]]
 - [[Movement functions]]
 - [[Check functions]]
-- [[Misc & utility functions]]
+- [[Misc and utility functions]]
 
 ## Land vehicle functions
 These are virtual and non-virtual functions shared by all vehicle NPCs. Which is currently the only NPC type implemented in the library.

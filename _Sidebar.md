@@ -31,7 +31,7 @@
         - [[FindRandomMovePos()]]
      - [[Movement functions]]
      - [[Check functions]]
-     - [[Misc & utility functions]]
+     - [[Misc and utility functions]]
   - [[Chase functions]]
   - [[Vehicle functions]]
      - [[Turret functions]]

@@ -1,4 +1,4 @@
-## Table of contents
+## Documentation table of contents
 * [[Home]]
 * [[Features]]
   - [[Mod interoperability]]

@@ -1,17 +1,23 @@
-# Note: The library is still heavily WIP !
+**Note: The library is still heavily WIP !**
 
 Welcome to the KAI wiki, the wikis' purpose is to document the KAI (Koala AI) Library and its' usage, serving as a code reference for classes, methods, and variables.
 
 Aside from code references. The wiki also contains a few guides on tasks like setting up the library, and using it to make custom NPCs with it. (TBD)
 
 
-### NOTE: It is assumed that you have at least a basic understanding of ZScript and/or GZDoom. If you do not, then it is suggested that you read [Agent Ash's ZScript guide](https://jekyllgrim.github.io/ZScript_Basics/) first, before trying to use the KAI or any other ZScript library.
+_**NOTE: It is assumed that you have at least a basic understanding of ZScript and/or GZDoom. If you do not, then it is suggested that you read [Agent Ash's ZScript guide](https://jekyllgrim.github.io/ZScript_Basics/) first, before trying to use the KAI or any other ZScript library.**_
 
 # Classes
-* (TBD)
+The NPC base classes. For a (Mostly) full list of KAI classes, check the sidebar. The whole concept of NPC types and their layout is vaguely modelled after [[VJ Base|https://github.com/DrVrej/VJ-Base]].
+* [[KAI_Actor]]
+   - [[KAI_Creature]]
+      - [[KAI_Humanoid]]
+   - [[KAI_BaseVehicle]]
+      - [[KAI_BaseTurret]]
 
 # Functions
 * (TBD)
 
 # Guides
-* (TBD)
+* [[Loading the library/Using it in your projects]]
+* [[Making a simple vehicle NPC]]

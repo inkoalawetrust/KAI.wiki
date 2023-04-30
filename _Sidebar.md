@@ -1,9 +1,11 @@
+## Table of contents
 * [[Home]]
 * [[Features]]
   - [[Mod interoperability]]
   - [[Threat assessment]]
   - [[Smooth AI movement]]
   - [[Target prediction]]
+  - [[Custom line of fire checks]]
 * [[Classes]]
   - [[KAI_Math]]
   - [[KAI_UniversalFunctions]]

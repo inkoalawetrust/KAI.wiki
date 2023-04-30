@@ -30,7 +30,6 @@
         - [[KAI_Wander()]]
         - [[FindRandomMovePos()]]
      - [[Movement functions]]
-     - [[Check functions]]
      - [[Misc and utility functions]]
   - [[Chase functions]]
   - [[Vehicle functions]]

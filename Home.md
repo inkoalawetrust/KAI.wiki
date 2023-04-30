@@ -1,3 +1,5 @@
+# Note: The library is still heavily WIP !
+
 Welcome to the KAI wiki, the wikis' purpose is to document the KAI (Koala AI) Library and its' usage, serving as a code reference for classes, methods, and variables.
 
 Aside from code references. The wiki also contains a few guides on tasks like setting up the library, and using it to make custom NPCs with it. (TBD)

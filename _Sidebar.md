@@ -25,7 +25,7 @@
      - [[Movement functions]]
      - [[Check functions]]
      - [[Misc & utility functions]]
-  - [[Land vehicle functions]]
+  - [[Vehicle functions]]
      - [[Turret functions]]
   - [[Creature functions]]
      - [[Humanoid functions]]

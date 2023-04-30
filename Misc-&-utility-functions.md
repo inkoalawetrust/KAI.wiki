@@ -1,0 +1,100 @@
+This page covers all the miscellaneous and utility functions included in the [[base NPC class|KAI_Actor]]. Functions that don't really fall under the other categories.
+
+### ValidPositionAt()
+#### Parameters:
+- Offset: The Vector2 offsets relative to the calling actor from which the check should run.
+- TempRadius: The hitbox radius that should be checked at the specified position. Default is 32
+- TempHeight: The hitbox height that should be checked at the specified position. Default is 56.
+#### Return type(s):
+- Returns true if the position at the specified offset is valid, false otherwise.
+#### Function:
+Checks if the specified position relative to the caller is valid (Does not intersect with any level geometry.). A radius and height are also specified, so that you can check if an actor with the specified dimensions would fit in that position.
+#### Example:
+[[This bit of code from the MVPs' Army Truck|https://github.com/inkoalawetrust/Military-Vehicles-Pack/blob/0.3.2/ZScript/Vehicles/Army%20Truck/ArmyTruck.zsc#L331-L349]] uses _ValidPositionAt()_ to check if the truck can deploy marines behind itself, to avoid spawning them inside walls and obstacles.
+```php
+		//The trucks' marine deploying loop.
+		DeployMarines:
+			TNT1 A 0 A_JumpIf (User_MarineAmount <= 0,"See"); //No marines to drop.
+			TNT1 A 0
+			{
+				If (Recursions >= MARINE_RECURSIONS)
+				{
+					DeployTimer = 35;
+					Return ResolveState ("See");
+				}
+				
+				If (!ValidPositionAt( (-128,0) ) ) //If they would be stuck by spawning right behind the truck, then cancel the drop.
+				{
+					Recursions++;
+					Return ResolveState ("See");
+				}
+				
+				Return State (Null);
+			}
+```
+### GetNearestCardinalAngle()
+#### Parameters:
+- SixteenAngles: If the returned angle should snap in 16 increments, for 16-angled sprites.
+#### Return type(s):
+- A normalized angle that matches the nearest sprite angle.
+#### Function:
+This function gets the callers' angle, and returns the [[sprite angle|https://zdoom.org/wiki/Sprite#Angles]] that the callers' angle is the closest to. For example, if the callers' angle is currently 78 degrees, the function will return a 90 degree angle, since that's the closest sprite angle.
+### GetAngleTo()
+#### Parameters:
+- Other: The actor to get the angle too.
+- AngleLimit: The maximum angle that can be returned, if set to 0, it just returns the value of [[AngleTo()|https://zdoom.org/wiki/AngleTo]].
+#### Return type(s):
+- The angle to the _Other_ actor.
+#### Function:
+This function behaves like AngleTo(), with the exception of _AngleLimit_ which if non-zero, will limit the max angle returned, if the angle to the other actor exceeds the limit. Which makes the function act similar to [[A_Face()|https://zdoom.org/wiki/A_Face]] when it has a _max_turn_ property passed. The library only uses this function to limit the turn radius of [[KAI_MoveTowards()]].
+### GetAngleToPos()
+#### Parameters:
+- Position: The Vector3 coordinates to get the angle too.
+- AngleLimit: The maximum angle that can be returned, if set to 0, it just returns the X member of the Vector3 [[SphericalCoords()|https://zdoom.org/wiki/SphericalCoords]] outputs.
+#### Return type(s):
+- The angle to the target position.
+#### Function:
+This function behaves exactly like [[GetAngleTo()|https://github.com/inkoalawetrust/KAI/wiki/Misc-%26amp%3B-utility-functions#getangleto]], except that instead of needing the position of a specific class, it allows for passing exact Vector3 coordinates.
+### GetClosestActor()
+#### Parameters:
+- ActorList: The array of actor pointers to process. Spitting out a pointer to the actor closest to the specified position.
+- Pos: The position to use as the frame of reference.
+- MaxRange: If not 0, any actors that are further than this distance from _Pos_ are automatically excluded.
+#### Return type(s):
+- A pointer to the actor that is closest to the _Pos_.
+#### Function:
+This function finds the actor that is the closest to _Pos_ from an array of actor pointers.
+#### Example:
+This is how [[FindNearestEnemy()|https://github.com/inkoalawetrust/KAI/wiki/AI-functions#findnearestenemy]] gets the enemy closest to the calling NPC:
+```php
+	Actor FindNearestEnemy (Double Range = 256)
+	{
+		If (Range <= 0) Return Null;
+		
+		Array <Actor> NearbyEnemies;
+		BlockThingsIterator FindEnemies = BlockThingsIterator.Create (Self,Range);
+		
+		//Find all living, targetable, and visible enemies in range. And put them in the NearbyEnemies array.
+		While (FindEnemies.Next())
+		{
+			Actor Mobj = FindEnemies.Thing;
+			
+			//Skip this actor if it's dead, cannot be targeted, is not a monster nor a player, or is not even an enemy.
+			If (!Mobj || IsDead (Mobj) || IsInanimateObject(Mobj) || !CanBeTargeted (Self, Mobj) || !IsActorHostile (Mobj)) Continue;
+			
+			If (!CheckSight (Mobj)) Continue; //And at last, check if the enemy is even visible.
+			
+			NearbyEnemies.Push(Mobj); //Add it to the list.
+		}
+		Return GetClosestActor (NearbyEnemies,Self.Pos,Range); //Now that the blockmap search is done, pass the array to GetClosestActor to find the closest enemy that is within the specified range, relative to the callers' position.
+	}
+```
+### GetFurthestActor()
+#### Parameters:
+- ActorList: The array of actor pointers to process. Spitting out a pointer to the actor furthest from the specified position.
+- Pos: The position to use as the frame of reference.
+- MinDist: If not 0, any actors that are closer than this distance from _Pos_ are automatically excluded.
+#### Return type(s):
+- A pointer to the actor that is furthest from _Pos_.
+#### Function:
+Behaves exactly the same as [[GetClosestActor()|https://github.com/inkoalawetrust/KAI/wiki/Misc-%26amp%3B-utility-functions#getclosestactor]], except that it returns the furthest actor from an array of actors, instead of the closest.

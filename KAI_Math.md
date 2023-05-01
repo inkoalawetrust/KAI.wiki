@@ -1,0 +1,42 @@
+# KAI_Math
+_KAI_Math_ is a non-mixin container class, that has several math-related functions stored into it. These functions are all [[clearscoped|https://zdoom.org/wiki/ZScript_variables#Scope_Modifiers]] and [[static|https://zdoom.org/wiki/ZScript_variables#Static]], allowing them to be called from nearly anywhere in ZScript as needed.
+
+### LinearMap()
+#### Parameters:
+- Val: The value to map.
+- O_Min, O_Max, N_Min, N_Max: Information needed.
+#### Return type(s):
+- Returns a linear mapped value.
+#### Function:
+Remap _Val_ from the <o_min, o_max> range to the <n_min, n_max> range. (This was written by RaveYard, not me (inkoalwetrust), so I don't know what it means.)
+### Vec3OffsetRelative()
+#### Parameters:
+- Other: The actor to offset from.
+- Offs: The offsets relative to the _Other_ actor.
+- NoPortal: Should the function not account for static portals ? Default is false.
+- Flags: The flags to pass to the function.
+   - V3R_NOANGLE: Do not account for the _Other_'s angle.
+   - V3R_NOPITCH: Do not account for the _Other_'s pitch.
+   - V3R_NOROLL: Do not account for the _Other_'s roll.
+   - V3R_ANGLEONLY: Implies V3R_NOPITCH and V3R_NOROLL. This is what [[vehicle turrets|KAI_BaseTurret]] use to keep themselves attached on their [[vehicles|KAI_BaseVehicle]].
+#### Return type(s):
+- Returns a position coordinate that was offset relative to _Other_'s facing direction.
+#### Function:
+This function returns a position relative to the angle that _Other_ is facing, with the specified offsets. This function behaves similarly to the offsets in [[A_Warp()|https://zdoom.org/wiki/A_Warp]]. In fact, the function is primarily used by the KAI library to act like a cheaper A_Warp() alongside [[SetOrigin()|https://zdoom.org/wiki/SetOrigin]].
+#### Example
+If this code is put on an actor class, and the actor has a master, then it will attach itself on top of its' masters' hitbox, 128 units forward relative to the masters' origin, effectively attaching in front of it.
+```php
+	Override Void Tick()
+	{
+		Super.Tick();
+		If (IsFrozen()) Return;
+		If (Master) SetOrigin (KAI_Math.Vec3OffsetRelative(Master,(128,0,Master.Height)),True);
+	}
+```
+### IsEmptyVector3()
+#### Parameters:
+- Vec: The vector variable to check
+#### Return type(s):
+- Returns true if Vec is null, false otherwise.
+#### Function:
+This function checks if _Vec_ is null, that is to say, its' value is (Double.NaN,Double.NaN,Double.NaN), or -2147483647 on each member, NOT (0,0,0).

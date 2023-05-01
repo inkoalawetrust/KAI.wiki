@@ -36,6 +36,163 @@ None of these player checks will run if the _CheckPlayers_ parameter is set to f
 ### Dynamic threat levels
 Since the ThreatLevel property on KAI actors is simply an integer, you can change it dynamically to alter how dangerous other KAI NPCs perceive your actor as being. For example, you can make an Archvile with a normal threat level of _THREAT_DANGEROUS_, but also give it a secondary AOE resurrect attack, and while it is in its' AOE state, it will have its' threat level changed to _THREAT_VERYDANGEROUS_ until the end of that state sequence.
 
+### Example
+#### Cowardly baron
+This big Baron of Hell is scared of foes as strong or stronger than him, but is also unreasonably scared of small Pinkies and treat them as large threats as well. This NPC does not replace AssessThreatLevel(), but simply expands it to make the Baron also consider small Pinkies as dangerous.
+
+```php
+//The mouse-sized Pinky the Baron is scared of.
+Class SmallPinky : Demon
+{
+	Default
+	{
+		Scale 0.3333;
+		Health 60;
+		Speed 5;
+		Radius 10;
+		Height 18.6;
+	}
+}
+
+Class BigBaron : KAI_Actor
+{
+	Default
+	{
+		Health 1500;
+		Scale 1.25;
+		Radius 30;
+		Height 80;
+		Mass 1250;
+		Speed 8;
+		PainChance 37;
+		Monster;
+		KAI_Actor.ThreatLevelThreshold THREAT_DANGEROUS;
+		+FLOORCLIP
+		+BOSSDEATH
+		SeeSound "baron/sight";
+		PainSound "baron/pain";
+		DeathSound "baron/death";
+		ActiveSound "baron/active";
+		Obituary "$OB_BARON";
+		HitObituary "$OB_BARONHIT";
+		Tag "$FN_BARON";
+	}
+	
+	Override Int AssessThreatLevel (Actor Other, Bool CheckPlayers)
+	{
+		Int Lvl = KAI_Actor.AssessThreatLevel (Other, CheckPlayers);
+		
+		//This big Baron is unreasonably scared of small Pinkies, so he considers them to be very dangerous.
+		If (Other Is "Demon" && Other.Radius <= 24 && Other.Height <= 48)
+			Return THREAT_DANGEROUS;
+		
+		Return Lvl;
+	}
+	
+	Int AttackCount;
+	States
+	{
+		Spawn:
+			BOSS AB 10 A_Look();
+			Loop;
+		See:
+			BOSS AABBCCDD 3
+			{
+				//If your targets' threat level is over the threshold, then walk away from it.
+				If (Target && AssessThreatLevel (Target) >= ThreatLevelThreshold)
+					bFrightened = True;
+				Else
+					bFrightened = False;
+				
+				A_Chase();
+			}
+			Loop;
+		Melee:
+		Missile:
+			BOSS EF 8 A_FaceTarget();
+			BOSS G 8 A_BruisAttack();
+			BOSS G 0 {AttackCount++;}
+			BOSS G 0 A_JumpIf (AttackCount < 4,"Missile");
+			BOSS G 0 {AttackCount = 0;}
+			Goto See;
+		Pain:
+			BOSS H  2;
+			BOSS H  2 A_Pain();
+			Goto See;
+		Death:
+			BOSS I  8;
+			BOSS J  8 A_Scream();
+			BOSS K  8;
+			BOSS L  8 A_NoBlocking();
+			BOSS MN 8;
+			BOSS O -1 A_BossDeath();
+			Stop;
+		Raise:
+			BOSS O 8;
+			BOSS NMLKJI 8;
+			Goto See;
+	}
+}
+```
+
+#### Threat assessing actor
+This actor will return the threat level of whatever actor it catches in its' sight first using the stock threat assessment code.
+```php
+Class ThreatAssess : KAI_Actor
+{
+	Default {+NoTarget;}
+	States
+	{
+		Spawn:
+			TNT1 A 1 A_LookEx(fov:360);
+			loop;
+		See:
+			TNT1 A 1
+			{
+				String Text;
+				Switch (AssessThreatLevel (Target))
+				{
+					Case THREAT_SUPERDANGER:
+						Text = "THREAT_SUPERDANGER";
+						Break;
+					Case THREAT_VERYDANGEROUS:
+						Text = "THREAT_VERYDANGEROUS";
+						Break;
+					Case THREAT_DANGEROUS:
+						Text = "THREAT_DANGEROUS";
+						Break;
+					Case THREAT_ABOVENORMAL:
+						Text = "THREAT_ABOVENORMAL";
+						Break;
+					Case THREAT_NORMAL:
+						Text = "THREAT_NORMAL";
+						Break;
+					Case THREAT_MILD:
+						Text = "THREAT_MILD";
+						Break;
+					Case THREAT_LOW:
+						Text = "THREAT_LOW";
+						Break;
+					Case THREAT_VERYLOW:
+						Text = "THREAT_VERYLOW";
+						Break;
+					Case THREAT_UNSTOPPABLE:
+						Text = "THREAT_UNSTOPPABLE";
+						Break;
+					Case THREAT_NONE:
+						Text = "THREAT_NONE";
+						Break;
+					Default:
+						Text = "Oops";
+						Break;
+				}
+				Console.Printf ("%s threat level:%s",Target.GetClassName(),Text);
+			}
+			Stop;
+	}
+}
+```
+
 #### See also
 - (TODO: Add a link to the ThreatLevelThreshold and ThreatLevel properties on the KAI_Actor properties section.)
 - [[Threat assessment]]

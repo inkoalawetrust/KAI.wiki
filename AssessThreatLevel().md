@@ -5,7 +5,8 @@
 
 AssessThreatLevel() is the special virtual function in the KAI library that handles the [[threat assessment system|Threat assessment]]. It returns an enumerated threat level based on what conditions the _Other_ actor meets. The function can be overwritten to add entirely custom threat assessment logic, or to extend the existing logic.
 
-Below are the threat levels included in the library, and roughly what vanilla monster they map out to:
+### The threat levels
+These are the threat levels included in the library, and roughly what vanilla monster they map out to:
 
 | Threat Level | Value | Description |
 | --- | --- | --- |

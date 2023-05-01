@@ -1,4 +1,4 @@
-All NPCs in the library share a set of common [[virtual functions|https://zdoom.org/wiki/ZScript_virtual_functions]]. Which allow them to define custom behaviors on a per-class basis. For example, defining custom attack decision code, without having to create your own chase function from scratch, or glue the code on top of existing code.
+All NPCs in the library share a set of common [[virtual functions|https://zdoom.org/wiki/ZScript_virtual_functions]]. Which allow them to define custom behaviors on a per-class basis. Like for defining custom attack decision code without having to create your own chase function from scratch.
 
 ### UserVariableDefaults()
 #### Parameters:
@@ -51,7 +51,7 @@ Allows executing code every time [[KAI_Wander()|https://github.com/inkoalawetrus
 #### Function:
 Used to determine where the NPC is going to attack at.
 #### Default behavior:
-If the NPC has a target, it returns their position, otherwise it returns a null vector[^1].
+If the NPC has a target, it returns their position, otherwise it returns a null vector*.
 ### IsActorHostile()
 Note: This is a [ClearScope](https://zdoom.org/wiki/ZScript_variables#Scope_Modifiers) function. So that it can be called from [[KAI_LOFRaycast]] as well.
 #### Parameters:
@@ -63,13 +63,12 @@ Checks if the _Other_ actor is an enemy to the calling KAI NPC or not. Can be us
 #### Default behavior:
 Just calls IsHostile() by default.
 ### AssessThreatLevel()
-TBD: Maybe try making this into its' own page to include the Baron of Hell example ? Or put more info on using the threat level system on the feature page.
 #### Parameters:
 - Other: The actor whose threat level should be assessed.
-- CheckPlayers: Should players be returned as THREAT_UNSTOPPABLE if they have buddha or god mode. Or be automatically returned as THREAT_DANGEROUS otherwise ? Default is false.
+- CheckPlayers: Should players be returned as THREAT_UNSTOPPABLE if they have buddha or god mode. Or be automatically returned as THREAT_DANGEROUS otherwise ? Default is true.
 #### Return type(s):
-- Returns a threat level (Integer).
+- Returns a threat level as an enum value.
 #### Function:
+Determines how dangerous the _Other_ actor is. For more information, check the [[AssessThreatLevel()]] article.
 
-
-[^1]: A vector with a value of (Double.NaN,Double.NaN,Double.NaN), or -2147483647 on each member. Which is returned as an empty Vector3 by [[IsEmptyVector3|https://github.com/inkoalawetrust/KAI/wiki/KAI_Math#isemptyvector3]].
+*A vector with a value of (Double.NaN,Double.NaN,Double.NaN), or -2147483647 on each member. Which is returned as an empty Vector3 by [[IsEmptyVector3|https://github.com/inkoalawetrust/KAI/wiki/KAI_Math#isemptyvector3]].

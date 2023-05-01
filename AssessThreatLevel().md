@@ -38,7 +38,7 @@ Since the ThreatLevel property on KAI actors is simply an integer, you can chang
 
 ### Example
 #### Cowardly baron
-This big Baron of Hell is scared of foes as strong or stronger than him, but is also unreasonably scared of small Pinkies and treat them as large threats as well. This NPC does not replace AssessThreatLevel(), but simply expands it to make the Baron also consider small Pinkies as dangerous.
+This big Baron of Hell is scared of foes as strong or stronger than him, but is also unreasonably scared of small Pinkies and treats them as large threats as well. This NPC does not replace AssessThreatLevel(), but simply expands it to make the Baron also consider small Pinkies as dangerous.
 
 ```php
 //The mouse-sized Pinky the Baron is scared of.
@@ -82,7 +82,7 @@ Class BigBaron : KAI_Actor
 	{
 		Int Lvl = KAI_Actor.AssessThreatLevel (Other, CheckPlayers);
 		
-		//This big Baron is unreasonably scared of small Pinkies, so he considers them to be very dangerous.
+		//The big Baron is unreasonably scared of small Pinkies.
 		If (Other Is "Demon" && Other.Radius <= 24 && Other.Height <= 48)
 			Return THREAT_DANGEROUS;
 		

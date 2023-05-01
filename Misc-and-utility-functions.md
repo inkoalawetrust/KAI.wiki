@@ -8,7 +8,7 @@ This page covers all the miscellaneous and utility functions included in the [[b
 #### Return type(s):
 - Returns true if the position at the specified offset is valid, false otherwise.
 #### Function:
-Checks if the specified position relative to the caller is valid (Does not intersect with any level geometry.). A radius and height are also specified, so that you can check if an actor with the specified dimensions would fit in that position.
+Checks if the specified position relative to the caller is valid (Does not intersect with any level geometry or solid actors.). A radius and height are also specified, so that you can check if an actor with the specified dimensions would fit in that position.
 #### Example:
 [[This bit of code from the MVPs' Army Truck|https://github.com/inkoalawetrust/Military-Vehicles-Pack/blob/0.3.2/ZScript/Vehicles/Army%20Truck/ArmyTruck.zsc#L331-L349]] uses _ValidPositionAt()_ to check if the truck can deploy marines behind itself, to avoid spawning them inside walls and obstacles.
 ```php

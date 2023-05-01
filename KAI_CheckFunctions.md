@@ -1,0 +1,63 @@
+# KAI_CheckFunctions
+
+This is a mixin class that contains loads of simple check functions that can check certain attributes of an actor, like if it can fly or is [[patrolling|https://zdoom.org/wiki/Monster_path]]. All of the functions contained in this mixin are [[clearscoped|https://zdoom.org/wiki/ZScript_variables#Scope_Modifiers]] unless otherwise specified. Allowing them to be used by [[data scoped|https://zdoom.org/wiki/Object_scopes_and_versions#Scoping_system]] classes like [[KAI_LOFRaycast]].
+
+Also, unless otherwise specified, all these functions include exactly 1 parameter: _Other_, which is a pointer to the actor to check.
+
+### CheckActorExists()
+#### Parameters:
+- ActorClass: A string to the actor class to check the existence of.
+#### Function:
+Returns true if there is an actor class that matches the string passed to _ActorClass_. If no such class exists (e.g it's part of a mod that is not currently loaded). It will return false.
+### IsDead()
+Returns true if the _Other_ actor is dead, false otherwise.
+### IsIndestructible()
+Returns true if the _Other_ actor is indestructible, false otherwise.
+### HasBuddha()
+#### Parameters:
+- Other: The actor to check.
+- NoPlayerCheck: If on, the function will not return true if the _Other_ actor is a player that has the buddha mode 1 or 2 cheats enabled.
+#### Function:
+Returns true if the _Other_ actor has one of the buddha flags or cheats on. Meaning that they can be harmed, but will never have their health reach 0.
+### HasGodmode()
+#### Parameters:
+- Other: The actor to check.
+- NoPlayerCheck: If on, the check just flat out returns false.
+#### Function:
+Returns true if the _Other_ actor is a player, and has one of the god mode 1 or 2 cheats on. This does nothing for unkillable NPCs, so use [[IsIndestructible()|https://github.com/inkoalawetrust/KAI/wiki/KAI_CheckFunctions#isindestructible]] for those instead.
+### IsInanimateObject()
+Returns true if the _Other_ actor is an inanimate object instead of a player or NPC. Returns false otherwise.
+### IsCollidable()
+#### Parameters:
+- Other: The actor to check.
+- Caller: The actor to check the [[collision groups of|https://zdoom.org/wiki/Actor_properties#ThruBits]], this can be kept null if not needed
+#### Function:
+Returns true if the other actor can be collided. If a _Caller_ is also specified, the function will also check if they have [[+ALLOWTHRUBITS|https://zdoom.org/wiki/Actor_flags#ALLOWTHRUBITS]] on, and if they do, will also account for the thrubits property.
+### IsPatrolling()
+Returns true if the _Other_ actor is currently patrolling, false otherwise.
+### IsFrightening()
+Returns true if the _Other_ actor is a frightening actor or player. This is different from the [[threat assessment system|Threat assessment]], it just checks if the [[+FRIGHTENING|https://zdoom.org/wiki/Actor_flags#FRIGHTENING]] flag or cheat is on.
+### IsFlying()
+Returns true if the _Other_ actor is a flying actor or player, false otherwise.
+### IsInState()
+#### Parameters:
+- Other: The actor to check.
+- CheckFor: The state label to check if _Other_ is within. Default state label is _Spawn_.
+#### Function:
+Returns true if _Other_ is within the specified state sequence, false otherwise. This is basically a wrapper for using [[InStateSequence()|https://zdoom.org/wiki/InStateSequence]].
+### CanBeTargeted()
+#### Parameters:
+- Caller: The other actor whose target to check.
+- Other: The actor to check.
+#### Function:
+Returns true if the _Other_ actor can be targeted. If they have NOTARGET, but the _Caller_ is already targeting them, it will still return true unless they have [[+NEVERTARGET|https://zdoom.org/wiki/Actor_flags#NEVERTARGET]].
+### IsFast()
+Returns true if _Other_ is [[fast|https://zdoom.org/wiki/Fast_monsters]], false otherwise.
+### IsNecromancer()
+Returns true if _Other_ is a necromancer-type enemy that resurrects corpses. Like vanilla Doom's [[Archvile|https://doomwiki.org/wiki/Arch-vile]].
+### IsTargetingAllies()
+#### Parameters:
+- Caller: This is the actor that the function checks if one of their allies is being attacked.
+- Other: The actor to check if it is attacking one of the _Callers_' allies.
+#### Function:
+Returns true if _Other_ is targeting an ally of _Caller_, otherwise returns false. For friendly monsters, it only checks if the _Others_' target is also friendly. For hostile monsters, it checks if _Other_ is targeting them. If _Caller_ is a vehicle/turret then it checks if _Other_ is targeting its' hull or turret. If the _Caller_ has [[+NOINFIGHTSPECIES|https://zdoom.org/wiki/Actor_flags#NOINFIGHTSPECIES]], it will consider actors of the same species as _Caller_ being targeted by _Other_ to be allies.

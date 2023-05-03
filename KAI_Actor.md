@@ -5,16 +5,16 @@ Note: Right click on the linked nodes to use them.
 ```mermaid
 flowchart TD
     A[KAI_Actor]
-    click A "https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor"
+    click A "https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor" "The base NPC class"
     A --> B[KAI_Creature]
-    click B "https://github.com/inkoalawetrust/KAI/wiki/KAI_Creature"
+    click B "https://github.com/inkoalawetrust/KAI/wiki/KAI_Creature" "The base class for most NPCs"
     B --> C[KAI_Humanoid]
-    click C "https://github.com/inkoalawetrust/KAI/wiki/KAI_Humanoid"
+    click C "https://github.com/inkoalawetrust/KAI/wiki/KAI_Humanoid" "The base class for smarter NPCs"
     A --> D[KAI_BaseVehicle]
-    click D "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle"
+    click D "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle" "The base class for NPC vehicles"
     D --> F[KAI_BaseProp]
     D --> E[KAI_BaseTurret]
-    click E "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret"
+    click E "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret" "The base class for turrets attached to NPC vehicles"
     E --> H[KAI_BaseTurretProp]
 ```
 ## Description

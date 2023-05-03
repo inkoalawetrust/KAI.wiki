@@ -6,7 +6,7 @@ _KAI_Math_ is a non-mixin container class, that has several math-related functio
 - Val: The value to map.
 - O_Min, O_Max, N_Min, N_Max: Information needed.
 #### Return type(s):
-- Returns a linear mapped value.
+- Returns a linear mapped value as a double.
 #### Function:
 Remap _Val_ from the <o_min, o_max> range to the <n_min, n_max> range. (This was written by RaveYard, not me (inkoalwetrust), so I don't know what it means.)
 ### Vec3OffsetRelative()

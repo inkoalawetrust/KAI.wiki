@@ -32,3 +32,23 @@ How much more aggressive the NPC is, used by KAI_CheckMissileRange (TODO: Add li
 The NPCs' threat level, used by the [[threat assessment]] system to determine how dangerous an NPC is. Non-KAI actors can also get a threat level using the [[KAI_DataToken]] item.
 #### ThreatLevelThreshold
 Specifies a threshold for a [[threat level|https://github.com/inkoalawetrust/KAI/wiki/AssessThreatLevel()#threat-levels]], you can use this property to make your NPC perform a special action if another actors' threat level is at or above this level. Like using different attacks. Used by [[KAI_LandVehicleChase()]] to make vehicles drive away from NPCs at or above this threshold.
+## Variables
+These are the variables that are shared by all KAI NPCs, excluding [[properties|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor/_edit#properties]].
+#### AttackStates
+**Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
+
+This is an array that stores all of the attack [[states|https://zdoom.org/wiki/Structs:State]] of a KAI NPC. This is useful for NPCs that have multiple attack states that can't all be stored in the native _MissileState_ and _MeleeState_ variables. However, it is not a replacement for them, since they are still used by native and KAI code like [[NewChaseDir()'s monster back for example|https://sourcegraph.com/github.com/ZDoom/gzdoom/-/blob/src/playsim/p_enemy.cpp?L1044-1070]]. Currently, it is mostly used by [[KAI_BaseTurret]]'s turret traverse code.
+BUG: As of 3/5/2023, there is a bug in GZDoom 4.10 where this array causes the game to sometimes hard crash when it closes. There is nothing I can really do about it until it is fixed engine-side, but it doesn't seem to have any effect on the game.
+#### LastEnemyPosition, CurrentEnemyPosition
+**Type(s):** [[Vector3|https://zdoom.org/wiki/ZScript_variables#Types:~:text=Vectors%20(Vector2%2C%20Vector3%2C%20Vector4)]]
+
+These 2 variables store the positions of the NPCs' current target pointer, _LastEnemyPosition_ stores last ticks' position, and _CurrentEnemyPosition_ stores the targets' position in the current tick. These variables are used by the [[target prediction]] code.
+#### NextMovePos
+**Type:** [[Vector3|https://zdoom.org/wiki/ZScript_variables#Types:~:text=Vectors%20(Vector2%2C%20Vector3%2C%20Vector4)]]
+
+The coordinates to the next position the NPC should move too, used by [[KAI_Wander()]] and [[KAI_MoveAway()]]. If [[not null|https://github.com/inkoalawetrust/KAI/wiki/KAI_Math#isemptyvector3]], then those two functions will make the NPC move to this position before finding a new one.
+
+#### NewPosStepCount
+**Type:** Integer
+
+How many steps the actor has taken before NextMovePos is reset, so the NPC will get a new point to move to. Used by [[KAI_Wander()]] and [[KAI_MoveAway()]] in case actor gets stuck trying to reach one position.

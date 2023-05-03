@@ -1,0 +1,62 @@
+This page covers all the non-movement AI-related functions that are shared by all KAI NPCs.
+
+### KAI_CheckMeleeRange()
+#### Parameters:
+- Other: The actor to check the melee range to.
+- Range: The range of the check. Default is -1, which means that the actors' [[MeleeRange|https://zdoom.org/wiki/Actor_properties#MeleeRange]] is used instead.
+- Flags: The flags to use for the check.
+   - CMR_NOHITFRIEND: Do not run [[HitFriend()|https://zdoom.org/wiki/HitFriend]] during the check.
+   - CMR_3DDISTANCE: Use [[Distance3D()|https://zdoom.org/wiki/Distance3D]] instead of [[Distance2D()|https://zdoom.org/wiki/Distance2D]] for the range check. This flag is also used by [[KAI_CheckMissileRange()|https://github.com/inkoalawetrust/KAI/wiki/AI-functions#kai_checkmissilerange]].
+#### Return type(s):
+- Returns true if _Other_ is in _Range_ of the caller, false otherwise.
+#### Function:
+This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wiki/CheckMissileRange]].
+
+### KAI_CheckMeleeRange()
+#### Parameters:
+- Other: The actor to check the missile range to.
+- Flags: The flags to use for the check. Uses, the same flags as [[KAI_CheckMeleeRange()|https://github.com/inkoalawetrust/KAI/wiki/AI-functions#kai_checkmeleerange]].
+#### Return type(s):
+- Returns true if _Other_ is in range of the target, the chance of returning true scales with the distance to the target.
+#### Function:
+This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wiki/CheckMissileRange]], besides supporting 3D distance checks, it also supports the [[AggressionMultiplier|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#aggressionmultiplier]] property.
+### KAI_Look()
+#### Parameters:
+- Flags, MinSeeDist, MaxSeeDist, MaxHearDist, FOV, Label: These parameters are the exact same as their [[A_LookEx()|https://zdoom.org/wiki/A_LookEx]] counterparts.
+- ExtraFlags: Extra flags used by KAI_Look() itself, as opposed to A_LookEx's own flags.
+   - KAIL_CHASETARGET: If the caller already has a target, then make the actor go to the specified sight state. Useful for when A_LookEx itself doesn't do this.
+   - KAIL_NOTEMPSTAND: The caller won't temporarily enable [[+STANDSTILL|https://zdoom.org/wiki/Actor_flags#STANDSTILL]] if it isn't already enabled, when called by friendly monsters. If this isn't on, then friendly monsters will not begin moving when they hear the player.
+#### Return type(s):
+- None
+#### Function:
+This is a generic wrapper for A_LookEx(), that includes a fix for monsters not going to their See state when they already have a target, and also makes friendly monsters not begin moving when they hear a player by default.
+### FindRandomMovePos()
+[[For more information, click here.|https://github.com/inkoalawetrust/KAI/wiki/FindRandomMovePos%28%29]]
+### IsPosReachable()
+#### Parameters:
+- TargetPos: The position to check if the caller has a valid path to.
+- DistCutoff: The amount of map units to trim off the distance between the callers' pos and _TargetPos_. Useful for subtracting the radius of another actor, so that if you are checking if a position to another actor can be reached, the check doesn't return false because the actor itself is in the way.
+#### Return type(s):
+- Returns true if the caller can move up to _TargetPos_.
+#### Function:
+Checks if the caller can move from their current position towards _TargetPos_ without hitting any obstacles along the way.
+#### Bugs:
+The function will sometimes return true for positions that are behind drops too tall for the caller. It also doesn't seem to account properly for static portals. The former bug I have no idea how to fix, the latter bug I may be able to fix.
+### FindNearestEnemy()
+#### Parameters:
+- Range: The range to look for enemies within, if it's 0 or less, no search is performed. Default is 256 map units.
+#### Return type(s):
+- Returns a pointer to the enemy that is closest to the caller, if any.
+#### Function:
+Finds the nearest enemy NPC in _Range_ of the caller that is alive, can be targeted, and is visible. And returns a pointer to them. Used by [[KAI_LandVehicleChase()]] to make vehicles stay away from enemies instead of charging headfirst like normal Doom monsters.
+### IsInAttackState()
+#### Return type(s):
+- Returns true if the NPC is in any particular attack state.
+#### Function:
+This function checks if the caller is in any of the states defined in the [[AttackStates[] array|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#attackstates]], but first checks if they are within their _MissileState_ or _MeleeState_ states currently.
+
+#### See also:
+- [[Chase functions]]
+- [[Movement functions]]
+- [[FindRandomMovePos()]]
+- [[Misc and utility functions]]

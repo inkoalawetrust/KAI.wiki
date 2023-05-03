@@ -73,6 +73,7 @@ flowchart LR
         CheckFunctions(KAI_CheckFunctions)
         CheckFunctions -.-> NPCBase
         CheckFunctions -.-> MixAct
+        CheckFunctions -.-> Proj
         click CheckFunctions "https://github.com/inkoalawetrust/KAI/wiki/KAI_CheckFunctions" "Basic checks that can be used by any play or data scope class"
         end
     end

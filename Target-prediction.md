@@ -19,3 +19,4 @@ The way it works is that the position that the NPCs' target had in the last tick
 
 #### See also:
 - [[HandleTargetPrediction|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions/#handletargetprediction]]
+- [[LastEnemyPosition & CurrentEnemyPosition|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#lastenemyposition-currentenemyposition]]

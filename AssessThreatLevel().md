@@ -195,5 +195,6 @@ Class ThreatAssess : KAI_Actor
 ```
 
 #### See also
-- (TODO: Add a link to the ThreatLevelThreshold and ThreatLevel properties on the KAI_Actor properties section.)
+- [[ThreatLevel|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#threatlevel]]
+- [[ThreatLevelThreshold|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#threatlevelthreshold]]
 - [[Threat assessment]]

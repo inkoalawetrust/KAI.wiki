@@ -1,6 +1,7 @@
 # KAI_Actor
 
 ## Class layout (Interactive):
+Note: Right click on the linked nodes to use them.
 ```mermaid
 flowchart TD
     A[KAI_Actor]

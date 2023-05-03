@@ -11,5 +11,6 @@ Moreover, KAI NPCs have a ThreatLevel property (TODO: Add link to that property 
 In addition, KAI NPCs have a ThreatLevelThreshold property (TODO: Add link here too), which can be used to specify a particular threshold, above which the NPCs does a certain action, such as changing up its' attacks, or beginning to run away.
 
 #### See also
-- (TODO: Add a link to the ThreatLevelThreshold and ThreatLevel properties on the KAI_Actor properties section.)
+- [[ThreatLevel|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#threatlevel]]
+- [[ThreatLevelThreshold|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#threatlevelthreshold]]
 - [[AssessThreatLevel()]]

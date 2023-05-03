@@ -7,6 +7,7 @@ These are lists of functions shared by all NPCs, and are part of [[KAI_Actor]]. 
 - [[Virtual functions]]
 - [[AI functions]]
 - [[Movement functions]]
+- [[Chase functions]]
 - [[Check functions|KAI_CheckFunctions]]
 - [[Misc and utility functions]]
 

@@ -1,5 +1,24 @@
 This page covers all the miscellaneous and utility functions included in the [[base NPC class|KAI_Actor]]. Functions that don't really fall under the other categories.
 
+### HandleTargetPrediction()
+#### Parameters:
+- Projectile: The actor whose trajectory must be adjusted.
+- SpreadHorz: A vector2 whose X and Y components are how much random spread the _Projectile_ incurs. Similar to [[A_CustomBulletAttack()|https://zdoom.org/wiki/A_CustomBulletAttack]]'s _horz_spread_ parameter.
+- SpreadVert: Same as _SpreadHorz_ but for vertical spread.
+- MinDist: If the callers' target is closer than this specified distance, then the projectile will be fired straight ahead.
+#### Return type(s):
+- None
+#### Function:
+This function is how [[target prediction]] is performed, it adjusts the angle and pitch of the _Projectile_ actor to move it ahead of the targets' trajectory. Instead of firing it at where the target currently is. This is basically a more advanced version of [[VelIntercept()|https://zdoom.org/wiki/VelIntercept]].
+### NormalProjectileFire()
+#### Parameters:
+- Projectile: The actor whose trajectory must be adjusted.
+- SpreadHorz: A vector2 whose X and Y components are how much random spread the _Projectile_ incurs. Similar to [[A_CustomBulletAttack()|https://zdoom.org/wiki/A_CustomBulletAttack]]'s _horz_spread_ parameter.
+- SpreadVert: Same as _SpreadHorz_ but for vertical spread.
+#### Return type(s):
+- None
+#### Function:
+This function is a fallback for [[HandleTargetPrediction()|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions/_edit#handletargetprediction]] in case it can't lead the shot. It functions more or less like normal projectile shooting + spread.
 ### ValidPositionAt()
 #### Parameters:
 - Offset: The Vector2 offsets relative to the calling actor from which the check should run.

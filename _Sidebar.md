@@ -36,7 +36,7 @@
      - [[Misc and utility functions]]
   - [[Chase functions]]
   - [[Vehicle functions]]
-     - [[KAI_LandVehicleChase]]
+     - [[KAI_LandVehicleChase()]]
      - [[Turret functions]]
   - [[Creature functions]]
      - [[Humanoid functions]]

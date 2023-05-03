@@ -6,6 +6,7 @@
   - [[Smooth AI movement]]
   - [[Target prediction]]
   - [[Custom line of fire checks]]
+  - [[Custom chase functions]]
 * [[Classes]]
   - [[KAI_Math]]
   - [[KAI_UniversalFunctions]]
@@ -41,3 +42,4 @@
 * [[Guides]]
    - [[Loading the library/Using it in your projects]]
    - [[Making a simple vehicle NPC]]
+   - [[Making a custom chase function]]

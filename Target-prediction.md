@@ -16,3 +16,6 @@ NPCs made using the KAI library have the ability to lead their shots when firing
 The way KAI target prediction differs from simply calling [[VelIntercept()|https://zdoom.org/wiki/VelIntercept]], VelIntercept() only works on actors that already have velocity, like players (Who move with it), or actors being flung by an explosion or earthquake. But monster movement works differently, instead of monsters actually propelling themselves, they simply take small teleport steps. The KAI's target prediction accounts for that too, meaning that it works both for players AND monsters. (Most of the time, see above)
 
 The way it works is that the position that the NPCs' target had in the last tick is tracked every tick in [[KAI_Actor]]'s Tick() override. And then those coordinates are used by [[HandleTargetPrediction()|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions#handletargetprediction]]), which uses the last and current ticks' positions of the enemy monster, to give it a temporary fake velocity, call VelIntercept(), and then remove that temporary velocity.
+
+#### See also:
+- [[HandleTargetPrediction|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions/#handletargetprediction]]

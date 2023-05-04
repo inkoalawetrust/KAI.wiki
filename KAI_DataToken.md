@@ -1,0 +1,17 @@
+# KAI_DataToken
+Parent class: [[Inventory|https://zdoom.org/wiki/Classes:Inventory]]
+
+## Description
+_KAI_DataToken_ is a special class in the library. It's an inventory item that can be given to non-KAI actors (And actor that doesn't inherit from [[KAI_actor]]) to give them certain bits of KAI-related information, this allows KAI NPCs to interact with said actors better. For example, you could make a KAI compatibility patch for a mod, that uses an [[event handler|https://zdoom.org/wiki/Events_and_handlers]] to give hardcoded [[threat levels|Threat assessment]] to monsters from that mod.
+
+However the biggest use for this token, and the purpose it was originally made for. Is to add completely optional partial KAI support to non-KAI mods, without those mods creating startup errors due to nonexistent classes or methods when the KAI library isn't loaded. Similar to [[Corruption Cards'|https://forum.zdoom.org/viewtopic.php?t=67939]] [[CCARDS file|https://github.com/CutmanMike/corruptioncards]].
+
+For a guide on adding optional KAI support to your mod, check the See also section.
+
+## Variables
+#### ThreatLevel
+The threat level of the tokens' owner. This is the alternate way to giving an actor a threat level, as opposed to using [[the KAI_Actor property|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor/_edit#threatlevel]].
+
+#### See also
+- [[Mod interoperability]]
+- [[Adding support for KAI NPCs to your non-KAI mod]]

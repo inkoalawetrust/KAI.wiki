@@ -1,0 +1,119 @@
+# KAI_BaseProjectile
+Parent class: [[FastProjectile|https://zdoom.org/wiki/Classes:FastProjectile]]
+
+## Description
+This is the base class for projectiles made with the KAI library. You do not need to make projectiles based on this class, but does so does provide some benefits:
+- It's based on FastProjectile, so it can properly move both with fast and slow projectiles.
+- It's got a custom trail system made for VERY fast projectiles, since the stock FastProjectile trails break down at speeds above ~120 MU/tic.
+- It has a deflection function, which makes the projectile deflect like a bullet.
+- Has code that allows you to change the visual pitch of the projectile based on its' actual pitch. Similar to what [[KAI_BaseTurret]] allows for.
+- Has a virtual that is called for each trail spawned, with a pointer to the trail.
+- Not really a feature, but KAI projectiles face the direction they are heading at immediately after spawning.
+
+## Features
+### Trail spawning
+![An APC from the Military Vehicles Pack firing.](https://cdn.discordapp.com/attachments/762804188807168010/1103458065908514926/APC_firing.png)
+_KAI_BaseProjectile_ has a custom trail spawning system, which spawns a line of trail actors once the projectile is fired, which then moves relative to it for every tick. Which allows for solid bullet tracer-like trails that work regardless of how fast the projectile is. Unlike FastProjectile trails, which begin breaking up with really fast projectiles like the same shell as in the above image.
+![](https://cdn.discordapp.com/attachments/762804188807168010/1103463627878584370/image.png)
+### Deflection
+![](https://cdn.discordapp.com/attachments/762804188807168010/1103465852411576401/image.png)
+KAI projectiles have the ability to deflect off of actors, complete with a spark visual effect. Especially useful for bullet deflection effects. This works differently from ZDooms normal projectile reflection. Deflection chances, angles, damage penalties etc can be specified on a per-actor basis by overriding SpecialMissileHit().
+## Flags
+#### NoTrailLine
+Make the projectile use the stock FastProjectile trail spawning code instead of the new system.
+#### NoFriendlyFire
+The projectile will not collide with actors friendly to its' shooter.
+
+## Properties
+#### TrailDelay
+How many ticks should it take after the projectile spawns before it begins spawning a trail ? This affects both FastProjectile and KAI trails.
+### Custom trail properties
+These properties only matter for the custom trail spawning system.
+#### TrailActor
+The actor to use for trail pieces, must be based on KAI_Tracer (TODO: Add heading link).
+#### MaxTrails
+The maximum length of the trail line.
+#### InitialTrailsSkipped
+How many trails pieces extending from the front of the projectile should not be spawned ? Useful for making trails not spawn inside of projectiles.
+#### TrailFadeAndScaleStart
+After which trail piece should the scale and/or alpha of the subsequent trail pieces begin falling off. Useful for making [[trails like this|https://cdn.discordapp.com/attachments/762804188807168010/1103456285820719275/image.png]].
+#### ScaleAmountX, ScaleAmountY
+How much should the X and Y scale, respectively. Begin increasing from each trail piece. Negative amounts lower the scale.
+#### FadeAmount
+How much should the alpha scale from each next piece. Positive amounts increase the alpha, negatives lower it.
+#### TrailLineSpacing
+How spaced apart should the trail pieces be, in map units.
+
+## Functions
+### DeflectProjectile()
+#### Parameters:
+- Victim: The actor that the projectile is deflecting off of.
+- DeflectionChance: What's the chance that the projectile will deflect ?
+- DamageReductionFactor: How much is the damage the _Victim_ receives by the deflected projectile reduced, relative to its' normal damage ?
+- SlowDownFactor: How much is the projectile slowed down or sped up post deflection ? Default is 1 (No change).
+- RandomAngle: The range in which the projectile can bounce away from the _Victim_, stored in the X and Y components of a Vector2.
+- RandomPitch: Same as _RandomAngle_ put for the projectiles' pitch.
+- Volume: The volume at which the projectiles' [[BounceSound|https://zdoom.org/wiki/Actor_properties#BounceSound]] plays. Default is 1.0.
+- Attentuation: The attenuation at which the projectiles' BounceSound plays.
+#### Return type(s):
+- Returns true if the projectile deflected, false otherwise.
+#### Function:
+Deflects the projectile off the _Victim_ actor, and also spawns a visual spark effect at the location of the deflection. This function is primarily meant to be used in the projectiles' SpecialMissileHit().
+#### Example
+This is the SpecialMissileHit() override of the 7.62mm round from my Military Vehicles Pack mod.
+```php
+	Override Int SpecialMissileHit (Actor Victim)
+	{
+		If (Super.SpecialMissileHit(Victim) == 1) Return 1;
+		
+		//Always bounce off players with god mode. Or player pawns and monsters with Invulnerable or NoDamage.
+		If ((HasGodMode(Victim) || IsIndestructible(Victim) && !IsInanimateObject(Victim)) && DeflectProjectile (Victim,0,FRandom(0.4,0.6),FRandom (1.,0.7),(10,-10),(10,-10))) Return 1;
+		//Be at least somewhat likely to bounce off if hitting an APC.
+		Else If ((Victim Is "MVP_APC" || Victim Is "MVP_APCProp") && DeflectProjectile (Victim,128,FRandom(0.4,0.6),FRandom (1.,0.7),(10,-10),(10,-10))) Return 1;
+		//Be very likely to bounce off a non-bleeding actor with a lot of health.
+		Else If (Victim.bNoBlood && !IsIndestructible (Victim) && Victim.SpawnHealth() >= 2000 && DeflectProjectile (Victim,64,FRandom(0.5,0.7),FRandom (1.,0.8),(6,-6),(6,-6),attenuation:0.75)) {bRipper = False; Return 1;}
+		
+		
+		Return -1;
+	}
+```
+As you can see, the bullet has different deflection stats based on if it hit an indestructible NPC or player, if it hit an APC specifically, or if it hit a generic durable inorganic actor.
+### UpdateProjectileElevation()
+#### Parameters:
+- FaceDown: The sprite frame to return if the projectiles' pitch is within 30 to 70 degrees.
+- FaceDown2: The sprite frame to return if the projectiles' pitch is over 70 degrees.
+- FaceStraight: The sprite frame to return if the projectiles' pitch is within 30 to -30 degrees.
+- FaceUp: The sprite frame to return if the projectiles' pitch is within -30 to -70 degrees.
+- FaceUp2: The sprite frame to return if the projectiles' pitch is below -70 degrees.
+#### Return type(s):
+- Returns a sprite frame number based on the conditions above.
+#### Function:
+This function returns a [[sprite frame|https://zdoom.org/wiki/Structs:State#:~:text=uint8-,Frame,-%2D%20The%20frame%20id]] based on the pitch. Used to make projectiles able to visually face up and down like [[vehicle turrets|KAI_BaseTurret]]. Preferably this should be called every few ticks.
+#### Example
+This is how the function is used by one of the projectiles in my Military Vehicles Pack mod. The missiles' first animation frame is C (Facing straight head like normal), and the state that loops until the projectile impacts has [[a malleable sprite frame|https://zdoom.org/wiki/Sprite#Special_names]], which makes it easier for me to call _UpdateProjectileElevation()_ to change the sprite sheets' frame based on the projectiles' pitch. The frame letters corresponding to each number are also mapped in the code comment.
+```php
+		Spawn:
+			MVP1 C 0;
+			MVP1 # 4 Light ("AutocannonTracer")
+			{
+				A_FaceMovementDirection ();
+				Frame = UpdateProjectileElevation (5,6,2,3,4); //F, G, C, D, E
+			}
+			Wait;
+```
+### IsHostileToShooter()
+#### Parameters:
+- Other: The actor to check if they are hostile to the projectiles' shooter (Stored in the target pointer).
+#### Return type(s):
+- Returns true if _Other_ is hostile to the projectiles' shooter, false otherwise.
+#### Function:
+Checks if the _Other_ actor is an enemy of the projectiles' target. If the projectiles' target is a [[KAI_Actor]], then the [[IsActorHostile()|https://github.com/inkoalawetrust/KAI/wiki/Virtual-functions#isactorhostile]] virtual of the target is called. If they are not a KAI actor, the native [[IsHostile()|https://zdoom.org/wiki/IsHostile]] is called instead.
+## KAI_Tracer
+_KAI_Tracer_ is the trail actor class used by the custom trail spawning code. This actor runs almost no code in its' Tick() virtual, it's purely a visual effect. It does however use existing actor flags and properties to control its' behavior:
+- ReactionTime: How long the tracer should exist before being removed, measured in tics.
+- bNeverRespawn: Turning on this flag causes the trail to automatically vanish if it has no master or its' master is dead.
+- bStandStill: The trail will not warp relative to its' target.
+
+#### See also:
+- [[Target prediction]]
+- [[HandleTargetPrediction|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions/#handletargetprediction]]

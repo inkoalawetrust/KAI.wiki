@@ -42,5 +42,6 @@
      - [[Humanoid functions]]
 * [[Guides]]
    - [[Loading the library/Using it in your projects]]
+   - [[Adding support for KAI NPCs to your non-KAI mod]]
    - [[Making a simple vehicle NPC]]
    - [[Making a custom chase function]]

@@ -1,4 +1,4 @@
-## KAI_MoveTowards ([Vector3 _TargetPos_, Double _DetourFactor_ = 1.0, Double _AngleLimit_ = 10, Int ChaseFlags = 0, Int Flags = 0])
+## KAI_MoveTowards (Vector3 _TargetPos_[, Double _DetourFactor_ = 1.0, Double _AngleLimit_ = 10, Int ChaseFlags = 0, Int Flags = 0])
 #### Parameters:
 - TargetPos: The Vector3 coordinate that the actor should move towards.
 - DetourFactor: How much the actor is allowed to move around an obstacle after hitting one, before beginning to head towards _TargetPos_ again. Actors take 16 to 32 steps by default, this is a multiplier for that. Default is 1.0.

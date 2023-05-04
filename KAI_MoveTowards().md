@@ -19,8 +19,7 @@ Class FollowerPinky : KAI_Creature
 	{
 		Health 150;
 		PainChance 180;
-		Speed 48;
-		//+ALWAYSFAST
+		Speed 10;
 		Radius 30;
 		Height 56;
 		Mass 400;

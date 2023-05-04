@@ -1,0 +1,16 @@
+## KAI_MoveAway (Actor _Other_[, Int _Attempts_ = 32, Double _RunRad_ = 128, Int MaxSteps = 32, Double _DetourFactor_ = 1.0, Double _AngleLimit_ = 10, Int ChaseFlags = 0, Int Flags = 0])
+#### Parameters:
+- Other: The actor to run away from.
+- Attempts: How many positions to try per next position picked. Default is 32.
+- RunRad: The radius around which to find a viable position to run away to. Default is 128 map units.
+- MaxSteps: How many steps the actor is allowed to take before having to find a new position to move away to. Default is 32.
+- DetourFactor, AngleLimit, ChaseFlags, Flags: These parameters work the same as in [[KAI_MoveTowards()|https://github.com/inkoalawetrust/KAI/wiki/KAI_MoveTowards%28%29#parameters]]
+#### Return type(s):
+- None
+#### Function:
+Makes the NPC run away from the _Other_ actor, similar to how A_Chase()/NewChaseDir() makes the NPC move away from their target if [[the target is scary|https://zdoom.org/wiki/Actor_flags#FRIGHTENING]] or [[they are scared|https://zdoom.org/wiki/Actor_flags#FRIGHTENED]]. Except this is a separate function, and more sophisticated too. Picking positions away from _Other_ to actually move to, instead of just inverting the movement direction.
+
+#### See also
+- [[Smooth AI movement]]
+- [[KAI_MoveTowards()]]
+- [[KAI_Wander()]]

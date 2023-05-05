@@ -18,7 +18,7 @@ As of 5/5/2023, it is the most fully fledged NPC base, since the KAI library was
 
 https://user-images.githubusercontent.com/56005600/236365293-30c32714-a0ba-4599-ba17-4b08f91f9b85.mp4
 
-NPC vehicles have the ability to have turrets attached to them, that move and act independent of the vehicle. The behavior of the turrets, how they are spawned and attached, etc, are completely customizable. Vehicle turrets can also be made to visually change their elevation based on their pitch, if you have the sprites for it. And much more !
+NPC vehicles have the ability to have turrets attached to them, that move and act independent of the vehicle. The behavior of the turrets, how they are spawned and attached, etc, are completely customizable. Vehicle turrets can also be made to visually change their elevation based on their pitch, if you have the sprites for it. And it's not a visual effect either, turrets can have actually elevation limits to how far up or down they can look, so a turret could be made unable to just shoot straight up or down. And much more !
 
 For more information on turrets, [[click here|KAI_BaseTurret]].
 
@@ -105,6 +105,67 @@ How long does the vehicle keep chasing its' target after losing sight of it, bef
 
 #### MaxCorpseRadius, MaxCorpseHeight
 The maximum radius and height, respectively, of a corpse that the vehicle will be able to crush, anything over this will be uncrushable. Remember that corpse crushing has to be handled manually with the [[KAI_CrushCorpses()|]] (TODO: Add link) function.
+
+## Virtual functions
+These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and any of its' descendants.
+
+### SpawnVehicleTurret()
+#### Return type(s):
+- None
+#### Function:
+Handles spawning a turret for the vehicle based on the value of [[VehicleTurret|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#vehicleturret]]. And stores it in the vehicles' [[turret|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#turret]] pointer.
+
+### SpawnHeadlights()
+#### Return type(s):
+- None
+#### Function:
+Override this to spawn headlights for your vehicle with [[SpawnVehicleHeadlight()|]] (TODO: Add heading link to that function).
+
+### StayStillAndShoot()
+#### Parameters:
+- CheckSightFrom: The actor to check their sight to their target.
+#### Return type(s):
+- Returns true if the vehicle should stay still. False otherwise.
+#### Function:
+Checks if the vehicle should stay still to let its' turret shoot. By default this just checks if the vehicle has a turret that can shoot, and then checks if the vehicle is further from [[the enemy closest to it|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#nearestenemy]] than its' [[RetreatRange|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#retreatrange]]. If these conditions are met, it returns true.
+
+If you plan to make a vehicle that actually stays still to shoot, it is suggested that you use the base version of this virtual to just run the basic sight and distance checks, and write your own custom checks around it. The actual status changes, like putting the vehicle in its' [[StickAround|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#stickaround]] state, should also be handled inside the virtual, similar to [[ShouldAttack()|Virtual functions#shouldattack]]
+#### Example
+Here is an abridged example of a StayStillAndShoot() override from one of my (inkoalawetrust) mods. Showing how it's meant to be used by also applying status changes:
+```php
+	Override Bool StayStillAndShoot (Actor CheckSightFrom)
+	{
+		//Other custom code
+		
+		//And at last, run the standard KAI vehicle checks.
+		If (KAI_BaseVehicle.StayStillAndShoot(CheckSightFrom))
+		{
+			A_StopSound (CHAN_MOVING);
+			A_StartSound("Vehicle/ArmyCar/Idle",CHAN_IDLING,CHANF_LOOPING,attenuation:0.8);
+			//For the example, these are the important bits.
+			//ChaseTimer is how long the vehicle will stay in StickAround.
+			//And StayStillDelay is how much time the vehicle much wait before deciding to stop again.
+			ChaseTimer = Random (16,32);
+			StayStillDelay = ChaseTimer+(Random (2,4)*GameTicRate);
+			SetStateLabel ("StickAround");
+			Return True;
+		}
+		
+		Return False;
+	}
+```
+### OnTurretDeath()
+#### Parameters:
+- DeadTurret: The turret that died, normally this should just be the vehicles' turret.
+- Removed: Was the turret killed by being removed entirely ? Default is false.
+#### Return type(s):
+- None
+#### Function:
+Called when the vehicles' turret dies, useful for executing actions when that happens.
+
+## States
+### StickAround
+This is the stock state vehicles go to stay and shoot, it makes the vehicle face sideways away from its' target, and keeps it there until the [[ChaseTimer|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#chasetimer]] runs out, or until an enemy gets too close to the vehicle. It uses [[#### # sprites|https://zdoom.org/wiki/Sprite#Special_names]] to keep the sprite from before the vehicle stopped, making it work with any vehicle actor.
 
 ## Functions
 [[See here.|Vehicle functions]]

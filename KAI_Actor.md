@@ -52,3 +52,10 @@ The coordinates to the next position the NPC should move too, used by [[KAI_Wand
 **Type:** Integer
 
 How many steps the actor has taken before NextMovePos is reset, so the NPC will get a new point to move to. Used by [[KAI_Wander()]] and [[KAI_MoveAway()]] in case actor gets stuck trying to reach one position.
+## Functions
+- [[Virtual functions]]
+- [[AI functions]]
+- [[Movement functions]]
+- [[Chase functions]]
+- [[Check functions|KAI_CheckFunctions]]
+- [[Misc and utility functions]]

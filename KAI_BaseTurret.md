@@ -1,0 +1,54 @@
+# KAI_BaseTurret
+Parent class: [[KAI_BaseVehicle]]
+
+## Description
+This is the base class for the turrets that are attached to vehicle NPCs. They contain a lot of custom code, particularly code for making them able to visually aim up and down, and code that handles their semi-realistic turning/traverse.
+
+## Flags
+These are flags shared by all vehicle turrets.
+
+#### FallOnDeath
+The turret should be detached from its' vehicle when it is destroyed. Useful for making turrets that snap off their vehicle.
+
+#### DontStayAround
+If the turret has this flag, it tells its' vehicles [[StayStillAndShoot|KAI_BaseVehicle#staystillandshoot]] to return false.
+
+#### TransferDamage
+All damage the turret receives should be transferred to the vehicle it is attached to instead. Useful for vehicles where the turret is supposed to be an necessary part of the vehicle, like a tank. NOTE: Turrets with this flag must all have [[+NORADIUSDMG|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]], otherwise the damage the vehicle will receive will be doubled !!!!!
+
+#### NoCombatTraverse
+The stock code that makes the turret turn to face its' target over time based on the [[CombatAngleTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatangleturnrate]] and [[CombatPitchTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatpitchturnrate]] properties when it's in one of its' [[attack states|KAI_actor#attackstates]] does not run.
+
+## Properties
+#### MaximumPitch, MinimumPitch
+The maximum and minimum pitch that the turret can face up and down to, respectively. If both are 0, then the turret has no pitch limits. The names of the property variables themselves are MaxPitch and MinPitch.
+#### TurnAmount
+How much the turret turns back to the direction its' vehicle is facing when not in combat, this is applicable for situations like after the vehicle has stopped fighting. It's different from the turn rates of the [[CombatAngleTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatangleturnrate]] and [[CombatPitchTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatpitchturnrate]] properties !
+#### TurnSoundRadius
+How much the turrets' angle must change from the last tick before its' TurnSound can play.
+#### TurnSound
+The turning sound the turret makes when rotating.
+#### CombatAngleTurnRate
+When in combat, how many degrees per second can the turret turn horizontally to aim at its' target ? You can plug in the traverse rates of IRL turrets to give them real world traverse rates
+#### CombatPitchTurnRate
+When in combat, how many degrees per second can the turret turn vertically to aim at its' target ? You can plug in the traverse rates of IRL turrets to give them real world traverse rates
+
+## Variables
+#### TurretSnapDelay
+**Type:** Integer
+This delay can set how long it takes for the turret, after it has no target left to aim at, before it begins rotating back to facing its' vehicles' direction.
+#### TurretRotationOffset
+**Type:** Double
+The angle to offset the turret relative from its' vehicle by. Used when the turret is destroyed/killed, and also used by prop turrets.
+#### OldSoundAngle
+**Type:** Double
+The turrets' angle in the last tick, used by [[TurnSoundRadius|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#turnsoundradius]].
+#### ElevationState
+**Type:** Integer (Enum)
+The current elevation state of the turret, used to check if the turret is trying to aim too high or low up over its' pitch limits, possible values are:
+- ELEVATION_TOOHIGH: The turret is trying to aim too high up.
+- ELEVATION_INBOUNDS: The turret is within its' pitch limits and can fire at its' target normally.
+- ELEVATION_TOOLOW: The turret is trying to aim too low down.
+
+## Functions
+[[See here.|Turret functions]]

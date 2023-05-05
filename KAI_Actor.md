@@ -38,6 +38,21 @@ These are the variables that are shared by all KAI NPCs, excluding [[properties|
 **Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
 
 This is an array that stores all of the attack [[states|https://zdoom.org/wiki/Structs:State]] of a KAI NPC. This is useful for NPCs that have multiple attack states that can't all be stored in the native _MissileState_ and _MeleeState_ variables. However, it is not a replacement for them, since they are still used by native and KAI code like [[NewChaseDir()'s monster back for example|https://sourcegraph.com/github.com/ZDoom/gzdoom/-/blob/src/playsim/p_enemy.cpp?L1044-1070]]. Currently, it is mostly used by [[KAI_BaseTurret]]'s turret traverse code.
+
+Here is an example of how to assign attack states, from the PostBeginPlay() of the [[Military Vehicle Packs'|https://github.com/inkoalawetrust/Military-Vehicles-Pack/]] APC:
+```php
+	Override Void PostBeginPlay ()
+	{
+		TurretOffsets = (0.1,0,4.25);
+		Super.PostBeginPlay();
+		
+		MissileState = FindState ("DeployMarines");
+		AttackStates.Push (FindState("DeployMarines",True));
+		AttackStates.Push (FindState("SpawnLoop",True));
+		AttackStates.Push (FindState("EndDeploy",True));
+	}
+```
+
 BUG: As of 3/5/2023, there is a bug in GZDoom 4.10 where this array causes the game to sometimes hard crash when it closes. There is nothing I can really do about it until it is fixed engine-side, but it doesn't seem to have any effect on the game.
 #### LastEnemyPosition, CurrentEnemyPosition
 **Type(s):** [[Vector3|https://zdoom.org/wiki/ZScript_variables#Types:~:text=Vectors%20(Vector2%2C%20Vector3%2C%20Vector4)]]

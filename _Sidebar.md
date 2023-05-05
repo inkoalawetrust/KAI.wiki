@@ -16,6 +16,7 @@
      - [[KAI_Creature]]
         - [[KAI_Humanoid]]
      - [[KAI_BaseVehicle]]
+        - [[KAI_Headlight]]
         - [[KAI_BaseTurret]]
   - [[KAI_BaseProjectile]]
   - [[KAI_LOFRaycast]]

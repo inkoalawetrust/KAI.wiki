@@ -2,7 +2,7 @@
 Parent class: [[KAI_BaseVehicle]]
 
 ## Description
-This is the base class for the turrets that are attached to vehicle NPCs. They contain a lot of custom code, particularly code for making them able to visually aim up and down, and code that handles their semi-realistic turning/traverse.
+This is the base class for the turrets that are attached to vehicle NPCs. They contain a lot of custom code, particularly code for making them able to visually aim up and down, and code that handles their semi-realistic turning/traverse. It's also possible to create nested turrets (Turrets on turrets !).
 
 ## Flags
 These are flags shared by all vehicle turrets.

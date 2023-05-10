@@ -30,7 +30,7 @@ NPC vehicles have a configurable system that allows you to give the vehicle head
 
 ### Corpse crushing
 ![Corpse crushing](https://user-images.githubusercontent.com/56005600/236369658-b4cd2939-6c05-4ece-8b76-b4ccd7d29467.png)
-NPC vehicles have the ability to crush corpses they touch, with the maximum dimensions of a corpse they can crush being configurable through properties. Keep in mind that crushing corpses has to manually be handled with a function call (TODO: Add link to KAI_CrushCorpses()) however.
+NPC vehicles have the ability to crush corpses they touch, with the maximum dimensions of a corpse they can crush being configurable through properties. Keep in mind that crushing corpses has to manually be handled with [[a function call|Vehicle functions#kai_crushcorpses]] however.
 
 ### More features
 - Stay away from enemies by default instead of charging headfirst like Doom monsters normally do. And can retreat from targets above [[a certain threshold|KAI_Actor#threatlevelthreshold]].
@@ -50,11 +50,11 @@ A pointer to the enemy that is closest to the vehicle, if any. Used in [[KAI_Lan
 #### ChaseTimer
 **Type:** Integer
 
-How long the vehicle has been chasing its' target for since it last saw it. Used in conjunction with the [[SearchTime|]] property.
+How long the vehicle has been chasing its' target for since it last saw it. Used in conjunction with the [[SearchTime|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#searchtime]] property.
 #### StayStillDelay
 **Type:** Integer
 
-Used by the [[StayStillAndShoot|]] (TODO: Add link) virtual function to put a cap on how long until the vehicle can decided to stand around and shoot again.
+Used by the [[StayStillAndShoot|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#staystillandshoot]]  virtual function to put a cap on how long until the vehicle can decided to stand around and shoot again.
 #### Headlights
 **Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
 
@@ -62,7 +62,7 @@ A dynamic array that stores pointers to each of the vehicle's headlights. Only a
 #### HeadlightsOn
 **Type:** Boolean
 
-Returns if the headlights should currently be on, this updates every tick based on if the current sectors' light level is below the [[HeadlightLevel|]], so it should not be touched, only read.
+Returns if the headlights should currently be on, this updates every tick based on if the current sectors' light level is below the [[HeadlightLevel|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#headlightlevel]], so it should not be touched, only read.
 #### Turret
 **Type:** [[KAI_BaseTurret]] pointer
 
@@ -70,11 +70,11 @@ A pointer to the vehicles' turret, if any.
 #### TurretOffsets
 **Type:** Vector3
 
-The relative offsets to pass on top of the turrets' own attachment offsets. Turrets stick to the top of the vehicle's hitbox, so this is a useful property to perform micro-adjustments to the attachment height to fix small sprite clipping issues. Should be set before [[SpawnVehicleTurret()|]] (TODO: Add link) is called. This will be made into a property once GZDoom 4.11 releases.
+The relative offsets to pass on top of the turrets' own attachment offsets. Turrets stick to the top of the vehicle's hitbox, so this is a useful property to perform micro-adjustments to the attachment height to fix small sprite clipping issues. Should be set before [[SpawnVehicleTurret()|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#spawnvehicleturret]] is called. This will be made into a property once GZDoom 4.11 releases.
 #### LightsOnAlready
 **Type:** Boolean
 
-Used in the headlight control functions (TODO: Add link) to prevent the headlights from being turned on and off every tick. Like _HeadlightsOn_ this should not be modified, only read.
+Used in the [[headlight control functions|Vehicle functions#headlight-functions]] to prevent the headlights from being turned on and off every tick. Like _HeadlightsOn_ this should not be modified, only read.
 
 ## Flags
 These are the flags shared by all vehicles and turrets.
@@ -104,7 +104,7 @@ If an enemy is within this range of the vehicle, [[KAI_LandVehicleChase()]] shou
 How long does the vehicle keep chasing its' target after losing sight of it, before giving up ? If this is 0 or less, vehicles never stop chasing their target after it goes out of sight, like normal Doom monsters. Keep in mind that this timer updates every time [[KAI_LandVehicleChase()]] is called, not every tick !
 
 #### MaxCorpseRadius, MaxCorpseHeight
-The maximum radius and height, respectively, of a corpse that the vehicle will be able to crush, anything over this will be uncrushable. Remember that corpse crushing has to be handled manually with the [[KAI_CrushCorpses()|]] (TODO: Add link) function.
+The maximum radius and height, respectively, of a corpse that the vehicle will be able to crush, anything over this will be uncrushable. Remember that corpse crushing has to be handled manually with the [[KAI_CrushCorpses()|Vehicle-functions#kai_crushcorpses]] function.
 
 ## Virtual functions
 These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and any of its' descendants.
@@ -119,7 +119,7 @@ Handles spawning a turret for the vehicle based on the value of [[VehicleTurret|
 #### Return type(s):
 - None
 #### Function:
-Override this to spawn headlights for your vehicle with [[SpawnVehicleHeadlight()|]] (TODO: Add heading link to that function).
+Override this to spawn headlights for your vehicle with [[SpawnVehicleHeadlight()|Vehicle functions#spawnvehicleheadlight]].
 
 ### StayStillAndShoot()
 #### Parameters:

@@ -36,15 +36,19 @@ When in combat, how many degrees per second can the turret turn vertically to ai
 ## Variables
 #### TurretSnapDelay
 **Type:** Integer
+
 This delay can set how long it takes for the turret, after it has no target left to aim at, before it begins rotating back to facing its' vehicles' direction.
 #### TurretRotationOffset
 **Type:** Double
+
 The angle to offset the turret relative from its' vehicle by. Used when the turret is destroyed/killed, and also used by prop turrets.
 #### OldSoundAngle
 **Type:** Double
+
 The turrets' angle in the last tick, used by [[TurnSoundRadius|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#turnsoundradius]].
 #### ElevationState
 **Type:** Integer (Enum)
+
 The current elevation state of the turret, used to check if the turret is trying to aim too high or low up over its' pitch limits, possible values are:
 - ELEVATION_TOOHIGH: The turret is trying to aim too high up.
 - ELEVATION_INBOUNDS: The turret is within its' pitch limits and can fire at its' target normally.

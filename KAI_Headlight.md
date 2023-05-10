@@ -22,4 +22,4 @@ The offsets of the dynamic light itself, relative to the _KAI_Headlight_ dynamic
 Marks the headlight as being a backlight for the vehicle, if that's the case, then the headlights' angle is rotated 180 degrees.
 
 #### See also
-- [[Headlight functions|]] (TODO: Add links to the headlight functions heading in [[Vehicle functions]])
+- [[Headlight functions|Vehicle functions#headlight-functions]] (TODO: Add links to the headlight functions heading in [[Vehicle functions]])

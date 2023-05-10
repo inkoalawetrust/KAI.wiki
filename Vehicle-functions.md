@@ -63,7 +63,7 @@ Checks if the callers' target is a vehicle turret, and changes it if it would be
 #### Return type(s):
 - None
 #### Function:
-Handles [[crushing|https://zdoom.org/wiki/ZScript_virtual_functions#:~:text=bool-,Grind,-(bool%20items)]] any non-flying corpses the vehicle is touching. Useful for making vehicles that can crush corpses they drive or walk over. Like tanks.
+Handles [[crushing|https://zdoom.org/wiki/ZScript_virtual_functions#:~:text=bool-,Grind,-(bool%20items)]] any non-flying corpses the vehicle is touching. Useful for making vehicles that can crush corpses they drive or walk over. Like tanks. Must be called every time the vehicle moves ideally, to crush the corpses after every move.
 ## Headlight functions
 These functions handle the vehicles' [[headlight system|KAI_BaseVehicle#headlights]].
 ### TurnHeadlightsOn()

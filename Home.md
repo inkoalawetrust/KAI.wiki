@@ -15,9 +15,8 @@ The NPC base classes. For a (Mostly) full list of KAI classes, check the sidebar
    - [[KAI_BaseVehicle]]
       - [[KAI_BaseTurret]]
 
-# Functions
-* (TBD)
-
 # Guides
 * [[Loading the library/Using it in your projects]]
+* [[Adding support for KAI NPCs to your non-KAI mod]]
 * [[Making a simple vehicle NPC]]
+* [[Making a custom chase function]]

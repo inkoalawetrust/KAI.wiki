@@ -1,4 +1,5 @@
 ## KAI_LandVehicleChase ([Bool WaitState = _Null_, Int Flags = _0_, ChaseFlags = _0_, Double TurnRadius = _10_, Double FollowDist = _384_, MoveToParams Params = _Null_])
+
 #### Parameters
 - WaitState: The state the vehicle should wait in if it stopped at a delayed patrol point. Default is Null, which means that it calls [[SetIdle()|https://zdoom.org/wiki/SetIdle]].
 - Flags:
@@ -9,7 +10,8 @@
 - ChaseFlags: The A_Chase() flags to pass to the function, particularly to [[KAI_MoveTowards()]]. CHF_DONTMOVE in particular is useful for vehicle turrets, since it runs all the chase code except for the movement.
 - TurnRadius: How many degrees can the vehicle turn with each call to the function. Default is 10.
 - FollowDist: How close can a friendly vehicle get to its' friendplayer before it stops following them, to prevent dogpiling ? Default is 384 map units.
-- Params: A reference to the [[MoveToParams|]] (TODO: Add local link) struct to pass to the function, for fine tuning [[KAI_MoveTowards]].
+- Params: A reference to the _MoveToParams_ struct to pass to the function, for fine tuning [[KAI_MoveTowards()]].
+
 #### Function:
 This is the chase function used by [[vehicles|KAI_BaseVehicle]]. It has the following unique features, in addition to most normal A_Chase behavior.
 - Can drive away if its' target is [[+FRIGHTENING|https://zdoom.org/wiki/Actor_flags#FRIGHTENING]] or it's [[+FRIGHTENED|https://zdoom.org/wiki/Actor_flags]], like A_Chase() does. But will also drive away if its' target is above its' [[threat level threshold|KAI_Actor#threatlevelthreshold]], keeping 4 times its' [[RetreatRange|KAI_BaseVehicle#retreatrange]] than with normal enemies. None of this occurs if the vehicle has [[+NOFEAR|https://zdoom.org/wiki/Actor_flags#NOFEAR]], or if it's patrolling and has [[bChaseGoal|https://zdoom.org/wiki/Actor_flags#CHASEGOAL]].
@@ -20,6 +22,7 @@ This is the chase function used by [[vehicles|KAI_BaseVehicle]]. It has the foll
 - [[Can decide to stop and let its' turret fire, if it has one|KAI_BaseVehicle#staystillandshoot]].
 - Can only look for its' target for an amount of time defined by the [[SearchTime|KAI_BaseVehicle#searchtime]] property.
 - Supports ZDoom's [[patrol routes|https://zdoom.org/wiki/Monster_path]], friendly vehicles target whoever attacked their player, and Hexen boss strafing (If you want it for some reason).
+
 #### MoveToParams:
 The function can also have a reference passed to a _MoveToParams_ struct, which passes detailed parameters to [[KAI_MoveTowards()]] and [[KAI_MoveAway()]]. Allowing you to fine tune how your vehicle moves exactly. The struct has the following passable parameters that _KAI_LandVehicleChase()_ uses:
 - RunRad: The radius around which the vehicle will try to find new points to move away to when calling KAI_MoveAway(). Default is 256.
@@ -27,6 +30,7 @@ The function can also have a reference passed to a _MoveToParams_ struct, which 
 - Attempts: How many random positions to check for the vehicle to drive away to when calling KAI_MoveAway(). Default is 32.
 - StepThreshold: How many steps will the vehicle take when driving away to a certain position, before giving up and generating a new one. Default is 32.
 Note: _AngleLimit_ is not passable through this struct, it's handled by _TurnRadius_ instead.
+
 #### Example:
 Here is an example of a _KAI_LandVehicleChase() call in a vehicles' See state. With detailed parameters passed to fine tune the movement.
 ```php
@@ -42,6 +46,7 @@ And here is a more straightforward call to the function:
 ```php
 				KAI_LandVehicleChase (chaseflags:CHF_DONTIDLE,followdist:256);
 ```
+
 ### See also
 - [[Custom chase functions]]
 - [[RetreatRange|KAI_BaseVehicle#retreatrange]]

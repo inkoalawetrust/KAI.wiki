@@ -41,6 +41,7 @@ Note: This function is [[static|https://zdoom.org/wiki/ZScript_variables#Static]
 - OriginPos: The Vector3 coordinate from which the line starts.
 - FinalPos: The Vector3 coordinate at which the line ends.
 - Distance: The distance for the line to cover, in map units.
+- Params: The [[FSpawnParticleParams|https://zdoom.org/wiki/SpawnParticle_(ZScript)#FSpawnParticleParams]] struct to pass to the particles spawned.
 #### Return type(s):
 - None
 #### Function:

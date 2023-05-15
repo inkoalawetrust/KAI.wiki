@@ -17,7 +17,7 @@ If the turret has this flag, it tells its' vehicles [[StayStillAndShoot|KAI_Base
 All damage the turret receives should be transferred to the vehicle it is attached to instead. Useful for vehicles where the turret is supposed to be an necessary part of the vehicle, like a tank. NOTE: Turrets with this flag must all have [[+NORADIUSDMG|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]], otherwise the damage the vehicle will receive will be doubled !!!!!
 
 #### NoCombatTraverse
-The stock code that makes the turret turn to face its' target over time based on the [[CombatAngleTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatangleturnrate]] and [[CombatPitchTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatpitchturnrate]] properties when it's in one of its' [[attack states|KAI_actor#attackstates]] does not run.
+The stock code that makes the turret turn to face its' target over time based on the [[CombatAngleTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatangleturnrate]] and [[CombatPitchTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatpitchturnrate]] properties when it's in one of its' [[attack states|KAI_actor#attackstates]] does not run. Allowing you to write your own entirely custom logic on top of it, or simple make the turret use [[A_FaceTarget()|https://zdoom.org/wiki/A_FaceTarget]] like stock monsters do.
 
 ## Properties
 #### MaximumPitch, MinimumPitch

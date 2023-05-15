@@ -33,10 +33,26 @@ If this code is put on an actor class, and the actor has a master, then it will 
 		If (Master) SetOrigin (KAI_Math.Vec3OffsetRelative(Master,(128,0,Master.Height)),True);
 	}
 ```
+### AngleToVector3D()
+#### Parameters:
+- Angle: The angle to check at.
+- Pitch: The pitch to check at.
+- Len: How far the check extends, default is 1.0.
+#### Return type(s):
+- Returns the Vector3 position that _Angle_ and _Pitch_ are facing at _Length_ map units away.
+#### Function:
+Works like the native [[AngleToVector()|https://zdoom.org/wiki/AngleToVector]], but also accounts for pitch.
 ### IsEmptyVector3()
 #### Parameters:
 - Vec: The vector variable to check
 #### Return type(s):
-- Returns true if Vec is null, false otherwise.
+- Returns true if _Vec_ is null/NaN, false otherwise.
 #### Function:
 This function checks if _Vec_ is null, that is to say, its' value is (Double.NaN,Double.NaN,Double.NaN), or -2147483647 on each member, NOT (0,0,0).
+### IsZeroVector3()
+#### Parameters:
+- Vec: The vector variable to check
+#### Return type(s):
+- Returns true if all members of _Vec_ are 0, false otherwise.
+#### Function:
+Checks if _Vec_ is (0,0,0).

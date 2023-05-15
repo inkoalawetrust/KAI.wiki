@@ -92,7 +92,7 @@ Performs the combat traverse code that is ran every tick when the turret is in a
 ### AimAtTarget()
 #### Parameters:
 - Max_Turn, Max_Pitch, Ang_Offset, Pitch_Offset, Flags, Z_Ofs: These arguments are passed to [[A_Face()|https://zdoom.org/wiki/A_Face]] to control how fast the turret turns.
-- Tics: A multiplier that extrapolates the trajectory by _Tics_ amount into the future. Default is -1, meaning that this value is automatically determined using _[[Distance3D|https://zdoom.org/wiki/Distance3D]](Target)/AttackSpeed_ (TODO: Add link to the attack speed properties.). Can be used to add custom rangefinding code to turrets (e.g to add very small inaccuracies to the rangefinding).
+- Tics: A multiplier that extrapolates the trajectory by _Tics_ amount into the future. Default is -1, meaning that this value is automatically determined using _[[Distance3D|https://zdoom.org/wiki/Distance3D]]\(Target)\/[[AttackSpeed|KAI_BaseTurret#attackspeed-fastattackspeed]]_. Can be used to add custom rangefinding code to turrets (e.g to add very small inaccuracies to the rangefinding).
 #### Return type(s):
 - None
 #### Function:

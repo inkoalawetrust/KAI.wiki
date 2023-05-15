@@ -22,6 +22,7 @@ The stock code that makes the turret turn to face its' target over time based on
 ## Properties
 #### MaximumPitch, MinimumPitch
 Variable names: MaxPitch, MinPitch
+
 The maximum and minimum pitch that the turret can face up and down to, respectively. If both are 0, then the turret has no pitch limits.
 #### TurnAmount
 How much the turret turns back to the direction its' vehicle is facing when not in combat, this is applicable for situations like after the vehicle has stopped fighting. It's different from the turn rates of the [[CombatAngleTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatangleturnrate]] and [[CombatPitchTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatpitchturnrate]] properties !
@@ -33,6 +34,7 @@ The turning sound the turret makes when rotating.
 When in combat, how many degrees per second can the turret turn horizontally/vertically to aim at its' target ? You can plug in the traverse rates of IRL turrets to give them real world traverse rates or use your own.
 #### AttackSpeed, FastAttackSpeed
 Variable names: TurretAttackSpeed, FastTurretAttackSpeed
+
 The [[Speed|https://zdoom.org/wiki/Actor_properties#Speed]] and [[FastSpeed|https://zdoom.org/wiki/Actor_properties#FastSpeed]] of the turrets' attack, respectively. Used by [[AimAtTarget()|Turret functions#aimattarget]] to determine how far the turret should aim ahead.
 
 ## Variables

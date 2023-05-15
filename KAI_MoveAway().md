@@ -9,6 +9,7 @@
 - None
 #### Function:
 Makes the NPC run away from the _Other_ actor, similar to how A_Chase()/NewChaseDir() makes the NPC move away from their target if [[the target is scary|https://zdoom.org/wiki/Actor_flags#FRIGHTENING]] or [[they are scared|https://zdoom.org/wiki/Actor_flags#FRIGHTENED]]. Except this is a separate function, and more sophisticated too. Picking positions away from _Other_ to actually move to, instead of just inverting the movement direction.
+Actors reach the position they are supposed to run away to once they are within [[MeleeRange|https://zdoom.org/wiki/Actor_properties#MeleeRange]] of it, similar to ZDoom patrol points.
 
 #### See also
 - [[Smooth AI movement]]

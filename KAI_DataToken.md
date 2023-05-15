@@ -10,7 +10,9 @@ For a guide on adding optional KAI support to your mod, check the See also secti
 
 ## Variables
 #### ThreatLevel
-The threat level of the tokens' owner. This is the alternate way to giving an actor a threat level, as opposed to using [[the KAI_Actor property|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor/_edit#threatlevel]].
+The threat level of the tokens' owner. This is the alternate way to giving an actor a threat level, as opposed to using [[the KAI_Actor property|KAI_Actor#threatlevel]].
+#### VelocityMonster
+The owner of the token only moves by [[thrusting themselves around|KAI_CheckFunctions#isteleportingmonster]], like how players move. This is used to mark non-KAI actors so that they are handled by the [[target prediction]] code properly.
 
 #### See also
 - [[Mod interoperability]]

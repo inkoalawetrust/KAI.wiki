@@ -10,7 +10,7 @@ This page covers all the miscellaneous and utility functions included in the [[b
 #### Return type(s):
 - None
 #### Function:
-This function is one of the ways [[target prediction]] is performed, it's a more advanced version of [[VelIntercept()|https://zdoom.org/wiki/VelIntercept]] that can also account for [[normal monster movement|KAI_CheckFunctions#isteleportingmonster]]. It also includes an FOV check to prevent the shot from being led if it would straight too far off the shooters' current angle.
+This function is one of the ways [[target prediction]] is performed, it's a more advanced version of [[VelIntercept()|https://zdoom.org/wiki/VelIntercept]] that can also account for [[normal monster movement|KAI_CheckFunctions#isteleportingmonster]]. It also includes an FOV check to prevent the shot from being led if it would stray too far off the shooters' current angle.
 ### GetTeleportMoveDivision()
 #### Return type(s):
 - Returns the Vector3 of the position the (Presumably)[[teleporting monster|KAI_CheckFunctions#isteleportingmonster]] should be at in the next tick, based on [[the last and current tics' position|KAI_Actor#lastenemyposition-currentenemyposition]].

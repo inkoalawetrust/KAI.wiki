@@ -12,12 +12,12 @@ This page covers all the non-movement AI-related functions that are shared by al
 #### Function:
 This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wiki/CheckMissileRange]].
 
-### KAI_CheckMeleeRange()
+### KAI_CheckMissileRange()
 #### Parameters:
 - Other: The actor to check the missile range to.
 - Flags: The flags to use for the check. Uses, the same flags as [[KAI_CheckMeleeRange()|https://github.com/inkoalawetrust/KAI/wiki/AI-functions#kai_checkmeleerange]].
 #### Return type(s):
-- Returns true if _Other_ is in range of the target, the chance of returning true scales with the distance to the target.
+- Returns true if _Other_ is in range of the target, the chance of returning true scales with the distance to the target, like CheckMissileRange().
 #### Function:
 This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wiki/CheckMissileRange]], besides supporting 3D distance checks, it also supports the [[AggressionMultiplier|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#aggressionmultiplier]] property.
 ### KAI_Look()
@@ -30,8 +30,14 @@ This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wi
 - None
 #### Function:
 This is a generic wrapper for A_LookEx(), that includes a fix for monsters not going to their See state when they already have a target, and also makes friendly monsters not begin moving when they hear a player by default.
+### KAI_MoveTowards()
+[[For more information, click here.|KAI_MoveTowards()]]
+### KAI_MoveAway()
+[[For more information, click here.|KAI_MoveAway()]]
+### KAI_Wander()
+[[For more information, click here.|KAI_Wander()]]
 ### FindRandomMovePos()
-[[For more information, click here.|https://github.com/inkoalawetrust/KAI/wiki/FindRandomMovePos%28%29]]
+[[For more information, click here.|FindRandomMovePos()]]
 ### IsPosReachable()
 #### Parameters:
 - TargetPos: The position to check if the caller has a valid path to.
@@ -49,6 +55,11 @@ The function will sometimes return true for positions that are behind drops too 
 - Returns a pointer to the enemy that is closest to the caller, if any.
 #### Function:
 Finds the nearest enemy NPC in _Range_ of the caller that is alive, can be targeted, and is visible. And returns a pointer to them. Used by [[KAI_LandVehicleChase()]] to make vehicles stay away from enemies instead of charging headfirst like normal Doom monsters.
+### KAI_GetFriendPlayer()
+#### Return type(s):
+- Returns the callers' friendplayer.
+#### Function:
+Gets the calling NPCs' friendplayer, without running into VM aborts. In most cases, this should be used in place of plainly calling `Players[FriendPlayer]`.
 ### IsInAttackState()
 #### Return type(s):
 - Returns true if the NPC is in any particular attack state.

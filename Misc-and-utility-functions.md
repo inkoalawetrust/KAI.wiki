@@ -10,7 +10,12 @@ This page covers all the miscellaneous and utility functions included in the [[b
 - None
 #### Function:
 This function is how [[target prediction]] is performed, it adjusts the angle and pitch of the _Projectile_ actor to move it ahead of the targets' trajectory. Instead of firing it at where the target currently is. This is basically a more advanced version of [[VelIntercept()|https://zdoom.org/wiki/VelIntercept]].
-### NormalProjectileFire()
+### GetTeleportMoveDivision()
+#### Return type(s):
+- Returns the Vector3 of the position the (Presumably)[[teleporting monster|KAI_CheckFunctions#isteleportingmonster]] should be at in the next tick, based on [[the last and current tics' position|KAI_Actor#lastenemyposition-currentenemyposition]].
+#### Function:
+Used by the [[Target prediction]] code to estimate the trajectory of normal monsters that call [[TryMove()|https://zdoom.org/wiki/TryMove]] to move.
+### AddProjectileSpread()
 #### Parameters:
 - Projectile: The actor whose trajectory must be adjusted.
 - SpreadHorz: A vector2 whose X and Y components are how much random spread the _Projectile_ incurs. Similar to [[A_CustomBulletAttack()|https://zdoom.org/wiki/A_CustomBulletAttack]]'s _horz_spread_ parameter.
@@ -18,7 +23,7 @@ This function is how [[target prediction]] is performed, it adjusts the angle an
 #### Return type(s):
 - None
 #### Function:
-This function is a fallback for [[HandleTargetPrediction()|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions/_edit#handletargetprediction]] in case it can't lead the shot. It functions more or less like normal projectile shooting + spread.
+Adds randomized projectile spread to the actor, which should normally be a projectile, then [[adjusts their velocity accordingly|https://zdoom.org/wiki/Vel3DFromAngle]]. Used to add spread to projectile attacks in a manner similar to [[A_CustomBulletAttack()|https://zdoom.org/wiki/A_CustomBulletAttack]].
 ### ValidPositionAt()
 #### Parameters:
 - Offset: The Vector2 offsets relative to the calling actor from which the check should run.

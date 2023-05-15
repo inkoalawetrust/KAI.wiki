@@ -135,6 +135,7 @@ Forcibly finds a new target for the caller to chase that is not the _Avoid_ acto
 - Flags:
    - TLOF_FaceOther: Instead of firing the check at wherever the turret is facing, firing it at a direction facing _Other_. This makes the check behave more like [[A_CheckLOF()|https://zdoom.org/wiki/A_CheckLOF]].
    - TLOF_DoStayAround: The function won't turn on [[+DONTSTAYAROUND|KAI_BaseTurret#dontstayaround]] if the LOF is bad. This is done by default so if the vehicle the turret is on is [[sitting around|KAI_BaseVehicle#staystillandshoot]] to let its' turret shoot. Then it will get moving again if the turret cannot actually fire at its' target.
+   - TLOF_FriendlyFire: The attack the check is running for can hurt monsters friendly to the shooter, meaning that it should stop if an ally is in the LOF.
 #### Return type(s):
 - Returns true if the LOF is valid, false otherwise.
 #### Function:

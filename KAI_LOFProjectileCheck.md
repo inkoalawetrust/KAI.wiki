@@ -1,6 +1,9 @@
 # KAI_LOFProjectileCheck
 Parent class: [[KAI_LOFRaycast]]
 
+### Note
+The class is actually called _KAI_ProjectileLOFCheck_, I misnamed while initially writing the wiki, so use _KAI_ProjectileLOFCheck_ instead ! However there is also a renamed version of this tracer with the wrong name in case you use it (BY ACCIDENT !).
+
 ## Description
 This raycast is the basic projectile LOF check used by the KAI library. It should cover most use cases involving projectile attacks. Unlike the vanilla LOF checks, this one will also return false if an actor that would block the projectile is in the way. It also includes a few extra features, covered in the variables section below.
 
@@ -15,6 +18,11 @@ If the tracer hits an actor that would otherwise block the attack the trace is f
 **Type:** Double
 
 If the tracer misses the _Other_ actor, but the location of the missed hit is closer to the _Other_'s location that this value. Then the trace will stop, but not return [[BadLOF|KAI_LOFRaycast#badlof]]. This allows for an NPC to miss an explosive attack, but still fire it anyway if their target would be caught by the blast regardless. This will only do something if _Other_ doesn't have [[+NORADIUSDMG|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]].
+
+#### FriendlyFire
+**Type:** Boolean
+
+The attack that this LOF check is for can harm and collide with NPCs and players friendly to the [[Shooter|KAI_LOFRaycast#shooter]].
 
 ## Functions
 ### CaughtInTheBlast()

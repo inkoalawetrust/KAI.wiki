@@ -1,15 +1,16 @@
 This page covers all the miscellaneous and utility functions included in the [[base NPC class|KAI_Actor]]. Functions that don't really fall under the other categories.
 
-### HandleTargetPrediction()
+### VelInterceptEx()
 #### Parameters:
 - Projectile: The actor whose trajectory must be adjusted.
 - SpreadHorz: A vector2 whose X and Y components are how much random spread the _Projectile_ incurs. Similar to [[A_CustomBulletAttack()|https://zdoom.org/wiki/A_CustomBulletAttack]]'s _horz_spread_ parameter.
 - SpreadVert: Same as _SpreadHorz_ but for vertical spread.
 - MinDist: If the callers' target is closer than this specified distance, then the projectile will be fired straight ahead.
+- FOV: The field of view the target must be in for the intercept to occur, useful for preventing NPCs from doing things like firing from their backs.
 #### Return type(s):
 - None
 #### Function:
-This function is how [[target prediction]] is performed, it adjusts the angle and pitch of the _Projectile_ actor to move it ahead of the targets' trajectory. Instead of firing it at where the target currently is. This is basically a more advanced version of [[VelIntercept()|https://zdoom.org/wiki/VelIntercept]].
+This function is one of the ways [[target prediction]] is performed, it's a more advanced version of [[VelIntercept()|https://zdoom.org/wiki/VelIntercept]] that can also account for [[normal monster movement|KAI_CheckFunctions#isteleportingmonster]]. It also includes an FOV check to prevent the shot from being led if it would straight too far off the shooters' current angle.
 ### GetTeleportMoveDivision()
 #### Return type(s):
 - Returns the Vector3 of the position the (Presumably)[[teleporting monster|KAI_CheckFunctions#isteleportingmonster]] should be at in the next tick, based on [[the last and current tics' position|KAI_Actor#lastenemyposition-currentenemyposition]].

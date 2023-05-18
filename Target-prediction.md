@@ -1,4 +1,6 @@
-_NOTE: Target prediction isn't perfect, currently its' primary issue is that there is no way to automatically determine if the target only moves with momentum (Like players), trust me, I tried for like 2-3 days and only ended up with rage at how arcane and broken Doom physics are. So you must mark your momentum-only actors with the [[VelocityMonster|KAI_DataToken#velocitymonster]] variable if they aren't based on [[KAI_Actor]]. I will add a way to mark KAI monsters in the future, or rather make them ONLY move with momentum by default._
+> _NOTE: Target prediction isn't perfect, currently its' primary issue is that there is no way to automatically determine if the target only moves with momentum (Like players), trust me, I tried for like 2-3 days and only ended up with rage at how arcane and broken Doom physics are. So you must mark your momentum-only actors with the [[VelocityMonster|KAI_DataToken#velocitymonster]] variable if they aren't based on [[KAI_Actor]]. Or give them the [[+MOVESWITHVELOCITY|KAI_Actor#moveswithvelocity]]flag._
+***
+
 
 NPCs made using the KAI library have the ability to lead their shots when firing projectile attacks, allowing them to shoot at where their target will likely be at by the time the projectile arrives, instead of dumb firing at where their target was at the moment of shooting. This allows them to be a lot better at attacking distant and/or fast targets, instead of always missing like normal monsters do. They have two methods to do this which this page overviews.
 

@@ -58,5 +58,10 @@ The current elevation state of the turret, used to check if the turret is trying
 - ELEVATION_INBOUNDS: The turret is within its' pitch limits and can fire at its' target normally.
 - ELEVATION_TOOLOW: The turret is trying to aim too low down.
 
+#### TurretAimPos
+**Type:** Integer (Enum)
+
+What part of the target should the turret aim at by default ? This value should ONLY be one of the flags from [[A_face()|https://zdoom.org/wiki/A_Face]] as that's what this value is mostly used for (Along with offsetting line of fire checks.) The default is set to FAF_MIDDLE in PostBeginPlay(). Used to make turrets able to aim at partially obstructed enemies with [[UpdateTurretAimPos()|]] (TODO: Add link).
+
 ## Functions
 [[See here.|Turret functions]]

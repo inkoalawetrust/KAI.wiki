@@ -139,8 +139,36 @@ Forcibly finds a new target for the caller to chase that is not the _Avoid_ acto
 #### Return type(s):
 - Returns true if the LOF is valid, false otherwise.
 #### Function:
-The primary function used to do line of fire checks for turrets, it works for most normal projectile attacks, except for special projectiles like [[rippers|https://zdoom.org/wiki/Actor_flags#RIPPER]] as it does not account for any penetration. The check also includes special handling for if the _Other_ actor is behind weak cover, and if the check misses but _Other_ would still be caught in the blast. However, the _SplashRadius_ check automatically fails if _Other_ is [[immune to blast damage|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]].
+The primary function used to do line of fire checks for turrets, it works for most normal projectile attacks, except for special projectiles like [[rippers|https://zdoom.org/wiki/Actor_flags#RIPPER]] as it does not account for any penetration. The check also includes special handling for if the _Other_ actor is behind weak cover, and if the check misses but _Other_ would still be caught in the blast. However, the _SplashRadius_ check automatically fails if _Other_ is [[immune to blast damage|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]]. It also calls [[UpdateTurretAimPos()|https://github.com/inkoalawetrust/KAI/wiki/Turret-functions#updateturretaimpos]] before firing the trace, to be aim at partially covered enemies.
 This function is basically a wrapper for creating a [[KAI_LOFProjectileCheck]] tracer.
+### UpdateTurretAimPos()
+#### Parameters:
+- Offsets: The Vector3 offsets relative to the caller to fire the line of sight checks from. Default is (0,0,0).
+#### Function:
+Updates the turrets' [[TurretAimPos|KAI_BaseTurret#turretaimpos]]. By default, turrets aim at the middle of their targets' hitbox, but if the middle is obstructed (e.g by a hill), then the function will check if the turret can see the top of the target, and if that fails too, if the bottom is visible. Returning the FAF_ flag to set _TurretAimPos_ to. Used by [[KAI_TurretRefire()|https://github.com/inkoalawetrust/KAI/wiki/Turret-functions#kai_turretrefire]] and [[KAI_TurretCheckLOF|https://github.com/inkoalawetrust/KAI/wiki/Turret-functions#kai_turretchecklof]].
+#### Example:
+This is how KAI_TurretRefire() uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = UpdateTurretAimPos();`
+### GetTurretAimOffset()
+#### Function:
+Gets the height offset to use relative to the target for LOF and LOS checks based on the value of [[TurretAimPos|KAI_BaseTurret#turretaimpos]].
+#### Example:
+This is how KAI_TurretCheckLOF() uses the function to determine the height to check the turrets' target at:
+```php
+		TurretAimPos = UpdateTurretAimPos();
+		Vector3 Direction;
+		If (!(Flags & TLOF_FaceOther)/* && (Other && Distance3DSquared(Other) > 2048)&& !IsInCone(Other,10)*/)
+			Direction = (AngleToVector(Angle, Cos(Pitch)), -Sin(Pitch));
+		Else
+		{
+			If (Other)
+			{
+				Double PitchTo = PitchTo (Other,Height/2,GetTurretAimPosOffset());
+				Direction = (AngleToVector(AngleTo(Other), Cos(PitchTo)), -Sin(PitchTo));
+			}
+			Else
+				Return False; //Actor stopped existing, so no need to fire.
+		}
+```
 ### KAI_FindInLOF()
 #### Parameters:
 - Flags:

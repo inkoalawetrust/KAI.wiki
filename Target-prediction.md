@@ -1,4 +1,4 @@
-> _NOTE: Target prediction isn't perfect, currently its' primary issue is that there is no way to automatically determine if the target only moves with momentum (Like players), trust me, I tried for like 2-3 days and only ended up with rage at how arcane and broken Doom physics are. So you must mark your momentum-only actors with the [[VelocityMonster|KAI_DataToken#velocitymonster]] variable if they aren't based on [[KAI_Actor]]. Or give them the [[+MOVESWITHVELOCITY|KAI_Actor#moveswithvelocity]]flag._
+> _NOTE: Target prediction isn't perfect, currently its' primary issue is that there is no way to automatically determine if the target only moves with momentum (Like players), trust me, I tried for like 2-3 days and only ended up with rage at how arcane and broken Doom physics are. So you must mark your momentum-only actors with the [[VelocityMonster|KAI_DataToken#velocitymonster]] variable if they aren't based on [[KAI_Actor]]. Or give them the [[+MOVESWITHVELOCITY|KAI_Actor#moveswithvelocity]] flag._
 ***
 
 

@@ -23,7 +23,9 @@ _KAI_Actor_ is the base NPC class of the KAI library. It's the class from which 
 ## Flags
 These are the flags shared by all KAI NPCs.
 #### NoTargetPrediction
-The NPC will never use [[target prediction]] to lead its' shots ahead of its' target. Even if it uses [[the code required for that|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions/_edit#handletargetprediction]].
+The NPC will never use [[target prediction]] to lead its' shots ahead of its' target. Even if it uses [[the code required|Misc and utility functions#velinterceptex]] [[for that|Turret functions#aimattarget]].
+#### MovesWithVelocity
+The actor only moves by propelling itself with real momentum, like players do. Used to mark such KAI NPCs for the target prediction code to treat them differently, does nothing else by default.
 ## Properties
 These are the properties shared by all KAI NPCs.
 #### AggressionMultiplier

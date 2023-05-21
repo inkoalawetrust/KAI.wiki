@@ -118,4 +118,4 @@ Checks if _Origin_ can see _Other_. This exists because the LineTracer class KAI
 
 #### See also
 - [[Custom line of fire checks]]
-- TODO: Add link to KAI_TurretCheckLOF().
+- [[KAI_TurretCheckLOF()|Turret functions#kai_turretchecklof]]

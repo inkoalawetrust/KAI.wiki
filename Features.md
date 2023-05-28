@@ -24,4 +24,4 @@ KAI NPCs can be made to fire more intelligently at their enemies, firing at wher
 The KAI library makes it easier to create entirely custom line of fire and line of sight checks for NPCs through the [[KAI_LOFRaycast]] class, which aside from [[LineTracer|https://zdoom.org/wiki/Classes:LineTracer]]'s functionality, also includes check functions and variables that make creating new LOF checks easy.
 
 ## [[Custom chase functions]]
-TBD
+The KAI library allows for the creation of new custom chase functions for replacing A_Chase with. Along with including its' own built-in chase functions. This allows modders to make their own custom chase functions for new NPC types or specific NPCs with very unique behavior.

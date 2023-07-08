@@ -42,10 +42,11 @@ This is a generic wrapper for A_LookEx(), that includes a fix for monsters not g
 #### Parameters:
 - TargetPos: The position to check if the caller has a valid path to.
 - DistCutoff: The amount of map units to trim off the distance between the callers' pos and _TargetPos_. Useful for subtracting the radius of another actor, so that if you are checking if a position to another actor can be reached, the check doesn't return false because the actor itself is in the way.
+- Spacing: Determines how far apart the position checks from the callers' position to _TargetPos_ are. Default is 0, which makes the spacing be the diameter of the callers' hitbox.
 #### Return type(s):
 - Returns true if the caller can move up to _TargetPos_.
 #### Function:
-Checks if the caller can move from their current position towards _TargetPos_ without hitting any obstacles along the way.
+Checks if the caller can move from their current position towards _TargetPos_ without hitting any obstacles along the way. The _Spacing_ parameter can be used to patch up holes in the path check, such as corners being considered possible to cross.
 #### Bugs:
 The function will sometimes return true for positions that are behind drops too tall for the caller. It also doesn't seem to account properly for static portals. The former bug I have no idea how to fix, the latter bug I may be able to fix.
 ### FindNearestEnemy()

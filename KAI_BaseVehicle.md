@@ -55,6 +55,10 @@ How long the vehicle has been chasing its' target for since it last saw it. Used
 **Type:** Integer
 
 Used by the [[StayStillAndShoot|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#staystillandshoot]]  virtual function to put a cap on how long until the vehicle can decided to stand around and shoot again.
+#### RetreatState
+**Type:** State
+
+The vehicles' _Retreat_ state label, used by [[KAI_LandVehicleChase()]]. This works like the _SeeState_ of actors, so simply give your vehicle a state called called Retreat.
 #### Headlights
 **Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
 

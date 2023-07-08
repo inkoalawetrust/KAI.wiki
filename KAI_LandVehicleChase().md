@@ -7,6 +7,7 @@
    - LVC_NOTURRETRETARGET: [[The vehicle will not prefer targeting a vehicles' hull instead of its' turret, even if targeting the enemy vehicle directly would be easier|Vehicle functions#retargetvehiclehull]].
    - LVC_MAKEFRIENDSIDLE: Friendly vehicles will also call [[SetIdle()|https://zdoom.org/wiki/SetIdle]] when they have no target, like hostile vehicles and monsters do.
    - LVC_PLAYERASTHREATS: [[Also factor players when determining if the vehicle should drive away from powerful targets|AssessThreatLevel()#parameters]].
+   - LVC_USERETREATSTATE: Instead of calling KAI_MoveAway to run away. The function will jump straight to the vehicles'[[ RetreatState|KAI_BaseVehicle#retreatstate]].
 - ChaseFlags: The A_Chase() flags to pass to the function, particularly to [[KAI_MoveTowards()]]. CHF_DONTMOVE in particular is useful for vehicle turrets, since it runs all the chase code except for the movement.
 - TurnRadius: How many degrees can the vehicle turn with each call to the function. Default is 10.
 - FollowDist: How close can a friendly vehicle get to its' friendplayer before it stops following them, to prevent dogpiling ? Default is 384 map units.

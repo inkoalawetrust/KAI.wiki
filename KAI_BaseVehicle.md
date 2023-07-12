@@ -32,6 +32,10 @@ NPC vehicles have a configurable system that allows you to give the vehicle head
 ![Corpse crushing](https://user-images.githubusercontent.com/56005600/236369658-b4cd2939-6c05-4ece-8b76-b4ccd7d29467.png)
 NPC vehicles have the ability to crush corpses they touch, with the maximum dimensions of a corpse they can crush being configurable through properties. Keep in mind that crushing corpses has to manually be handled with [[a function call|Vehicle functions#kai_crushcorpses]] however.
 
+### Pushing and crushing
+TODO: Crushing hasn't been implemented yet as of 12/7/2023. Also need to add a video.
+In addition to being able to crush corpses, KAI vehicles also have the ability to push certain obstacles out of the way, as long as they are thrustable, and can also apply crushing damage to actors below a certain size. This behavior can be modified with several properties. Unlike corpse crushing, this mechanic is automatically handled for vehicles in [[KAI_MoveTowards()]]. It is handled using the 
+
 ### More features
 - Stay away from enemies by default instead of charging headfirst like Doom monsters normally do. And can retreat from targets above [[a certain threshold|KAI_Actor#threatlevelthreshold]].
 - Friendly vehicles keep some amount of distance between themselves and the player when following them. So players aren't dogpiled by multiple vehicles.
@@ -109,6 +113,12 @@ How long does the vehicle keep chasing its' target after losing sight of it, bef
 
 #### MaxCorpseRadius, MaxCorpseHeight
 The maximum radius and height, respectively, of a corpse that the vehicle will be able to crush, anything over this will be uncrushable. Remember that corpse crushing has to be handled manually with the [[KAI_CrushCorpses()|Vehicle-functions#kai_crushcorpses]] function.
+
+#### MaxPushMass
+The maximum mass an obstacle in the vehicles' way can have before it can no longer push it. The default is 0, which means the vehicle can't push anything when calling [[KAI_MoveTowards()]]
+
+#### MaxPushRadius, MaxPushHeight
+The maximum radius and height, respectively, that an obstacle can have before the vehicle can no longer push it away. If one if these values is 0, it will be ignored, allowing for example to only a define a max radius, but not height.
 
 ## Virtual functions
 These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and any of its' descendants.

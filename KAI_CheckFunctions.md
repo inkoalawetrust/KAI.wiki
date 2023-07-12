@@ -65,3 +65,17 @@ Returns true if _Other_ is a monster that mainly moves by teleporting from one p
 - Other: The actor to check if it is attacking one of the _Callers_' allies.
 #### Function:
 Returns true if _Other_ is targeting an ally of _Caller_, otherwise returns false. For friendly monsters, it only checks if the _Others_' target is also friendly. For hostile monsters, it checks if _Other_ is targeting them. If _Caller_ is a vehicle/turret then it checks if _Other_ is targeting its' hull or turret. If the _Caller_ has [[+NOINFIGHTSPECIES|https://zdoom.org/wiki/Actor_flags#NOINFIGHTSPECIES]], it will consider actors of the same species as _Caller_ being targeted by _Other_ to be allies.
+### CheckHitboxIntersection()
+#### Parameters:
+- A: The first actor to check.
+- B: The second actor to check.
+#### Function:
+[[Checks if the hitbox of A is intersecting with the hitbox of B.|https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection#aabb_vs._aabb]]
+### GetHitboxBoundaries.()
+#### Parameters:
+- Mo: The actor to get the hitbox boundaries of.
+#### Function:
+Gets the minimum and maximum boundaries of an actors' hitbox, and returns them as 2 vector3s.
+#### Return:
+- A vector3 with the minimum XYZ coordinates of the hitbox.
+- A vector3 with the maximum XYZ coordinates of the hitbox.

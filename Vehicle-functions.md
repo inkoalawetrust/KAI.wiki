@@ -31,6 +31,30 @@ This is how the function is used by one of the vehicles from the [[Military Vehi
 		Headlights.Push(SpawnVehicleHeadlight(Self,(128,-28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
 	}
 ```
+### KAI_VehiclePushActors()
+#### Note:
+This function must be called before the actor moves, but after the position to move to has been decided, to push any obstacles out of the way. Refer to how it's used in [[KAI_MoveTowards()]] as an example.
+#### Bug:
+As of 13/7/2023, vehicles can only push obstacles away that are not touching each other. This means that a vehicle can push a trashcan away, but not two of them next to each other for example. So far I haven't been able to get obstacles to push each other as well without the game freezing, and nobody has helped. So it'll stay this way for the foreseeable future.
+#### Parameters:
+- Source: The actor who is pushing the obstacles away, this is normally the vehicle itself.
+- MovePos: The XY position to check for pushable obstacles to push away at.
+- MaxPushRadius: The maximum radius a blocking obstacle can have before the vehicle can no longer push it, normally this value is the vehicles' [[MaxPushRadius|KAI_BaseVehicle#maxpushradius-maxpushheight]].
+- MaxPushHeight: Ditto
+- Pushovers: A pointer to an actor array can be passed to this parameter, to have pointers to all the actors that will be pushed out of the way stored.
+#### Function:
+Pushes all pushable obstacles that are intersecting the the callers' hitbox at _NextPos_ away. This must be called before the vehicle actually moves.
+### KAI_VehicleRetreat()
+#### Parameters:
+- Other: The actor to retreat from.
+- Distance: How far back to pick a position away from the _Other_ actor.
+- CheckDistance: How far ahead of the vehicle to check for obstacles, so the vehicle can try to avoid them. A value of 0 disables obstacle avoidance.
+- Slices: How many angles around the caller to check for obstacles (360 degrees / slices). A value of 0 here also disables obstacles avoidance.
+- DetourFactor, AngleLimit, ChaseFlags, Flags: These parameters work the same as in [[KAI_MoveTowards()]].
+#### Return type(s):
+- Not a return, but this does set the NPCs' [[NextMovePos|KAI_Actor#nextmovepos]].
+#### Function:
+Makes the vehicle retreat from _Other_, unlike [[KAI_MoveAway()]], this function picks the furthest _Distance_ away from the other actor, [[instead of a random spot that is the furthest|FindRandomMovePos()]]. Even more unlike KAI_MoveAway(), this function will attempt to make the vehicle avoid hitting any obstacles that are _CheckDistance_ ahead of the vehicle.
 ### KAI_LandVehicleChase()
 [[See here.|KAI_LandVehicleChase()]]
 ### HandleChaseTimer()

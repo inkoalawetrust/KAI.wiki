@@ -34,6 +34,7 @@ NPC vehicles have the ability to crush corpses they touch, with the maximum dime
 
 ### Pushing and crushing
 TODO: Crushing hasn't been implemented yet as of 12/7/2023. Also need to add a video.
+
 In addition to being able to crush corpses, KAI vehicles also have the ability to push certain obstacles out of the way, as long as they are thrustable, and can also apply crushing damage to actors below a certain size. This behavior can be modified with several properties. Unlike corpse crushing, this mechanic is automatically handled for vehicles in [[KAI_MoveTowards()]]. It is handled using the 
 
 ### More features
@@ -119,6 +120,12 @@ The maximum mass an obstacle in the vehicles' way can have before it can no long
 
 #### MaxPushRadius, MaxPushHeight
 The maximum radius and height, respectively, that an obstacle can have before the vehicle can no longer push it away. If one if these values is 0, it will be ignored, allowing for example to only a define a max radius, but not height.
+
+#### MaxCrushRadius, MaxCrushHeight
+Same as the MaxPushRadius/Height, but for how large the actors the vehicle can do crush damage to can be. Used by [[KAI_VehicleCrushObstacles()|Vehicle functions#kai_vehiclecrushobstacles]]
+
+#### CrushDamage
+How much Crush type damage the vehicle does to the actors it pushes away with each of its' steps.
 
 ## Virtual functions
 These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and any of its' descendants.

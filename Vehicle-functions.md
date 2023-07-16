@@ -41,9 +41,15 @@ As of 13/7/2023, vehicles can only push obstacles away that are not touching eac
 - MovePos: The XY position to check for pushable obstacles to push away at.
 - MaxPushRadius: The maximum radius a blocking obstacle can have before the vehicle can no longer push it, normally this value is the vehicles' [[MaxPushRadius|KAI_BaseVehicle#maxpushradius-maxpushheight]].
 - MaxPushHeight: Ditto
-- Pushovers: A pointer to an actor array can be passed to this parameter, to have pointers to all the actors that will be pushed out of the way stored.
+- Blockers: A pointer to an actor array can be passed to this parameter, to have pointers to all the actors that blocked the vehicle at _MovePos_, even if the vehicle can't necessarily push them.
 #### Function:
 Pushes all pushable obstacles that are intersecting the the callers' hitbox at _NextPos_ away. This must be called before the vehicle actually moves.
+### KAI_VehicleCrushObstacles()
+#### Parameters:
+- Victims: An array list of all the actors to apply Crush damage to.
+- Damage: How much crush damage to do to the _Victims_. Normally the vehicles' [[VehicleCrushDamage variable|KAI_BaseVehicle#crushdamage]] is passed here.
+#### Function:
+Performs crushing (The exact "Crush" damage type used by actual sector crushers) damage to the actors contained in the _Victims_ array. This function is used in conjunction with the _Blockers_ parameter of KAI_VehiclePushActors() to optionally crush the actors that blocked it's next move, even if it couldn't push them. [[If an actor in the Victims array is too large to crush|KAI_BaseVehicle#maxcrushradius-maxcrushheight]], it will be ignored.
 ### KAI_VehicleRetreat()
 #### Parameters:
 - Other: The actor to retreat from.

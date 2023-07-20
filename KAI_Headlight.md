@@ -21,5 +21,20 @@ The offsets of the dynamic light itself, relative to the _KAI_Headlight_ dynamic
 
 Marks the headlight as being a backlight for the vehicle, if that's the case, then the headlights' angle is rotated 180 degrees.
 
+#### UseSpriteRotation
+**Type:** Boolean
+
+Makes the headlight additionally take its targets' [[SpriteRotation|https://zdoom.org/wiki/Actor_properties#SpriteRotation]] into account when warping to it.
+
+#### UseCardinalAngles
+**Type:** Boolean
+
+Snaps the headlights' angle to the nearest [[sprite angle|https://zdoom.org/wiki/Sprite#Angles]] out of 8 cardinal angles. So that the headlights take the limited amount of visual rotations into account.
+
+#### SixteenAngles
+**Type:** Boolean
+
+Used in conjunction with _UseCardinalAngles_ to snap to the nearest of 16 cardinal angles instead of 8. Used for 16 angle sprites, like the ones that could be ideal for large vehicles like tanks.
+
 #### See also
 - [[Headlight functions|Vehicle functions#headlight-functions]] (TODO: Add links to the headlight functions heading in [[Vehicle functions]])

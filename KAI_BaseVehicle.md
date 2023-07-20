@@ -97,6 +97,9 @@ Disables the headlight system for the vehicle entirely.
 #### PassThreatLevelToTurrets
 If the vehicle has a [[threat level|KAI_Actor#threatlevel]], and its' turret doesn't. Then the vehicles' threat level will be passed to the turret.
 
+#### NoCrushing
+The vehicle will never crush [[enemies|Vehicle-functions#kai_vehiclecrushobstacles]] or [[corpses|Vehicle-functions#kai_crushcorpses]].
+
 ## Properties
 These are properties shared by all vehicles and turrets.
 

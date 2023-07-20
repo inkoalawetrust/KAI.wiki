@@ -56,3 +56,12 @@ This function checks if _Vec_ is null, that is to say, its' value is (Double.NaN
 - Returns true if all members of _Vec_ are 0, false otherwise.
 #### Function:
 Checks if _Vec_ is (0,0,0).
+### RotateAround()
+#### Parameters:
+- Origin: The non (0,0) origin to rotate _Vec_ around.
+- Vec: The vector to rotate around _Origin_.
+- Angle: The angle to rotate _Vec_ by.
+#### Return type(s):
+- The _Vec_ rotated X angles around _Origin_
+#### Function:
+Rotates a vector around a relative origin, as opposed to [[RotateVector()|https://zdoom.org/wiki/RotateVector]], which only rotates vectors relative to the world origin itself, and which this function is a wrapper for.

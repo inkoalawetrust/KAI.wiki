@@ -13,6 +13,9 @@ This function handles the basic tasks for spawning a vehicle turret, like settin
 - Offsets: The Vector3 offsets relative to _AttachTo_'s origin at which the light should spawn.
 - Flags:
    - VHSF_BACKLIGHT: The spawned headlight is a backlight.
+   - VHSF_SPRITEROT: The headlight takes its targets' [[SpriteRotation|https://zdoom.org/wiki/Actor_properties#SpriteRotation]] into account.
+   - VHSF_CARDINALS: The headlights snaps to the nearest of 8 [[sprite angles|https://zdoom.org/wiki/Sprite#Angles]] relative to the vehicle. To take the limited amount of rotations into account.
+   - VHSF_16ANGLES: Used in conjunction with VHSF_CARDINALS to snap the light to the nearest of 16 angles instead of 8, for 16 angle sprites.
 - LightColor: The color of the headlight, because this uses [[dynamic light actors|https://zdoom.org/wiki/Controlling_dynamic_lights]], this is a Vector3 that stores the R, G, and B colors of the the light, respectively, can be any value between 0 and 255. Is white by default (255, 255, 255).
 - Intensity: How strong the headlight is, default is 256.
 - SpotlightAngles: A Vectpr2 that stores the inner (X) and outer (Y) angles of the headlight.
@@ -35,15 +38,17 @@ This is how the function is used by one of the vehicles from the [[Military Vehi
 #### Note:
 This function must be called before the actor moves, but after the position to move to has been decided, to push any obstacles out of the way. Refer to how it's used in [[KAI_MoveTowards()]] as an example.
 #### Bug:
-As of 13/7/2023, vehicles can only push obstacles away that are not touching each other. This means that a vehicle can push a trashcan away, but not two of them next to each other for example. So far I haven't been able to get obstacles to push each other as well without the game freezing, and nobody has helped. So it'll stay this way for the foreseeable future.
+Depending on how many pushable obstacles are stacked next to each other, this function may cause game freeze in spite of the recursion failsafe !
 #### Parameters:
 - Source: The actor who is pushing the obstacles away, this is normally the vehicle itself.
 - MovePos: The XY position to check for pushable obstacles to push away at.
 - MaxPushRadius: The maximum radius a blocking obstacle can have before the vehicle can no longer push it, normally this value is the vehicles' [[MaxPushRadius|KAI_BaseVehicle#maxpushradius-maxpushheight]].
 - MaxPushHeight: Ditto
 - Blockers: A pointer to an actor array can be passed to this parameter, to have pointers to all the actors that blocked the vehicle at _MovePos_, even if the vehicle can't necessarily push them.
+- Depth: The recursion depth of the function, basically, how many times the function has called itself (Depth+1), if it goes above 32, it terminates. THIS IS NOT MEANT TO BE USED ! It's only used to make vehicles able to push multiple obstacles stacked next to each other.
 #### Function:
 Pushes all pushable obstacles that are intersecting the the callers' hitbox at _NextPos_ away. This must be called before the vehicle actually moves.
+The function can also push multiple obstacles that are stacked and collide with each other, like a bunch of traffic cones set up like bowling pins. However, the behavior is incredibly finicky due to Doom's broken physics, so it's generally recommended to just not get pushable obstacles stacked next to each other like that.
 ### KAI_VehicleCrushObstacles()
 #### Parameters:
 - Victims: An array list of all the actors to apply Crush damage to.

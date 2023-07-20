@@ -49,7 +49,7 @@ Pushes all pushable obstacles that are intersecting the the callers' hitbox at _
 - Victims: An array list of all the actors to apply Crush damage to.
 - Damage: How much crush damage to do to the _Victims_. Normally the vehicles' [[VehicleCrushDamage variable|KAI_BaseVehicle#crushdamage]] is passed here.
 #### Function:
-Performs crushing (The exact "Crush" damage type used by actual sector crushers) damage to the actors contained in the _Victims_ array. This function is used in conjunction with the _Blockers_ parameter of KAI_VehiclePushActors() to optionally crush the actors that blocked it's next move, even if it couldn't push them. [[If an actor in the Victims array is too large to crush|KAI_BaseVehicle#maxcrushradius-maxcrushheight]], it will be ignored.
+Performs crushing (The exact "Crush" damage type used by actual sector crushers) damage to the actors contained in the _Victims_ array. This function is used in conjunction with the _Blockers_ parameter of KAI_VehiclePushActors() to optionally crush the actors that blocked it's next move, even if it couldn't push them. [[If an actor in the Victims array is too large to crush|KAI_BaseVehicle#maxcrushradius-maxcrushheight]], it will be ignored. Does nothing if [[bNoCrushing|KAI_BaseVehicle#nocrushing]] is true.
 ### KAI_VehicleRetreat()
 #### Parameters:
 - Other: The actor to retreat from.
@@ -90,10 +90,8 @@ Checks if the callers' target is a vehicle turret, and changes it if it would be
 ### KAI_CrushCorpses()
 #### Parameters:
 - RadiusMultiplier: The amount to multiply the crushing radius of the vehicle by. Default is 1.0, which only crushes corpses the vehicle is touching.
-#### Return type(s):
-- None
 #### Function:
-Handles [[crushing|https://zdoom.org/wiki/ZScript_virtual_functions#:~:text=bool-,Grind,-(bool%20items)]] any non-flying corpses the vehicle is touching. Useful for making vehicles that can crush corpses they drive or walk over. Like tanks. Must be called every time the vehicle moves ideally, to crush the corpses after every move.
+Handles [[crushing|https://zdoom.org/wiki/ZScript_virtual_functions#:~:text=bool-,Grind,-(bool%20items)]] any non-flying corpses the vehicle is touching. Useful for making vehicles that can crush corpses they drive or walk over. Like tanks. Must be called every time the vehicle moves ideally, to crush the corpses after every move. Does nothing if [[bNoCrushing|KAI_BaseVehicle#nocrushing]] is true.
 ## Headlight functions
 These functions handle the vehicles' [[headlight system|KAI_BaseVehicle#headlights]].
 ### TurnHeadlightsOn()

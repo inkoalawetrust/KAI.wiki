@@ -38,7 +38,7 @@ This is how the function is used by one of the vehicles from the [[Military Vehi
 #### Note:
 This function must be called before the actor moves, but after the position to move to has been decided, to push any obstacles out of the way. Refer to how it's used in [[KAI_MoveTowards()]] as an example.
 #### Bug:
-Depending on how many pushable obstacles are stacked next to each other, this function may cause game freeze in spite of the recursion failsafe !
+Depending on how many pushable obstacles are stacked next to each other, this function may cause game freezes in spite of the recursion failsafe !
 #### Parameters:
 - Source: The actor who is pushing the obstacles away, this is normally the vehicle itself.
 - MovePos: The XY position to check for pushable obstacles to push away at.
@@ -49,6 +49,8 @@ Depending on how many pushable obstacles are stacked next to each other, this fu
 #### Function:
 Pushes all pushable obstacles that are intersecting the the callers' hitbox at _NextPos_ away. This must be called before the vehicle actually moves.
 The function can also push multiple obstacles that are stacked and collide with each other, like a bunch of traffic cones set up like bowling pins. However, the behavior is incredibly finicky due to Doom's broken physics, so it's generally recommended to just not get pushable obstacles stacked next to each other like that.
+
+If it's monsters, they will be allowed to clip through objects, since they can walk out of objects they are clipping into. This makes it feasible to push crowds of enemies around.
 ### KAI_VehicleCrushObstacles()
 #### Parameters:
 - Victims: An array list of all the actors to apply Crush damage to.

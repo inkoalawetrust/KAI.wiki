@@ -80,6 +80,15 @@ This function behaves like AngleTo(), with the exception of _AngleLimit_ which i
 - The angle to the target position.
 #### Function:
 This function behaves exactly like [[GetAngleTo()|https://github.com/inkoalawetrust/KAI/wiki/Misc-%26amp%3B-utility-functions#getangleto]], except that instead of needing the position of a specific class, it allows for passing exact Vector3 coordinates.
+### GetSpriteAngleToPos()
+#### Parameters:
+- CamPos: The position to look at the callers' sprite from. Usually this is the playerinfo camera of a player.
+- SixteenAngles: Do the callers' sprite have 16 angles instead of 8 ?
+#### Return type(s):
+- The sprite angle from the _CamPos_ to the caller. This is the actual value the renderer returns to know what sprite angle to render on the actor. So it's a value between 0 and 8 or 16, if SixteenAngles is on.
+- An actual sprite angle in 360 degrees. Such as 22.5 or 315. This value should be more useful than the direct render value.
+#### Function:
+Returns the sprite angle that is visible from _CamPos_. The code of this function is [[a direct rip of the code that GZDooms' renderer uses to determine what angle sprite to show from the perspective of the players' viewport|https://github.com/ZDoom/gzdoom/blob/62f37079a7834b813f251818d1db6c80e644d209/src/rendering/hwrenderer/scene/hw_sprites.cpp#L860-L888]].
 ### GetClosestActor()
 #### Parameters:
 - ActorList: The array of actor pointers to process. Spitting out a pointer to the actor closest to the specified position.

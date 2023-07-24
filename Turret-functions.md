@@ -55,6 +55,7 @@ This is how the autocannon turret of the APC in the [[Military Vehicles Pack|htt
 - Flags:
    - RTVF_NOTARGETCHECK: The function will run even if the turret has a target. This is explicitly specified so the function doesn't mess up the turrets' traverse when chasing a target but not shooting at it yet.
    - RTVF_RELATIVEONLY: Only rotate relative to the turrets' [[TurretRotationOffset|KAI_BaseTurret#turretrotationoffset]], even if the turret isn't dead. The behavior of this flag is also applied when the turret is killed.
+   - RTVF_ADDANGLE: The turrets' _TurretRotationOffset_ is added on the turrets' angle.
 #### Return type(s):
 - None
 #### Function:

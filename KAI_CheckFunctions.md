@@ -71,7 +71,7 @@ Returns true if _Other_ is targeting an ally of _Caller_, otherwise returns fals
 - B: The second actor to check.
 #### Function:
 [[Checks if the hitbox of A is intersecting with the hitbox of B.|https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection#aabb_vs._aabb]]
-### GetHitboxBoundaries.()
+### GetHitboxBoundaries()
 #### Parameters:
 - Mo: The actor to get the hitbox boundaries of.
 #### Function:
@@ -79,3 +79,13 @@ Gets the minimum and maximum boundaries of an actors' hitbox, and returns them a
 #### Return:
 - A vector3 with the minimum XYZ coordinates of the hitbox.
 - A vector3 with the maximum XYZ coordinates of the hitbox.
+### KAI_GetSpriteAngle()
+#### Parameters:
+- Other: The actor to get the sprite angle to.
+- ViewAngle: The angle at which _Other_ is being looked at from.
+- TicFrac: What tick fraction to use when account for actors with [[+INTERPOLATEANGLES|https://zdoom.org/wiki/Actor_flags#INTERPOLATEANGLES]]. Doesn't do anything.
+#### Function:
+Calculates the _ViewAngle_ that _Other_ is being seen from. This function is a copy of the native [[GetSpriteAngle()|https://github.com/ZDoom/gzdoom/blob/62f37079a7834b813f251818d1db6c80e644d209/src/playsim/actor.h#L1422]] function. However, it lacks the handling of actors with _+INTERPOLATEANGLES_, because of interpolation data that is not exposed to GZDoom.
+The current tick fraction can be retrieved using [[System.GetTimeFrac()|https://zdoom.org/wiki/Structs:System]], however the fraction should always be 1.0, since it's being called from the playsim, which only runs exactly every tick. Unlike other segments of the engine like the renderer (Which the native version of this function is used from) and the UI scope.
+#### Return:
+- The angle that _Other_ is being viewed from.

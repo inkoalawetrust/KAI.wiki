@@ -19,6 +19,9 @@ All damage the turret receives should be transferred to the vehicle it is attach
 #### NoCombatTraverse
 The stock code that makes the turret turn to face its' target over time based on the [[CombatAngleTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatangleturnrate]] and [[CombatPitchTurnRate|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret#combatpitchturnrate]] properties when it's in one of its' [[attack states|KAI_actor#attackstates]] does not run. Allowing you to write your own entirely custom logic on top of it, or simple make the turret use [[A_FaceTarget()|https://zdoom.org/wiki/A_FaceTarget]] like stock monsters do.
 
+#### TurnSoundNoStop
+The turn sound will wait for the last one to stop. Instead of playing every tick where the angle difference is big enough. This allows for playing longer turning sounds more effectively. Since it's assuming you will use this for long sounds. If the angle difference is no longer bigger than _TurnSoundRadius_, the turn sound will stop playing.
+
 ## Properties
 #### MaximumPitch, MinimumPitch
 Variable names: MaxPitch, MinPitch

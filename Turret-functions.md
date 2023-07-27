@@ -189,4 +189,4 @@ Finds all the actors in front of the turret or in the direction of _Other_ and o
 ## See also
 - [[KAI_BaseTurret]]
 - [[Vehicle functions]]
-- [[KAI_LandVehicleChase]]
+- [[KAI_LandVehicleChase()]]

@@ -7,6 +7,7 @@ This page covers all the non-movement AI-related functions that are shared by al
 - Flags: The flags to use for the check.
    - CMR_NOHITFRIEND: Do not run [[HitFriend()|https://zdoom.org/wiki/HitFriend]] during the check.
    - CMR_3DDISTANCE: Use [[Distance3D()|https://zdoom.org/wiki/Distance3D]] instead of [[Distance2D()|https://zdoom.org/wiki/Distance2D]] for the range check. This flag is also used by [[KAI_CheckMissileRange()|https://github.com/inkoalawetrust/KAI/wiki/AI-functions#kai_checkmissilerange]].
+   - CMR_INVERTDIST: used by KAI_CheckMissileRange(). This flag inverts the distance formula the function uses to decide if the NPC should attack, meaning that the actor is MORE likely to attack the further _Other_ is, instead of less likely. THIS FLAG ALTERS HOW THE [[AGGRESSIONMULTIPLIER|KAI_Actor#aggressionmultiplier]] WORKS !
 #### Return type(s):
 - Returns true if _Other_ is in _Range_ of the caller, false otherwise.
 #### Function:

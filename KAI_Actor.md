@@ -29,7 +29,7 @@ The actor only moves by propelling itself with real momentum, like players do. U
 ## Properties
 These are the properties shared by all KAI NPCs.
 #### AggressionMultiplier
-How much more aggressive the NPC is, used by KAI_CheckMissileRange (TODO: Add link). The lower it is the more aggressive the NPC is. Basically a multiplier version of [[MinMissileChance|https://zdoom.org/wiki/Actor_properties#MinMissileChance]], [[+MISSILEMORE|https://zdoom.org/wiki/Actor_flags#MISSILEMORE]], and [[+MISSILEEVENMORE|https://zdoom.org/wiki/Actor_flags#MISSILEMORE]]
+How much more aggressive the NPC is, used by [[KAI_CheckMissileRange|AI-functions#kai_checkmissilerange]]. The lower it is the more aggressive the NPC is. Basically a multiplier version of [[MinMissileChance|https://zdoom.org/wiki/Actor_properties#MinMissileChance]], [[+MISSILEMORE|https://zdoom.org/wiki/Actor_flags#MISSILEMORE]], and [[+MISSILEEVENMORE|https://zdoom.org/wiki/Actor_flags#MISSILEMORE]]
 #### ThreatLevel
 The NPCs' threat level, used by the [[threat assessment]] system to determine how dangerous an NPC is. Non-KAI actors can also get a threat level using the [[KAI_DataToken]] item.
 #### ThreatLevelThreshold

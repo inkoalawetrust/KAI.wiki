@@ -6,6 +6,7 @@
 - ChaseFlags: What flags from A_Chase should the function use ? Supports CHF_DONTMOVE, CHF_NODIRECTIONTURN, CHF_NORANDOMTURN, and CHF_STOPIFBLOCKED.
 - Flags:
    - KMT_CHASEGOAL: If the caller has a goal pointer, and the bChaseGoal flag on. It will follow the goal instead of the TargetPos.
+   - KMT_ZIGZAG: Causes the NPC to zig-zag when moving around, in a manner similar to [[KAI_MoveTowards()]] and A_Chase. Instead of moving towards the _TargetPos_ in a straight line.
 #### Return type(s):
 - None
 #### Function:

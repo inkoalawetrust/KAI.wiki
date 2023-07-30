@@ -6,6 +6,7 @@ This is the base class for projectiles made with the KAI library. You do not nee
 - It's based on FastProjectile, so it can properly move both with fast and slow projectiles.
 - It's got a custom trail system made for VERY fast projectiles, since the stock FastProjectile trails break down at speeds above ~120 MU/tic.
 - It has a deflection function, which makes the projectile deflect like a bullet.
+- Allows rippers to only rip each actor they hit once, and specify how many rips it can perform before losing its' ripper flag.
 - Has code that allows you to change the visual pitch of the projectile based on its' actual pitch. Similar to what [[KAI_BaseTurret]] allows for.
 - Has a virtual that is called for each trail spawned, with a pointer to the trail.
 - Not really a feature, but KAI projectiles face the direction they are heading at immediately after spawning.
@@ -23,6 +24,8 @@ KAI projectiles have the ability to deflect off of actors, complete with a spark
 Make the projectile use the stock FastProjectile trail spawning code instead of the new system.
 #### NoFriendlyFire
 The projectile will not collide with actors friendly to its' shooter.
+#### RipOnce
+Used for ripper projectiles, this flag makes them only rip through each actor they hit once, instead of ripping and applying damage multiple times, which makes handling ripper damage and LOF checks simpler. And also prevents inconsistent damage, like Revenants taking less damage than Arachnotrons due to being smaller.
 
 ## Properties
 #### TrailDelay
@@ -43,6 +46,9 @@ How much should the X and Y scale, respectively. Begin increasing from each trai
 How much should the alpha scale from each next piece. Positive amounts increase the alpha, negatives lower it.
 #### TrailLineSpacing
 How spaced apart should the trail pieces be, in map units.
+#### RipDepth
+How many rips the ripper projectile can perform before stopping.
+BUG: This flag might cause issues with tightly spaced actors, like ripping a lot more actors or doing additional damage. I've tried a few solutions but they either didn't work or made things worse.
 
 ## Functions
 ### DeflectProjectile()

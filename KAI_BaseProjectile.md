@@ -50,6 +50,12 @@ How spaced apart should the trail pieces be, in map units.
 How many rips the ripper projectile can perform before stopping.
 BUG: This flag might cause issues with tightly spaced actors, like ripping a lot more actors or doing additional damage. I've tried a few solutions but they either didn't work or made things worse.
 
+## Variables
+#### DontCollide
+The actor to ignore collision with, this is primarily set by DeflectProjectile() to prevent projectiles getting stuck inside actors.
+#### LastRipped, PreLastRipped
+Stores the last actor that was ripped by a ripper, and the actor before it that was ripped. Used by the +RIPONCE flag to stop rippers from ripping the actor they already hit. And handled by StoreLastRipped().
+
 ## Functions
 ### DeflectProjectile()
 #### Parameters:
@@ -114,6 +120,38 @@ This is how the function is used by one of the projectiles in my Military Vehicl
 - Returns true if _Other_ is hostile to the projectiles' shooter, false otherwise.
 #### Function:
 Checks if the _Other_ actor is an enemy of the projectiles' target. If the projectiles' target is a [[KAI_Actor]], then the [[IsActorHostile()|https://github.com/inkoalawetrust/KAI/wiki/Virtual-functions#isactorhostile]] virtual of the target is called. If they are not a KAI actor, the native [[IsHostile()|https://zdoom.org/wiki/IsHostile]] is called instead.
+### StoreLastRipped()
+#### Parameters:
+- Victim: The actor to store in the LastRipped pointer.
+#### Function:
+If the projectile is a ripper, this stores the actor that was hit, and the actor that was ripped before that.
+### IncrementRipDepth()
+#### Parameters:
+- Victim: The victim of the rip. Does nothing.
+- FromOverride: Set this to true if the function was called from an override to SpecialMissileHit(). If you have custom conditions for what the ripper can't rip.
+#### Function:
+Decrements the _RipDepth_ property every time the projectile successfully rips through an actor. And remove the ripper flag once it the depth equals 1 or less.
+
+NOTE:
+If your ripper projectile has additional conditions that make it ignore an actor that KAI_BaseProjectiles' SpecialMissileHit() considered a successful collision. You can undo the new rip information by storing _LastRipped_ and _PreLastRipped_ in pointers before calling Super.SpecialMissileHit(), and then reverting the pointers post-super callback. If the additional conditions failed, something like this:
+```php
+	Override Int SpecialMissileHit (Actor Victim)
+	{
+		Actor OldLastRip = LastRipped; Actor OldPreLastRip = PreLastRipped;
+		
+		Int Result = Super.SpecialMissileHit(Victim);
+		
+		If (Result == -1 && fail_conditions)
+		{
+			LastRipped = OldLastRip; PreLastRip = OldPreLastRip; //Revert pointer changes in the super callback.
+			RipDepth++; //Undo depth counter countdown.
+			Result = 1;
+		}
+		
+		Return Result;
+	}
+```
+
 ## KAI_Tracer
 _KAI_Tracer_ is the trail actor class used by the custom trail spawning code. This actor runs almost no code in its' Tick() virtual, it's purely a visual effect. It does however use existing actor flags and properties to control its' behavior:
 - ReactionTime: How long the tracer should exist before being removed, measured in tics.

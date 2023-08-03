@@ -30,7 +30,7 @@ The actor that trace is looking for, if any, in the case of line of fire checks 
 #### Mobjs
 **Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
 
-Used to store pointers to each actor that was hit by the trace, if such info is needed. This doesn't work automatically, so you need to do it manually with [[AddToMobjList()|https://github.com/inkoalawetrust/KAI/wiki/KAI_LOFRaycast#addtomobjlist]].
+Used to store pointers to each actor that was hit by the trace, if such info is needed. This doesn't work automatically, so you need to do it manually with [[AddToMobjList()|https://github.com/inkoalawetrust/KAI/wiki/KAI_LOFRaycast#addtomobjlist]]. It might also be good to null the HitActor variable of the [[TraceResults|https://zdoom.org/wiki/Classes:LineTracer#Fields]] field, particularly for ripper checks. And instead use this array, where the last actor in it will be the value of Results.HitActor.
 
 ## Functions
 Note: Tracers also have access to all the [[KAI_CheckFunctions]] functions by default.

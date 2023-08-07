@@ -33,7 +33,7 @@ How many ticks should it take after the projectile spawns before it begins spawn
 ### Custom trail properties
 These properties only matter for the custom trail spawning system.
 #### TrailActor
-The actor to use for trail pieces, must be based on KAI_Tracer (TODO: Add heading link).
+The actor to use for trail pieces, must be based on [[KAI_Tracer|KAI_BaseProjectile#kai_tracer]].
 #### MaxTrails
 The maximum length of the trail line.
 #### InitialTrailsSkipped

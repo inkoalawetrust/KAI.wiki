@@ -63,6 +63,8 @@ Performs crushing (The exact "Crush" damage type used by actual sector crushers)
 - Distance: How far back to pick a position away from the _Other_ actor.
 - CheckDistance: How far ahead of the vehicle to check for obstacles, so the vehicle can try to avoid them. A value of 0 disables obstacle avoidance.
 - Slices: How many angles around the caller to check for obstacles (360 degrees / slices). A value of 0 here also disables obstacles avoidance.
+- Flags:
+   - VRF_ZIGZAG: Instead of driving in a straight line away from _Other_. The reverse angle will randomly vary every few steps, to move in a more zig-zag pattern.
 - DetourFactor, AngleLimit, ChaseFlags, Flags: These parameters work the same as in [[KAI_MoveTowards()]].
 #### Return type(s):
 - Not a return, but this does set the NPCs' [[NextMovePos|KAI_Actor#nextmovepos]].

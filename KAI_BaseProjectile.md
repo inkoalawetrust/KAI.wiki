@@ -55,6 +55,8 @@ BUG: This flag might cause issues with tightly spaced actors, like ripping a lot
 The actor to ignore collision with, this is primarily set by DeflectProjectile() to prevent projectiles getting stuck inside actors.
 #### LastRipped, PreLastRipped
 Stores the last actor that was ripped by a ripper, and the actor before it that was ripped. Used by the +RIPONCE flag to stop rippers from ripping the actor they already hit. And handled by StoreLastRipped().
+#### LastTracerPosition, CurrentTracerPosition
+Tracks' the projectiles' tracer pointer like [[LastEnemyPosition does for NPCs|KAI_Actor#lastenemyposition-currentenemyposition]].
 
 ## Functions
 ### DeflectProjectile()
@@ -90,6 +92,25 @@ This is the SpecialMissileHit() override of the 7.62mm round from my Military Ve
 	}
 ```
 As you can see, the bullet has different deflection stats based on if it hit an indestructible NPC or player, if it hit an APC specifically, or if it hit a generic durable inorganic actor.
+### KAI_SeekerMissile()
+#### Parameters:
+- Threshold: If the projectile is within this FOV of the tracer, it will instantly face the target.
+- Strength: How much of the angle to the tracer the projectile will use, this can range from 0.0 to 1.0, 1.0 means that it instantly faces the tracer.
+- Flags: The flags to pass to the function, supports all the A_SeekerMissile flags except for SMF_PRECISE.
+   - SMF_SMART: Instead of moving to where the tracer currently is, the projectile will go to where they will be in the next tick.
+- Inaccuracy: How inaccurate should the projectile be in each axis, when tracking the tracer ? This works like actor radii, so a value of (8,8,8) will make the track position a random point within a 16x16x16 MU cube.
+- Distance, Chance: Works like the A_SeekerMissile() parameters, and only does something if SMF_LOOK is on.
+#### Return type(s):
+- Returns true if the projectile successfully tracked the tracer, like A_SeekerMissile() does.
+#### Function:
+Makes the projectile move towards its' tracer pointer, if any. This is a ZScript version of [[A_SeekerMissile()|https://zdoom.org/wiki/A_SeekerMissile]], with full 3D tracking by default. It does work differently however.
+### GetFutureTrajectory()
+#### Parameters:
+- Inaccuracy: The Vector3 passed by KAI_SeekerMissile to randomize the tracking pos with every call.
+#### Return type(s):
+- A Vector3 of where the tracer will be in the next tick.
+#### Function:
+Tracks where the projectiles' tracer will be in the next tick.
 ### UpdateProjectileElevation()
 #### Parameters:
 - FaceDown: The sprite frame to return if the projectiles' pitch is within 30 to 70 degrees.
@@ -97,6 +118,7 @@ As you can see, the bullet has different deflection stats based on if it hit an 
 - FaceStraight: The sprite frame to return if the projectiles' pitch is within 30 to -30 degrees.
 - FaceUp: The sprite frame to return if the projectiles' pitch is within -30 to -70 degrees.
 - FaceUp2: The sprite frame to return if the projectiles' pitch is below -70 degrees.
+- Mirror: If the actor is facing down, mirror the FaceDown and FaceDown2 frames vertically with [[+YFLIP|https://zdoom.org/wiki/Actor_flags#YFLIP]]. Can be used to save up on sprite elevations, similar to mirror sprites horizontally.
 #### Return type(s):
 - Returns a sprite frame number based on the conditions above.
 #### Function:

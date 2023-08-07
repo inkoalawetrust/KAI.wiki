@@ -55,8 +55,10 @@ flowchart LR
     VehicleTurretBase --> VehicleTurretProp[KAI_BaseTurretProp]
     end
 
-    subgraph Structs
+    subgraph Structs/Data classes
     MoveParams[MoveToParams]
+    ProjInfo[LOFProjInfo]
+    click ProjInfo "https://github.com/inkoalawetrust/KAI/wiki/LOFProjInfo"
     %% TODO: Probably add a link to KAI_MoveTowards on the heading that documents this struct.
     end
 

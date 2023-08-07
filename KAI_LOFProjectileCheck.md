@@ -18,13 +18,21 @@ If the tracer hits an actor that would otherwise block the attack the trace is f
 **Type:** Double
 
 If the tracer misses the _Other_ actor, but the location of the missed hit is closer to the _Other_'s location that this value. Then the trace will stop, but not return [[BadLOF|KAI_LOFRaycast#badlof]]. This allows for an NPC to miss an explosive attack, but still fire it anyway if their target would be caught by the blast regardless. This will only do something if _Other_ doesn't have [[+NORADIUSDMG|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]].
-
 #### FriendlyFire
 **Type:** Boolean
 
 The attack that this LOF check is for can harm and collide with NPCs and players friendly to the [[Shooter|KAI_LOFRaycast#shooter]].
+#### ProjInfo
+Stores a [[LOFProjInfo]] pointer, that is used to get additional info about the projectile the check is for without adding new variables and parameters to the tracer.
 
 ## Functions
+### CanRipActor()
+#### Parameters
+- Who: The actor to check if they can be ripped.
+#### Return type(s):
+- Returns true if _Who_ can be ripped. Doesn't run if the tracer has an empty _ProjInfo_ pointer.
+#### Function:
+Checks if _Who_ can be ripped like [[CantRipActor()|KAI_LOFRaycast#cantripactor]] does. But also decrements the _RipDepth_ variable in _ProjInfo_ if _RipOnce_ is true (Meaning the projectile that the check is for has the flag on) for every rippable actor passed through, allowing the trace to behave like KAI rippers, and by extension properly account for the more complex behavior they have compared to normal projectiles.
 ### CaughtInTheBlast()
 #### Return type(s):
 - Returns true if _Other_ was caught in the [[SplashRadius|https://github.com/inkoalawetrust/KAI/wiki/KAI_LOFProjectileCheck#splashradius]]. False otherwise.

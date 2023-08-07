@@ -98,6 +98,11 @@ Performs the combat traverse code that is ran every tick when the turret is in a
 - None
 #### Function:
 This is the function that handles the [[target prediction]] of turrets, based on how fast the target is going, and the travel time of the turrets' attack. Allowing the turret to actually move ahead in anticipation of the future trajectory of the target, similar to IRL anti-aircraft guns and CIWS systems.
+### AimingAheadOfTarget()
+#### Return type(s):
+- Returns true if the turret is ahead of its' target while leading its' shots. Also always returns true if [[target prediction is off|KAI_Actor#notargetprediction]].
+#### Function:
+Checks if the direction the turret is moving at matches with the direction the target is at, relative to the turrets' angle. If it's not, then the turret is ahead of its' actor while leading its' attack direction.
 ### IsInCone()
 #### Parameters:
 - Other: The actor to check fore.
@@ -137,6 +142,7 @@ Forcibly finds a new target for the caller to chase that is not the _Avoid_ acto
    - TLOF_FaceOther: Instead of firing the check at wherever the turret is facing, firing it at a direction facing _Other_. This makes the check behave more like [[A_CheckLOF()|https://zdoom.org/wiki/A_CheckLOF]].
    - TLOF_DoStayAround: The function won't turn on [[+DONTSTAYAROUND|KAI_BaseTurret#dontstayaround]] if the LOF is bad. This is done by default so if the vehicle the turret is on is [[sitting around|KAI_BaseVehicle#staystillandshoot]] to let its' turret shoot. Then it will get moving again if the turret cannot actually fire at its' target.
    - TLOF_FriendlyFire: The attack the check is running for can hurt monsters friendly to the shooter, meaning that it should stop if an ally is in the LOF.
+   - TLOF_OnlyAhead: Only return a good LOF if the turret is successfully leading its' shot ahead of the target. Useful for LOF checks for infrequent attacks, such as a cannon shot.
 #### Return type(s):
 - Returns true if the LOF is valid, false otherwise.
 #### Function:

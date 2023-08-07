@@ -73,6 +73,7 @@ Checks if the _Other_ actor is a dead prop, NPC, or player. But their corpse can
 #### Parameters:
 - Other: The actor to check.
 - RipLevel: The rip level to check for.
+- NoBossRip: Does the projectile the check is for have [[+NOBOSSRIP|https://zdoom.org/wiki/Actor_flags#NOBOSSRIP]] ? If yes, return true if _Other_ is a [[+BOSS|https://zdoom.org/wiki/Actor_flags#BOSS]].
 #### Return type(s):
 - Returns true if the specified _RipLevel_ CAN'T rip _Other_, and false if it CAN rip.
 #### Function:

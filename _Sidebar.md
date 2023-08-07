@@ -20,7 +20,7 @@
         - [[KAI_BaseTurret]]
   - [[KAI_BaseProjectile]]
   - [[KAI_LOFRaycast]]
-     - [[LOF_ProjInfo]]
+     - [[LOFProjInfo]]
      - [[KAI_BasicSightCheck]]
      - [[KAI_LOFActorFinder]]
      - [[KAI_LOFProjectileCheck]]

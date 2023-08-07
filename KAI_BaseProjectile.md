@@ -48,6 +48,7 @@ How much should the alpha scale from each next piece. Positive amounts increase 
 How spaced apart should the trail pieces be, in map units.
 #### RipDepth
 How many rips the ripper projectile can perform before stopping.
+
 BUG: This flag might cause issues with tightly spaced actors, like ripping a lot more actors or doing additional damage. I've tried a few solutions but they either didn't work or made things worse.
 
 ## Variables

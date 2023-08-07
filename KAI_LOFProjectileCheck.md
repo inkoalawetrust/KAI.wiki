@@ -7,7 +7,7 @@ The class is actually called _KAI_ProjectileLOFCheck_, I misnamed while initiall
 ## Description
 This raycast is the basic projectile LOF check used by the KAI library. It should cover most use cases involving projectile attacks. Unlike the vanilla LOF checks, this one will also return false if an actor that would block the projectile is in the way. It also includes a few extra features, covered in the variables section below.
 
-This tracer is used by KAI_TurretCheckLOF(). (TODO: Add a link to that function.)
+This tracer is used by [[KAI_TurretCheckLOF()|Turret-functions#kai_turretchecklof]].
 
 ## Variables
 #### PropHealthThreshold

@@ -15,6 +15,11 @@ The NPC base classes. For a (Mostly) full list of KAI classes, check the sidebar
    - [[KAI_BaseVehicle]]
       - [[KAI_BaseTurret]]
 
+# CVARs
+The library includes the following server-side CVARs.
+#### KAI_DebugTurretAim
+Makes [[vehicle turrets|KAI_BaseTurret]] produce 2 particle trace lines every time they call [[AimAtTarget|Turret-functions#aimattarget]]. A white line, that is aimed at the direction the turret wants to traverse to. And a yellow one, aimed at the direction the turret is actually aiming at.
+
 # Guides
 * [[Loading the library/Using it in your projects]]
 * [[Adding support for KAI NPCs to your non-KAI mod]]

@@ -18,7 +18,7 @@ flowchart LR
     Proj(KAI_BaseProjectile)
     click Proj "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseProjectile" "The base projectile class for the library"
     Trail(KAI_Tracer)
-    %% Again, technically inherites from a non-actor class, whatever.
+    %% Again, technically inherits from a non-actor class, whatever.
     Token(KAI_DataToken)
     click Token "https://github.com/inkoalawetrust/KAI/wiki/KAI_DataToken" "Token used for cross-mod compatibility"
     end
@@ -67,6 +67,8 @@ flowchart LR
     subgraph Utilty
     Meth(KAI_Math)
     click Meth "https://github.com/inkoalawetrust/KAI/wiki/KAI_Math" "Container class for generic math functions"
+    Handler(KAI_EventHandler)
+    click Handler "https://github.com/inkoalawetrust/KAI/wiki/KAI_EventHandler" "Event handler used by the library"
         subgraph Mixins
         UFunctions(KAI_UniversalFunctions)
         UFunctions -.-> MixAct

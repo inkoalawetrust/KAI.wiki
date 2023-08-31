@@ -28,6 +28,7 @@ This is the simplest way to perform target prediction on your NPCs, and is share
 _Yellow line: Where the turret is currently aiming. White line: Where the turret wants to aim._
 
 As you can see, the turret is moving ahead of the Pinky it's tracking, while also still being able to keep track of it after each shell knocks it back. As evidenced by the yellow line bouncing with every impact of the shells.
+
 **Target prediction disabled:**
 
 ![](https://github.com/inkoalawetrust/KAI/blob/main/WikiFiles/No%20Target%20Prediction.gif)

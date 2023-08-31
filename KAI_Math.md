@@ -1,6 +1,14 @@
 # KAI_Math
 _KAI_Math_ is a non-mixin container class, that has several math-related functions stored into it. These functions are all [[clearscoped|https://zdoom.org/wiki/ZScript_variables#Scope_Modifiers]] and [[static|https://zdoom.org/wiki/ZScript_variables#Static]], allowing them to be called from nearly anywhere in ZScript as needed.
 
+### LerpValue()
+#### Parameters:
+- V1, V2: The two values to interpolate between.
+- Time: The span of time to interpolate _V1_ into _V2_ over time.
+#### Return type(s):
+- Returns the interpolated value between _V1_ and _V2_.
+#### Function:
+[[Linearly interpolates|https://en.wikipedia.org/wiki/Linear_interpolation]] between two values, produce a smoothed blend of the two.
 ### LinearMap()
 #### Parameters:
 - Val: The value to map.
@@ -9,6 +17,14 @@ _KAI_Math_ is a non-mixin container class, that has several math-related functio
 - Returns a linear mapped value as a double.
 #### Function:
 Remap _Val_ from the <o_min, o_max> range to the <n_min, n_max> range. (This was written by RaveYard, not me (inkoalwetrust), so I don't know what it means.)
+### Distance3DLine()
+#### Parameters:
+- A, B: The two Vector3s the line is made out of.
+- C: The coordinate point to check.
+#### Return type(s):
+- How far away _C_ is from the line formed by _A_ and _B_.
+#### Function:
+Creates a line using _A_ and _B_ as the ends. Then calculates the lines' distance from _C_.
 ### Vec3OffsetRelative()
 #### Parameters:
 - Other: The actor to offset from.

@@ -8,6 +8,7 @@
   - [[Custom line of fire checks]]
   - [[Custom chase functions]]
 * [[Classes]]
+  - [[KAI_EventHandler]]
   - [[KAI_Math]]
   - [[KAI_UniversalFunctions]]
   - [[KAI_CheckFunctions]]

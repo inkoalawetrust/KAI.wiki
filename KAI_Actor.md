@@ -71,7 +71,7 @@ The coordinates to the next position the NPC should move too, used by [[KAI_Wand
 How many steps the actor has taken before NextMovePos is reset, so the NPC will get a new point to move to. Used by [[KAI_Wander()]], [[KAI_MoveAway()]] and [[KAI_VehicleRetreat()|Vehicle functions#kai_vehicleretreat]] in case actor gets stuck trying to reach one position.
 
 #### KAIHandler
-**Type"** [[Pointer to KAI_EventHandler|KAI_EventHandler]]
+**Type:** [[Pointer to KAI_EventHandler|KAI_EventHandler]]
 
 A pointer to the libraries' event handler. Used to access the handlers' data (e.g the projectile array) and methods, without having to perform the expensive [[Find() operation|https://zdoom.org/wiki/Events_and_handlers#:~:text=native%20Find(class%3CStaticEventHandler%3E%20type)]] every time. Instead, KAI NPCs cache this pointer to the handler once in PostBeginPlay().
 ## Functions

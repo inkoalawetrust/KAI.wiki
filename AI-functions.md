@@ -57,6 +57,14 @@ The function will sometimes return true for positions that are behind drops too 
 - Returns a pointer to the enemy that is closest to the caller, if any.
 #### Function:
 Finds the nearest enemy NPC in _Range_ of the caller that is alive, can be targeted, and is visible. And returns a pointer to them. Used by [[KAI_LandVehicleChase()]] to make vehicles stay away from enemies instead of charging headfirst like normal Doom monsters.
+### GetFAFAimPos()
+#### Parameters:
+- Other: The actor to get the proper aim position to.
+- Offsets: The Vector3 offsets relative to the caller to fire the line of sight checks from. Default is (0,0,0).
+#### Function:
+Returns which part of the _Other_ actor the calling NPC can shoot at. Using [[the A_Face() flags|https://zdoom.org/wiki/A_Face]]. By default, it returns FAF_MIDDLE, but if the middle of the _Other_ actor is covered, it will return FAF_TOP, and if that is blocked too, it will return FAF_BOTTOM. If the whole actor is blocked, it falls back to FAF_MIDDLE. Used by [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] and [[KAI_TurretCheckLOF|Turret-functions#kai_turretchecklof]].
+#### Example:
+This is how [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = GetFAFAimPos(Target);`
 ### KAI_GetFriendPlayer()
 #### Return type(s):
 - Returns the callers' friendplayer.

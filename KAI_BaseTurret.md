@@ -60,7 +60,7 @@ The current elevation state of the turret, used to check if the turret is trying
 #### TurretAimPos
 **Type:** Integer (Enum)
 
-What part of the target should the turret aim at by default ? This value should ONLY be one of the flags from [[A_Face()|https://zdoom.org/wiki/A_Face]] as that's what this value is mostly used for (Along with offsetting line of fire checks.) The default is set to FAF_MIDDLE in PostBeginPlay(). Used to make turrets able to aim at partially obstructed enemies with [[UpdateTurretAimPos()|Turret functions#updateturretaimpos]].
+What part of the target should the turret aim at by default ? This value should ONLY be one of the flags from [[A_Face()|https://zdoom.org/wiki/A_Face]] as that's what this value is mostly used for (Along with offsetting line of fire checks.) The default is set to FAF_MIDDLE in PostBeginPlay(). Used to make turrets able to aim at partially obstructed enemies with [[GetFAFAimPos()|AI-functions#getfafaimpos]].
 
 ## Functions
 [[See here.|Turret functions]]

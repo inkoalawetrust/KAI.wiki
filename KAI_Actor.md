@@ -23,7 +23,7 @@ _KAI_Actor_ is the base NPC class of the KAI library. It's the class from which 
 ## Flags
 These are the flags shared by all KAI NPCs.
 #### NoTargetPrediction
-The NPC will never use [[target prediction]] to lead its' shots ahead of its' target. Even if it uses [[the code required|Misc and utility functions#velinterceptex]] [[for that|Turret functions#aimattarget]].
+The NPC will never use [[target prediction]] to lead its' shots ahead of its' target. Even if it uses [[the code required|Misc and utility functions#velinterceptex]] [[for that|Misc-and-utility-functions#aimattarget]]
 #### MovesWithVelocity
 The actor only moves by propelling itself with real momentum, like players do. Used to mark such KAI NPCs for the target prediction code to treat them differently, does nothing else by default.
 ## Properties
@@ -34,6 +34,10 @@ How much more aggressive the NPC is, used by [[KAI_CheckMissileRange|AI-function
 The NPCs' threat level, used by the [[threat assessment]] system to determine how dangerous an NPC is. Non-KAI actors can also get a threat level using the [[KAI_DataToken]] item.
 #### ThreatLevelThreshold
 Specifies a threshold for a [[threat level|https://github.com/inkoalawetrust/KAI/wiki/AssessThreatLevel()#threat-levels]], you can use this property to make your NPC perform a special action if another actors' threat level is at or above this level. Like using different attacks. Used by [[KAI_LandVehicleChase()]] to make vehicles drive away from NPCs at or above this threshold.
+#### Inaccuracy
+A Vector3 variable that specifies the radius of a box in each axis. In which the actors' aim will randomly vary within while [[target prediction|Misc-and-utility-functions#aimattarget]] is enabled. The actor slowly moves to the inaccurate position over time, and once within a tenth of the distance or less of it, a new random position within this box will be set for it to move to. In short, this function allows you to add inaccuracy to actors with predictive aiming.
+#### InaccuracyFrequency
+Determines how fast the actors' aim shifts between inaccurate positions. Default is 0.1.
 ## Variables
 These are the variables that are shared by all KAI NPCs, excluding [[properties|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor/_edit#properties]].
 #### AttackStates
@@ -74,6 +78,19 @@ How many steps the actor has taken before NextMovePos is reset, so the NPC will 
 **Type:** [[Pointer to KAI_EventHandler|KAI_EventHandler]]
 
 A pointer to the libraries' event handler. Used to access the handlers' data (e.g the projectile array) and methods, without having to perform the expensive [[Find() operation|https://zdoom.org/wiki/Events_and_handlers#:~:text=native%20Find(class%3CStaticEventHandler%3E%20type)]] every time. Instead, KAI NPCs cache this pointer to the handler once in PostBeginPlay().
+#### OldAngle
+**Type:** Double
+
+The angle the actor was facing at in the last tick.
+#### InaccuracyOffset
+**Type:** Vector3
+
+The current ([[Interpolated|KAI_Math#lerpvalue]]) inaccurate position that is added to the actors' [[aiming|Misc-and-utility-functions#aimattarget]]. These coordinates are relative to the targets' current position, and added on top of it as noise, to make the actor have imperfect aim.
+
+#### NextInaccuracyOffset
+**Type:** Vector3
+
+The relative position that _InaccuracyOffset_ is interpolating towards over time. Once the two vectors are within a tenth of the original distance or less of each other, this vector is update to a new random value based on the _Inaccuracy_ property.
 ## Functions
 - [[Virtual functions]]
 - [[AI functions]]

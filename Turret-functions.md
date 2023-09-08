@@ -91,18 +91,9 @@ Updates [[TurretSnapDelay|KAI_BaseTurret#turretsnapdelay]], when it reaches 0, t
 #### Function:
 Performs the combat traverse code that is ran every tick when the turret is in any of its' [[attack states|KAI_Actor#attackstates]]. This is basically a wrapper for AimAtTarget(), that takes the turret's [[CombatAngleTurnRate|KAI_BaseTurret#CombatAngleTurnRate]] and [[CombatPitchTurnRate|KAI_BaseTurret#CombatPitchTurnRate]] and divides them by the tics per second. Making the turret turn over time in degrees per second. This function can also be called in state sequences that are not attack states. Such as calling it in 1-tic long See states on turrets, to make them continue leading their aim direction even when not shooting. Which is something you should likely do anyway if you want turrets to lead their shots without [[HandleTargetPrediction()|Misc and utility functions#handletargetprediction]].
 ### AimAtTarget()
-#### Parameters:
-- Max_Turn, Max_Pitch, Ang_Offset, Pitch_Offset, Flags, Z_Ofs: These arguments are passed to [[A_Face()|https://zdoom.org/wiki/A_Face]] to control how fast the turret turns.
-- Tics: A multiplier that extrapolates the trajectory by _Tics_ amount into the future. Default is -1, meaning that this value is automatically determined using _[[Distance3D|https://zdoom.org/wiki/Distance3D]]\(Target)\/[[AttackSpeed|KAI_BaseTurret#attackspeed-fastattackspeed]]_. Can be used to add custom rangefinding code to turrets (e.g to add very small inaccuracies to the rangefinding).
-#### Return type(s):
-- None
-#### Function:
-This is the function that handles the [[target prediction]] of turrets, based on how fast the target is going, and the travel time of the turrets' attack. Allowing the turret to actually move ahead in anticipation of the future trajectory of the target, similar to IRL anti-aircraft guns and CIWS systems.
+[[See here|Misc-and-utility-functions#aimattarget]]
 ### AimingAheadOfTarget()
-#### Return type(s):
-- Returns true if the turret is ahead of its' target while leading its' shots. Also always returns true if [[target prediction is off|KAI_Actor#notargetprediction]].
-#### Function:
-Checks if the direction the turret is moving at matches with the direction the target is at, relative to the turrets' angle. If it's not, then the turret is ahead of its' actor while leading its' attack direction.
+[[See here|Misc-and-utility-functions#aimingaheadoftarget]]
 ### IsInCone()
 #### Parameters:
 - Other: The actor to check fore.

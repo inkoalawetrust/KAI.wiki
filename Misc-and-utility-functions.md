@@ -16,6 +16,20 @@ This function is one of the ways [[target prediction]] is performed, it's a more
 - Returns the Vector3 of the position the (Presumably)[[teleporting monster|KAI_CheckFunctions#isteleportingmonster]] should be at in the next tick, based on [[the last and current tics' position|KAI_Actor#lastenemyposition-currentenemyposition]].
 #### Function:
 Used by the [[Target prediction]] code to estimate the trajectory of normal monsters that call [[TryMove()|https://zdoom.org/wiki/TryMove]] to move.
+### AimAtTarget()
+#### Parameters:
+- Max_Turn, Max_Pitch, Ang_Offset, Pitch_Offset, Flags, Z_Ofs: These arguments are passed to [[A_Face()|https://zdoom.org/wiki/A_Face]] to control how fast the turret turns.
+- Tics: A multiplier that extrapolates the trajectory by _Tics_ amount into the future. Default is -1, meaning that this value is automatically determined using _[[Distance3D|https://zdoom.org/wiki/Distance3D]]\(Target)\/AttackSpeed_. Can be used to add custom rangefinding code to actors (e.g to add very small inaccuracies to the rangefinding).
+- AttackSpeed, FastAttackSpeed: Passes how fast the projectile attack moves at, to allow the function to make the actor face towards the correct direction. FastAttackSpeed is what the projectiles' speed is with -fastmonsters enabled.
+#### Return type(s):
+- None
+#### Function:
+This is the function that handles the advanced [[target prediction]] of actors, based on how fast the target is going, and the travel time of the actors' attack. Allowing the NPC to actually move ahead in anticipation of the future trajectory of the target, similar to IRL anti-aircraft guns and CIWS systems.
+### AimingAheadOfTarget()
+#### Return type(s):
+- Returns true if the actor is ahead of its' target while leading its' shots. Also always returns true if [[target prediction is off|KAI_Actor#notargetprediction]].
+#### Function:
+Checks if the direction the actor is moving at matches with the direction the target is at, relative to the turrets' angle. If it's not, then the turret is ahead of its' actor while leading its' attack direction.
 ### AddProjectileSpread()
 #### Parameters:
 - Projectile: The actor whose trajectory must be adjusted.

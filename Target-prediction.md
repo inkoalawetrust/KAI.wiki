@@ -34,7 +34,7 @@ As you can see, the turret is moving ahead of the Pinky it's tracking, while als
 ![](https://github.com/inkoalawetrust/KAI/blob/main/WikiFiles/No%20Target%20Prediction.gif)
 
 #### See also:
-- [[VelInterceptEx()|https://github.com/inkoalawetrust/KAI/wiki/Misc-and-utility-functions/#velinterceptex]]
-- [[AimAtTarget|Turret functions#aimattarget]]
+- [[VelInterceptEx()|Misc-and-utility-functions#velinterceptex]]
+- [[AimAtTarget|Misc-and-utility-functions#aimattarget]]
 - [[AttackSpeed & FastAttackSpeed|KAI_BaseTurret#attackspeed-fastattackspeed]]
-- [[LastEnemyPosition & CurrentEnemyPosition|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#lastenemyposition-currentenemyposition]]
+- [[LastEnemyPosition & CurrentEnemyPosition|KAI_Actor#lastenemyposition-currentenemyposition]]

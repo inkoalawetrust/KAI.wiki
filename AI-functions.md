@@ -44,6 +44,7 @@ This is a generic wrapper for A_LookEx(), that includes a fix for monsters not g
 - TargetPos: The position to check if the caller has a valid path to.
 - DistCutoff: The amount of map units to trim off the distance between the callers' pos and _TargetPos_. Useful for subtracting the radius of another actor, so that if you are checking if a position to another actor can be reached, the check doesn't return false because the actor itself is in the way.
 - Spacing: Determines how far apart the position checks from the callers' position to _TargetPos_ are. Default is 0, which makes the spacing be the diameter of the callers' hitbox.
+- IgnoreActors: Makes the check ignore any blocking actors in the way by temporarily enabling [[+THRUACTORS|https://zdoom.org/wiki/Actor_flags#THRUACTORS]].
 #### Return type(s):
 - Returns true if the caller can move up to _TargetPos_.
 #### Function:
@@ -64,7 +65,12 @@ Finds the nearest enemy NPC in _Range_ of the caller that is alive, can be targe
 #### Function:
 Returns which part of the _Other_ actor the calling NPC can shoot at. Using [[the A_Face() flags|https://zdoom.org/wiki/A_Face]]. By default, it returns FAF_MIDDLE, but if the middle of the _Other_ actor is covered, it will return FAF_TOP, and if that is blocked too, it will return FAF_BOTTOM. If the whole actor is blocked, it falls back to FAF_MIDDLE. Used by [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] and [[KAI_TurretCheckLOF|Turret-functions#kai_turretchecklof]].
 #### Example:
-This is how [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = GetFAFAimPos(Target);`
+This is how [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = GetFAFAimPos(Target);
+### KAI_NPCUseLines()
+#### Return type(s):
+- Returns true if the NPC used a line.
+#### Function:
+Makes the NPC use any pushable and usable lines it touches, similar to the native line using code of monsters. Used by [[KAI_MoveTowards()]]
 ### KAI_GetFriendPlayer()
 #### Return type(s):
 - Returns the callers' friendplayer.

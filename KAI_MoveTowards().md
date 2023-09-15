@@ -7,10 +7,11 @@
 - Flags:
    - KMT_CHASEGOAL: If the caller has a goal pointer, and the bChaseGoal flag on. It will follow the goal instead of the TargetPos.
    - KMT_ZIGZAG: Causes the NPC to zig-zag when moving around, in a manner similar to [[KAI_MoveTowards()]] and A_Chase. Instead of moving towards the _TargetPos_ in a straight line.
+   - KMT_NOLINEUSE: The NPC will not use any monster push and use lines it collides with. This can be used to allow monsters to run their own line use code.
 #### Return type(s):
 - None
 #### Function:
-Makes the NPC move to _TargetPos_. This is THE main movement function for KAI NPCs, all other built-in functions use this to move, and are basically wrappers for it. The function also supports the [[+CANTLEAVEFLOORPIC|https://zdoom.org/wiki/Actor_flags#CANTLEAVEFLOORPIC]] flag, treating sectors with different floor textures as obstacles.
+Makes the NPC move to _TargetPos_. This is THE main movement function for KAI NPCs, all other built-in functions use this to move, and are basically wrappers for it. The function also supports the [[+CANTLEAVEFLOORPIC|https://zdoom.org/wiki/Actor_flags#CANTLEAVEFLOORPIC]] flag, treating sectors with different floor textures as obstacles, and using monster pushable and usable lines.
 #### Example:
 This Pinky does nothing besides follow the first enemy it sees and play it's active sound.
 ```php

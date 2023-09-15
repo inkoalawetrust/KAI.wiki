@@ -5,6 +5,9 @@
 - RunRad: The radius around which to find a viable position to run away to. Default is 128 map units.
 - MaxSteps: How many steps the actor is allowed to take before having to find a new position to move away to. Default is 32.
 - DetourFactor, AngleLimit, ChaseFlags, Flags: These parameters work the same as in [[KAI_MoveTowards()|https://github.com/inkoalawetrust/KAI/wiki/KAI_MoveTowards%28%29#parameters]]
+- KMAFlags: Passes flags exclusive to this function like
+   - KMA_STRAIGHT: The NPC will move away from _Other_ in a straight line instead of [[picking a random position furthest away|FindRandomMovePos()]] from _Other_.
+   - KMA_USECORNERS: In addition to moving away from _Other_, the NPC will also try and run behind corners where _Other_ has no line of sight to the NPC.
 #### Return type(s):
 - None
 #### Function:

@@ -14,33 +14,7 @@ Generates a number of random positions around the caller, filtering out the inva
 #### Example:
 This is how KAI_MoveAway() uses the function. It picks a random position that is the furthest from the actor the NPC needs to run from. And runs there.
 ```php
-	Void KAI_MoveAway (Actor Other, Int Attempts = 32, Double RunRad = 128, Int MaxSteps = 32, Double DetourFactor = 1.0, Double AngleLimit = 10, Int ChaseFlags = 0, Int Flags = 0)
-	{
-		If (!Other) Return;
-		
-		//Got a goal to head to, no time to get spooked.
-		If (Flags & KMT_CHASEGOAL && Goal && bChaseGoal)
-		{
-			KAI_MoveTowards (Goal.Pos, DetourFactor, AngleLimit, ChaseFlags, Flags);
-			Return;
-		}
-		
-		//If there's already a prior position to move to, begin moving there instead. Until within melee range of that position.
-		If (!KAI_Math.IsEmptyVector3 (NextMovePos) && NewPosStepCount <= MaxSteps && Level.Vec3Diff (Pos,NextMovePos).Length() >= MeleeRange)
-		{
-			KAI_MoveTowards (NextMovePos, DetourFactor, AngleLimit, ChaseFlags, Flags);
-			NewPosStepCount++;
-			Return;
-		}
-		//Once the position is reached, empty the the NextMovePos vector;
-		Else
-		{
-			NextMovePos = (Double.NaN,Double.NaN,Double.NaN);
-			NewPosStepCount = 0;
-		}
-		
-		NextMovePos = FindRandomMovePos (Other.Pos,Attempts,RunRad,FRMP_FURTHEST); //Pick whichever position is the furthest from Other.
-	}
+	NextMovePos = FindRandomMovePos (Other.Pos,Attempts,RunRad,FRMP_FURTHEST); //Pick whichever position is the furthest from Other.
 ```
 
 #### See also

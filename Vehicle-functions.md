@@ -1,3 +1,5 @@
+> NOTE: For a list of functions shared by both vehicles and [[humanoids|KAI_Humanoid]], [[look here|Shared-humanoid-and-vehicle-functions]] !
+
 These are the ZScript functions shared by all vehicles and turrets.
 
 ### SpawnVehicleTurret()

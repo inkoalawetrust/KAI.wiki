@@ -25,6 +25,7 @@
      - [[KAI_BasicSightCheck]]
      - [[KAI_LOFActorFinder]]
      - [[KAI_LOFProjectileCheck]]
+     - [[KAI_HitChanceTracer]]
   - [[KAI_DataToken]]
 * [[Functions]]
   - Base NPC functions
@@ -38,6 +39,7 @@
         - [[KAI_Wander()]]
      - [[Misc and utility functions]]
   - [[Chase functions]]
+  - [[Shared humanoid and vehicle functions]]
   - [[Vehicle functions]]
      - [[KAI_LandVehicleChase()]]
      - [[Turret functions]]

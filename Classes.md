@@ -31,12 +31,15 @@ flowchart LR
     BaseRay --> SeeRay
     BaseRay --> FindRay
     BaseRay --> LOFCheck
+    BaseRay --> HitChanceRay
     SeeRay[KAI_BasicSightCheck]
     click SeeRay "https://github.com/inkoalawetrust/KAI/wiki/KAI_BasicSightCheck" "A CheckSight() like tracer for sight checks"
     FindRay[KAI_LOFActorFinder]
     click FindRay "https://github.com/inkoalawetrust/KAI/wiki/KAI_LOFActorFinder" "Raycast that stores every actor it hits in an array"
     LOFCheck[KAI_ProjectileLOFCheck]
     click LOFCheck "https://github.com/inkoalawetrust/KAI/wiki/KAI_LOFProjectileCheck" "The basic LOF check tracer for projectiles"
+    HitChanceRay[KAI_HitChanceTracer]
+    click HitChanceRay "https://github.com/inkoalawetrust/KAI/wiki/KAI_HitChanceTracer" "The tracer fired by DetermineHitChance()'s Smart algorithm"
     end
 
     %% The NPC class tree, the star of the show.

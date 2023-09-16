@@ -5,6 +5,7 @@ Child classes:
 * [[KAI_BasicSightCheck]]
 * [[KAI_LOFActorFinder]]
 * [[KAI_LOFProjectileCheck]]
+* [[KAI_HitChanceTracer]]
 
 ## Description
 _KAI_LOFRaycast_ is the base LineTracer class for making custom line of fire/sight checks. Its purpose is to allow for easily making custom checks, such as a check for a unique attack an actor might have. Custom casts can be made and used by non [[KAI_Actor]] NPCs as well, of course.

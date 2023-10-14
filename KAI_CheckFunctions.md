@@ -89,3 +89,10 @@ Calculates the _ViewAngle_ that _Other_ is being seen from. This function is a c
 The current tick fraction can be retrieved using [[System.GetTimeFrac()|https://zdoom.org/wiki/Structs:System]], however the fraction should always be 1.0, since it's being called from the playsim, which only runs exactly every tick. Unlike other segments of the engine like the renderer (Which the native version of this function is used from) and the UI scope.
 #### Return:
 - The angle that _Other_ is being viewed from.
+### GetSwimmable3DFloor()
+#### Parameters:
+- Other: The actor to check.
+#### Function:
+Checks if the actor is within a swimmable 3D floor, and if they are, returns a pointer to it.
+#### Return:
+A pointer to the swimmable 3D floor _Other_ is in, if any.

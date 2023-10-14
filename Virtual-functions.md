@@ -40,9 +40,9 @@ By default, this virtual is a mostly direct ZScript rip of [[A_Chase's attack de
 #### Parameters:
 - None
 #### Return type(s):
-- None
+- Returns true or false, if it returns false, the rest of KAI_Wander() is not called.
 #### Function:
-Allows executing code every time [[KAI_Wander()|https://github.com/inkoalawetrust/KAI/wiki/Movement-functions#kai_wander]] is called.
+Allows executing code every time [[KAI_Wander()|https://github.com/inkoalawetrust/KAI/wiki/Movement-functions#kai_wander]] is called, or aborting the functions' execution.
 ### GetAttackLocation()
 #### Parameters:
 - None

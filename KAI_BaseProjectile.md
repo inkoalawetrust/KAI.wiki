@@ -4,6 +4,7 @@ Parent class: [[FastProjectile|https://zdoom.org/wiki/Classes:FastProjectile]]
 ## Description
 This is the base class for projectiles made with the KAI library. You do not need to make projectiles based on this class, but does so does provide some benefits:
 - It's based on FastProjectile, so it can properly move both with fast and slow projectiles.
+- Unlike fast projectiles, gravity and bouncing/reflecting work on KAI projectiles just like they do on standard ones.
 - It's got a custom trail system made for VERY fast projectiles, since the stock FastProjectile trails break down at speeds above ~120 MU/tic.
 - It has a deflection function, which makes the projectile deflect like a bullet.
 - Allows rippers to only rip each actor they hit once, and specify how many rips it can perform before losing its' ripper flag.

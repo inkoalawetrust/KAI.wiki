@@ -48,7 +48,7 @@ Worst case scenario, the crouching sprites are in different animation frames, in
 					}
 				}
 ```
-### KAI_HandleClimb()
+### KAI_HandleClimbing()
 #### Parameters:
 - ClimbToPos: A reference to a vector3 which will be set to the position the function has determined the caller needs to climb up to. Pass Null to this if it's not needed, for some reason.
 - JumpToPos: Ditto, but with the position the caller should jump too if the ledge is 'just' out of reach.

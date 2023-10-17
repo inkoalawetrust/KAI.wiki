@@ -14,7 +14,7 @@ Stores pointers to every projectile currently in the map that hasn't vanished or
 			//Run code here. Proj can be whatever pointer name you want to give to the currently iterated projectile.
 		}
 ```
-#### ProjectileList
+#### AllVehicles
 **Type:** Dynamic [[KAI_BaseVehicle]] array
 
 Stores pointers to every KAI vehicle in the map, vehicles are only removed from the array once destroyed, so dead vehicles still stay in.

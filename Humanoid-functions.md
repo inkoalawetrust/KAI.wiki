@@ -2,4 +2,71 @@
 
 These are the ZScript functions available to intelligent non-vehicle NPCs.
 
-TODO: Actually make enough progress with my marine NPC to begin making exclusive KAI_Humanoid code.
+### KAI_HandleCrouching()
+NOTE: This function only handles dynamically changing the actors' height, it doesn't do any necessary visual changes !
+#### Parameters:
+- UncrouchedHeight: The standard height at which the actor stays uncrouched at, usually this is simply the actors' Default.Height.
+- CrouchedHeight: The height which the actor can down crouch to.
+- ChangeHeight: Should the actors' height actually be altered at all ? Default is true.
+#### Return type(s):
+- Returns true if the caller needs to crouch. Generally the return is passed to a boolean that tracks if the actor is crouching currently.
+#### Function:
+Handles changing the height of an actor by checking if their next step is blocked, if the obstacle is closer down than `UncrouchedHeight`, but taller than `CrouchedHeight`, then the actor will change their height to the latter value to crouch under the obstacle. This function can account for 3D floors, blocking actors, and normal sector ceilings.
+#### Example:
+The function updates automatically, so the only real setup needed is something like this:
+
+`Crouching = KAI_HandleCrouching()`
+
+But it doesn't actually handle any necessary visual changes. To change how the actor looks, you can keep track of what the function returns, to dynamically alter the actors' sprites every time they move, for example, if the crouched and uncrouched sprites are in separate sprite names (e.g MARC and MARF, respectively), then dynamically changing the sprites can be as simple as this:
+
+`If (Crouching) Sprite = GetSpriteIndex ('MARC');`
+
+Worst case scenario, the crouching sprites are in different animation frames, in that case, remapping the frames themselves will be needed, like shown below:
+
+```
+				//Wiki note, in this case, the uncrouched move sprites are MARF JKLM, and have to be remapped to MARC ABCD.
+				If (Crouching) //Remap movement animation, the actual hitbox change is handled by SM_Chase().
+				{
+					Sprite = GetSpriteIndex ('MARC');
+					//Remap sprite frames, man this shit looks incomprehensible if you don't have like 4 years of experience making GZDoom mods.
+					Switch (Frame)
+					{
+						Default:
+							Break;
+						Case 9: //J
+							Frame = 0; //A
+							Break;
+						Case 10: //K
+							Frame = 1; //B
+							Break;
+						Case 11: //L
+							Frame = 2; //C
+							Break;
+						Case 12: //M
+							Frame = 3; //D
+							Break;
+					}
+				}
+```
+### KAI_HandleClimb()
+#### Parameters:
+- ClimbToPos: A reference to a vector3 which will be set to the position the function has determined the caller needs to climb up to. Pass Null to this if it's not needed, for some reason.
+- JumpToPos: Ditto, but with the position the caller should jump too if the ledge is 'just' out of reach.
+- ClimbState: The state the NPC should go to so they can climb up, if any, default is `Climb`. Passing Null (No quotes) will not trigger a jump.
+- JumpState: Ditto, but with a state for the actor to jump to (As in, an actual jump sequence, not a state to go to).
+- ClimbMul: If the ledges' height is under the callers' height * ClimbMul, the actor will pass a `ClimbToPos` and go to the `ClimbState`. Default is 1.1.
+- JumpClimbMul: If the ledges' height is above `Height*ClimbMul`, but at or under this multiplier of the NPCs' height, they will use their `JumpToPos` and `JumpState` to reach close to the height first.
+#### Return type(s):
+- Returns true if the NPC should climb. While 'ClimbToPos' and 'JumpToPos' act as returns for the positions to climb and/or jump to.
+#### Function:
+Allows the NPC to climb over ledges below a certain height, including blocking actors, 3D floors, and normal level geometry. In addition, a second height, vector, and state can be specified, that allows the caller to jump and then grab the ledge, for ledges barely out of reach.
+#### Example:
+This is how my [Smart Marine](https://github.com/inkoalawetrust/Smart-Marines/) NPC handles climbing in their [[SM_Chase() function|Custom chase functions]]:
+```
+				If (!Crouching)
+				{
+					If (KAI_HandleClimbing(ClimbPos,JumpPos,"Climb","Jump.Up",1.1,1.75))
+						MovedAlready = True;
+				}
+```
+'ClimbPos' and 'JumpPos' are the vector3s that keep track of where he should climb and jump to, respectively, and are [passed by reference](https://www.ibm.com/docs/en/i/7.5?topic=calls-pass-by-reference) so that the function can update them.

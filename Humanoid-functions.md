@@ -70,3 +70,39 @@ This is how my [Smart Marine](https://github.com/inkoalawetrust/Smart-Marines/) 
 				}
 ```
 'ClimbPos' and 'JumpPos' are the vector3s that keep track of where he should climb and jump to, respectively, and are [passed by reference](https://www.ibm.com/docs/en/i/7.5?topic=calls-pass-by-reference) so that the function can update them.
+
+### KAI_LineBlocksClimb()
+NOTE: Currently this cannot account for 3D middle textures due to the function for getting the boundaries of midtexes not being exposed to ZScript.
+#### Parameters:
+- Which: The linedef to check.
+#### Return type(s):
+- Returns true if the line would block the callers' climb.
+#### Function:
+Checks if the line in question would block the actor trying to climb. Used by KAI_HandleClimbing().
+
+### KAI_FindClimbable3DFloor()
+#### Parameters:
+- Dist: How far ahead of the caller to check for 3D floors.
+- Iterations: How many traces should be fired from the top of the actor to the bottom. Default is 4. More iterations will lead to more accurate checks but have more overhead.
+#### Return type(s):
+- Returns a pointer to the 3D floor in the way, if any.
+#### Function:
+Checks and returns any 3D floor in the callers' way, despite the name, this is not only used by KAI_HandleClimbing(), but also by KAI_HandleClimbing().
+
+### KAI_GetJumpPosition()
+#### Parameters:
+- CheckDistance: How far ahead of the caller should the check proceed.
+- CheckAngle: The angle to fire the check across, normally this would just be the NPCs' current angle.
+#### Return type(s):
+- Returns a Vector2 of the position that is on the other side of a ledge, if it fails, it returns a null/NaN vector instead.
+#### Function:
+This function is used to check if there are gaps in front of the calling NPC that are larger than its' MaxStepHeight, these includes normal sector pits, 3D floors, blocking actors, or any combination thereof, and returns the position that it found at the end of the ledge that isn't lower than the MaxStepHeight, like the end of the pit or a platform.
+If the final check that is fired _CheckDistance_ away is still in the pit. There is something blocking the NPCs' way, or the jump is less distant than the callers' radius (Meaning that they can likely just walk over it), then it returns a null vector instead. Which can be for with `vecname == vecname` if the vector is NOT invalid.
+
+### KAI_JumpTo()
+#### Parameters:
+- Where: The vector3 position for the actor to jump to.
+- JumpSpeed: How fast to jump to _Where_, positive values are the exact velocity the NPC is flung at, negative ones are [[scaled linearly between the NPCs' position and the MaxLength|KAI_Math#linearmap]], allowing the actor to try and avoid overshooting shots. Default is -17.2 (Just enough to cross a 288 MU/9 meter pit, the real world human limit).
+- MaxLength: The max length of the jump, used to linearly scale the callers' _JumpSpeed_ based on the position of the jump destination.
+#### Function:
+Makes the actor jump to _Where_ by flinging themselves at the destination. Allowing NPCs to actually jump to different positions.

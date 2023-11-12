@@ -91,6 +91,11 @@ The current ([[Interpolated|KAI_Math#lerpvalue]]) inaccurate position that is ad
 **Type:** Vector3
 
 The relative position that _InaccuracyOffset_ is interpolating towards over time. Once the two vectors are within a tenth of the original distance or less of each other, this vector is update to a new random value based on the _Inaccuracy_ property.
+
+#### Hazards
+**Type:** Dynamic array
+
+Stores [[HazardInfo]] entries to each hazard that the NPC is currently keeping track of. Given by the threats to the NPC. Can be iterated through to determine what to do with this information, e.g what threats to flee from
 ## Functions
 - [[Virtual functions]]
 - [[AI functions]]

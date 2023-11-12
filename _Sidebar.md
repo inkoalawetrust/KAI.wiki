@@ -3,6 +3,7 @@
 * [[Features]]
   - [[Mod interoperability]]
   - [[Threat assessment]]
+  - [[Hazard system]]
   - [[Smooth AI movement]]
   - [[Target prediction]]
   - [[Custom line of fire checks]]

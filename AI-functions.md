@@ -81,6 +81,13 @@ Gets the calling NPCs' friendplayer, without running into VM aborts. In most cas
 - Returns true if the NPC is in any particular attack state.
 #### Function:
 This function checks if the caller is in any of the states defined in the [[AttackStates[] array|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#attackstates]], but first checks if they are within their _MissileState_ or _MeleeState_ states currently.
+### InHazardRange()
+#### Parameters:
+- Hazard: [[The hazard to check.|HazardInfo]]
+#### Return type:
+- Returns true if the NPC is in range of the specified hazard.
+#### Function:
+Checks if the calling actor is in the range of the specified hazard, or in the case of [[HAZ_SECTOR|HazardInfo#flags]] hazards, if the actor is within the same sector that can be found at the hazards' _Position_ vector.
 
 #### See also:
 - [[Chase functions]]

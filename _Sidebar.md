@@ -28,6 +28,7 @@
      - [[KAI_LOFProjectileCheck]]
      - [[KAI_HitChanceTracer]]
   - [[KAI_DataToken]]
+  - [[HazardInfo]]
 * [[Functions]]
   - Base NPC functions
      - [[Virtual functions]]

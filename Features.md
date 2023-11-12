@@ -9,6 +9,9 @@ The KAI library can have optional support and/or compatibility patches written f
 NPCs made with the KAI library have the ability to determine how dangerous their enemy is, allowing them to react accordingly.
 For example, a KAI monster may be a lot more brave against an enemy that is only THREAT_NORMAL or below and attack them head on, be more wary and evasive of THREAT_ABOVENORMAL and THREAT_DANGEROUS enemies instead of charging straight at them, and run away in fear from THREAT_VERYDANGEROUS enemies, which are usually bosses like Cyberdemons and Spider Masterminds.
 
+## [[Hazard system]]
+In addition to being able to assess how dangerous an actor is, the library also allows for giving hazard warnings to KAI NPCs to alert them of dangers like incoming attacks. The kinds of information each hazard can contain includes attributes like just how dangerous the hazard is, what type it is (e.g another actor or the environment itself), and where the source of the hazard is, like for allowing the NPC to know where to run away from. What the NPCs actually do with this information is up to the modder.
+
 ## [[Smooth AI movement]]
 
 https://user-images.githubusercontent.com/56005600/236096857-2e0f770e-303c-444e-a88f-db7c90d774d1.mp4

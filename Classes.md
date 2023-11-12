@@ -60,14 +60,16 @@ flowchart LR
 
     subgraph Structs/Data classes
     MoveParams[MoveToParams]
-    ProjInfo[LOFProjInfo]
     click ProjInfo "https://github.com/inkoalawetrust/KAI/wiki/LOFProjInfo"
-    %% TODO: Probably add a link to KAI_MoveTowards on the heading that documents this struct.
+    ProjInfo[LOFProjInfo]
+    click MoveParams "https://github.com/inkoalawetrust/KAI/wiki/KAI_MoveTowards%28%29"
+    Hazard[HazardInfo]
+    click Hazard "https://github.com/inkoalawetrust/KAI/wiki/HazardInfo"
     end
 
     %% Code containers
     CheckFunctions -.-> Raycasters
-    subgraph Utilty
+    subgraph Utility
     Meth(KAI_Math)
     click Meth "https://github.com/inkoalawetrust/KAI/wiki/KAI_Math" "Container class for generic math functions"
     Handler(KAI_EventHandler)

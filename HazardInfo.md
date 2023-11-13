@@ -32,11 +32,12 @@ How big of a threat is this hazard ? This is similar to the [[threat levels|Thre
 * HAZARD_APOLLYON: This hazard should be avoided at all costs.
 #### Flags
 Attributes that inform how the hazard is supposed to work, these generally have to be obeyed by the NPC itself that has a reference to the HazardInfo.
-* HAZ_NOSIGHT: This hazard should be avoided even if it's out of sight. Meaning that when NPCs are checking if they should avoid it, they can skip any potential sight checks.
+* HAZ_NOSIGHT: This hazard should be avoided even if it's out of sight. Meaning that when NPCs are checking if they should avoid it, they can skip any potential sight checks. Used by point hazards.
+* HAZ_SECTOR: The sector itself is a hazard, that being the sector found at _Position_, as opposed to a specific point. This flags makes HAZ_NOSIGHT irrelevant.
 
 ### Functions
 In addition to the actual hazard data, _HazardInfo_ includes a few static functions that can be called from anywhere.
-#### EmitHazard
+#### EmitHazard()
 ##### Parameters:
 - Source: The actor that is the origin of the hazard zone.
 - Range: The range of the hazard zone (Both the range in which the _HazardInfo_ is given to eligible actor, and the value of its' _Range_ variable.)
@@ -45,7 +46,7 @@ In addition to the actual hazard data, _HazardInfo_ includes a few static functi
 - Flags: The hazards' attributes.
 ##### Function:
 Creates a _HazardInfo_ with the specified parameters. And emits it to every KAI NPC around _Source_ using a blockmap iterator.
-#### AreHazardsIdentical
+#### AreHazardsIdentical()
 ##### Parameters:
 - Haz1, Haz2: The 2 _HazardInfo_ classes to compare.
 ##### Function:

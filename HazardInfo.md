@@ -34,6 +34,8 @@ How big of a threat is this hazard ? This is similar to the [[threat levels|Thre
 Attributes that inform how the hazard is supposed to work, these generally have to be obeyed by the NPC itself that has a reference to the HazardInfo.
 * HAZ_NOSIGHT: This hazard should be avoided even if it's out of sight. Meaning that when NPCs are checking if they should avoid it, they can skip any potential sight checks. Used by point hazards.
 * HAZ_SECTOR: The sector itself is a hazard, that being the sector found at _Position_, as opposed to a specific point. This flags makes HAZ_NOSIGHT irrelevant.
+#### CustomTags
+A string array, where each string element can be any arbitrary custom tag you want. Useful for mods, such as for passing more specific information, like marking a hazard as "Nukage" and "Toxic", or being able to mark a HAZARD_ATTACK-type point hazard as "Explosive" to specify that it's an explosive attack, where _Range_ is the blast radius.
 
 ### Functions
 In addition to the actual hazard data, _HazardInfo_ includes a few static functions that can be called from anywhere.
@@ -44,6 +46,7 @@ In addition to the actual hazard data, _HazardInfo_ includes a few static functi
 - Type: The type of the hazard.
 - HazLevel: How big the danger is.
 - Flags: The hazards' attributes.
+- Tags: The hazards' custom tags, this is an array of strings to pass as its' _CustomTags_.
 ##### Function:
 Creates a _HazardInfo_ with the specified parameters. And emits it to every KAI NPC around _Source_ using a blockmap iterator.
 #### AreHazardsIdentical()
@@ -53,6 +56,9 @@ Creates a _HazardInfo_ with the specified parameters. And emits it to every KAI 
 Checks if _Haz1_ and _Haz2_ have the exact same data. Incredibly useful and practically necessary for when passing hazards to NPCs (Especially if doing so constantly), so that the emitter will not keep giving NPCs duplicate _HazardInfo_ entries.
 ##### Return:
 Returns true if both _HazardInfo_ entries have the same data.
+#### PrintHazardInfo()
+##### Function:
+Prints out all information about the hazard its' called from, including ranges, positions, pointers, and any custom tags the hazard has. Useful for debugging.
 
 ## See also
 - [[Hazard system]]

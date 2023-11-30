@@ -58,7 +58,7 @@ Checks if _Haz1_ and _Haz2_ have the exact same data. Incredibly useful and prac
 Returns true if both _HazardInfo_ entries have the same data.
 #### PrintHazardInfo()
 ##### Function:
-Prints out all information about the hazard its' called from, including ranges, positions, pointers, and any custom tags the hazard has. Useful for debugging.
+Prints out all information about the hazard its' called from, including ranges, levels, types, positions, pointers, and any custom tags the hazard has, among other things. Useful for debugging.
 
 ## See also
 - [[Hazard system]]

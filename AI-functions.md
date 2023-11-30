@@ -81,6 +81,9 @@ Gets the calling NPCs' friendplayer, without running into VM aborts. In most cas
 - Returns true if the NPC is in any particular attack state.
 #### Function:
 This function checks if the caller is in any of the states defined in the [[AttackStates[] array|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#attackstates]], but first checks if they are within their _MissileState_ or _MeleeState_ states currently.
+
+## Hazard functions
+These functions in particular allow NPCs to interact with the [[hazard system]].
 ### InHazardRange()
 #### Parameters:
 - Hazard: [[The hazard to check.|HazardInfo]]
@@ -88,8 +91,21 @@ This function checks if the caller is in any of the states defined in the [[Atta
 - Returns true if the NPC is in range of the specified hazard.
 #### Function:
 Checks if the calling actor is in the range of the specified hazard, or in the case of [[HAZ_SECTOR|HazardInfo#flags]] hazards, if the actor is within the same sector that can be found at the hazards' _Position_ vector.
+### GetHazardDistance()
+#### Parameters:
+- Hazard: [[The hazard to check.|HazardInfo]]
+#### Function:
+Returns the distance to _Hazard_, either the hazards' _Origin_, or if it's an attack type hazard, the distance to its' _Position_ vector. Returns a distance of 0 if the NPC is inside the same sector as a sector hazard.
+### GetHazardOriginPos()
+#### Parameters:
+- Hazard: [[The hazard to check.|HazardInfo]]
+- AttackerIsOrigin: If it's a HAZARD_ATTACK type hazard, considering the origin to be the hazards' _Origin_ pointer (The shooter), instead of its' _Position_ vector (Where the attack will land)/
+#### Return type:
+- Returns the origin of _Hazard_. Returns an empty/NaN vector if _Hazard_ is null.
+#### Function:
+Gets the origin position of the specified hazard, regardless of type, since different hazard types have different actual origin positions.
 
-#### See also:
+## See also:
 - [[Chase functions]]
 - [[Movement functions]]
 - [[FindRandomMovePos()]]

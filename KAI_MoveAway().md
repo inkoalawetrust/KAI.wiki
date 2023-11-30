@@ -8,6 +8,7 @@
 - KMAFlags: Passes flags exclusive to this function like
    - KMA_STRAIGHT: The NPC will move away from _Other_ in a straight line instead of [[picking a random position furthest away|FindRandomMovePos()]] from _Other_.
    - KMA_USECORNERS: In addition to moving away from _Other_, the NPC will also try and run behind corners where _Other_ has no line of sight to the NPC.
+- TargPos: If this vector isn't empty, it will be used in place of running away from _Other_, useful for making the actor run away from a position instead of an actor. Like for running away from [[hazards|Hazard-system]]. NaN by default. Requires _Other_ to be null as well to work properly.
 #### Return type(s):
 - None
 #### Function:
@@ -18,3 +19,4 @@ Actors reach the position they are supposed to run away to once they are within 
 - [[Smooth AI movement]]
 - [[KAI_MoveTowards()]]
 - [[KAI_Wander()]]
+- [[Hazard-system]]

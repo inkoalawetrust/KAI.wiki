@@ -10,8 +10,10 @@
 Makes the NPC pick random positions around _RunRad_ for them to head to, wandering aimlessly looking for a fight. Basically a more sophisticated and organic acting [[A_Wander|https://zdoom.org/wiki/A_Wander]].
 
 Actors reach the position they are supposed to go to once they are within [[MeleeRange|https://zdoom.org/wiki/Actor_properties#MeleeRange]] of it, similar to ZDoom patrol points.
+
+Like A_Wander() it also handles making friendly monsters follow players instead of wandering, unless +DONTFOLLOWPLAYERS is on.
 #### Example
-This dumb Pinky just pointlessly wanders around.
+This stupid Pinky just pointlessly wanders around.
 ```php
 Class WanderingPinky : KAI_Actor Replaces Demon
 {

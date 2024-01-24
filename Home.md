@@ -7,6 +7,9 @@ Aside from code reference. The wiki also contains a few guides on tasks like set
 
 _**NOTE: It is assumed that you have at least a basic understanding of ZScript and/or GZDoom. If you do not, then it is suggested that you read [Agent Ash's ZScript guide](https://jekyllgrim.github.io/ZScript_Basics/) first, before trying to use the KAI or any other ZScript library.**_
 
+## Using the library in your projects
+For info on how to use the library in your own mods/maps, [[read this page|Mod-interoperability]].
+
 # Classes
 The NPC base classes. For a (Mostly) full list of KAI classes, check the sidebar. The whole concept of NPC types and their layout is vaguely modelled after [[VJ Base|https://github.com/DrVrej/VJ-Base]].
 * [[KAI_Actor]]

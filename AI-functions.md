@@ -19,7 +19,7 @@ This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wi
 - Other: The actor to check the missile range to.
 - Flags: The flags to use for the check. Uses, the same flags as [[KAI_CheckMeleeRange()|https://github.com/inkoalawetrust/KAI/wiki/AI-functions#kai_checkmeleerange]].
 #### Return type(s):
-- Returns true if _Other_ is in range of the target, the chance of returning true scales with the distance to the target, like CheckMissileRange().
+- Returns true if _Other_ is in range of the target, the chance of returning true scales with the distance to the target, like CheckMissileRange(). Unless CMR_IGNOREDIST is true.
 #### Function:
 This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wiki/CheckMissileRange]], besides supporting 3D distance checks, it also supports the [[AggressionMultiplier|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#aggressionmultiplier]] property.
 ### KAI_Look()

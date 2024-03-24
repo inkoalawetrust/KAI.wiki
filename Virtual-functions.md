@@ -62,6 +62,19 @@ Note: This is a [ClearScope](https://zdoom.org/wiki/ZScript_variables#Scope_Modi
 Checks if the _Other_ actor is an enemy to the calling KAI NPC or not. Can be used to give NPCs different conditions for if another actor is an enemy or not. Like for making an enemy NPC that doesn't always consider other NPCs to not be hostile like [[IsHostile()|https://zdoom.org/wiki/IsHostile]] does.
 #### Default behavior:
 Just calls IsHostile() by default.
+### HandleNPCGroupEvent()
+#### Parameters:
+- EventType: The event type that affected the group the NPC is in. To get the group event enums, either do KAI_NPCGroup.GRPEVNT_WHATEVER or WhatGroup.GRPEVNT_WHATEVER.
+- Affected: The actor that was affected by the event that struck the group, such as the actor that joined or left the group.
+- WhatGroup: What specific group that the NPC is in was affected by this event ?
+#### Function:
+Called when an NPC group that the NPC is in is struck by an event, as long as the group doesn't have the NPCGRP_NOMEMBERALERT flag. Useful for making individual NPCs react to events on their own, like getting mad if a specific group member dies, or saying something when a new member joins.
+#### Default behavior:
+Does nothing if the event type is GRPEVNT_NONE, the _Affected_ pointer is null, or the NPC itself is dead. These checks should usually be added as quick checks when you override this function.
+```
+		If (EventType == KAI_NPCGroup.GRPEVNT_NONE || !Affected || IsDead(Self))
+			Return;
+```
 ### AssessThreatLevel()
 #### Parameters:
 - Other: The actor whose threat level should be assessed.

@@ -24,6 +24,12 @@ The library includes the following server-side CVARs.
 Makes [[vehicle turrets|KAI_BaseTurret]] produce 2 particle trace lines every time they call [[AimAtTarget|Turret-functions#aimattarget]]. A white line, that is aimed at the direction the turret wants to traverse to. And a yellow one, aimed at the direction the turret is actually aiming at.
 #### KAI_DebugHitChance
 Makes [[DetermineHitChance()|Shared-humanoid-and-vehicle-functions#determinehitchance]] print debug information on the values by its' Basic and Smart algorithms, such as what actor called the function. For the latter, it also prints out the start and end position of each trace. Along with showing successful traces in green, and failed ones in red.
+#### KAI_DebugPrintGroupEvents
+Prints info about any events that occur to [[NPC groups]] in the console. Like if an actor in a group was killed, it will print a message of the pointer and class names of both the affected actor, and the group they're in.
+
+# CCMDs
+#### KAI_GetTargetGroup
+Prints information about all the groups the actor in front of the player is in, if any, easy way to check for group info on particular actors.
 
 # Guides
 * [[Loading the library/Using it in your projects]]

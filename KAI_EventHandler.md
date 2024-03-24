@@ -19,6 +19,11 @@ Stores pointers to every projectile currently in the map that hasn't vanished or
 
 Stores pointers to every KAI vehicle in the map, vehicles are only removed from the array once destroyed, so dead vehicles still stay in.
 
+#### NPCGroups
+**Type:** [[Associative map|https://zdoom.org/wiki/Associative_maps]] with <Int,[[KAI_NPCGroup]]> pairs.
+
+An associative map that stores references to all [[NPC groups]] in the level. The event handler also runs a "janitor" operation once every few seconds, to remove any groups still in the map, but that have no members in them.
+
 ## Methods
 ### AddToProjectileList ()
 #### Parameters:
@@ -34,7 +39,38 @@ Removes the specified actor from the projectile list if it was present there.
 #### Parameters:
 - Who: What vehicle to remove from the _AllVehicles_ array ?
 #### Function:
-Removes a vehicle from the _AllVehicles_ array. Must be a descendant of [[KAI_BaseVehicle]].
+Removes a vehicle from the _AllVehicles_ array. Must be a descendant of [[KAI_BaseVehicle]]. Again, no reason to use this directly.
+### AddNPCGroup()
+#### Parameters:
+- Group: The [[KAI_NPCGroup]] instance to add.
+#### Function:
+Handles adding NPC group classes into the _NPCGroups_ map, primarily assigning them a random integer ID to be put in.
+#### Note:
+THIS FUNCTION SHOULD NOT HAVE TO BE CALLED MANUALLY, AS IT SHOULD BE HANDLED BY CREATEGROUP() ALREADY. IT WILL NOT CHECK WHETHER THE SAME GROUP IS IN THE MAP ALREADY !
+### FindNPCGroupByID()
+#### Parameters:
+- The ID to search for in _NPCGroups_
+#### Function:
+Finds an NPC group, if any, based on it's ID (Key pair in _NPCGroups_). Basically a wrapper for [[GetIfExists()|https://zdoom.org/wiki/Associative_maps#Map_functions]]
+#### Return:
+Returns a pointer to the NPC group.
+### FindNPCGroupsByName()
+#### Parameters:
+- GroupName: The cosmetic name to check if any groups have.
+- CaseSensitive: Should the string check be case sensitive ? For example, if it's not, both "Meal Team Six" and "meal team six" will be returned.
+- Groups: The KAI_NPCGroup array that must be passed by reference. All groups the function finds with the specified _GroupName_ will be added to the array pointer passed here.
+#### Function:
+Finds all NPC groups in the level that have the specified cosmetic group name.
+#### Return:
+Returns true if any groups with that name were found. The actual return is the _Groups_ array that must be passed by reference.
+### NPCGroupEventHandler()
+#### Parameters:
+- EventType: The type of event to emit to all the relevant groups. A list of possible group event types can be seen here. (TODO: Add link to the group events enum once I write the KAI_NPCGroup page)
+- Affected: The actor that was affected by the specified _EventType_.
+#### Function:
+Handles the generic WorldThingDestroyed/Revived/Died events built into ZScript, by alerting the groups _Affected_ is in of them, like if _Affected_ is revived. All groups they're in will receive GRPEVNT_REVIVAL.
+#### Note:
+THERE IS LITTLE REASON TO CALL THIS FUNCTION ON YOUR OWN.
 
 ## See also
 - [[KAI_Actor]]

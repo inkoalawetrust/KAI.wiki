@@ -65,6 +65,8 @@ flowchart LR
     click MoveParams "https://github.com/inkoalawetrust/KAI/wiki/KAI_MoveTowards%28%29"
     Hazard[HazardInfo]
     click Hazard "https://github.com/inkoalawetrust/KAI/wiki/HazardInfo"
+    NPCGroup[KAI_NPCGroup]
+    click NPCGroup "https://github.com/inkoalawetrust/KAI/wiki/KAI_NPCGroup"
     end
 
     %% Code containers

@@ -96,6 +96,12 @@ The relative position that _InaccuracyOffset_ is interpolating towards over time
 **Type:** Dynamic array
 
 Stores [[HazardInfo]] entries to each hazard that the NPC is currently keeping track of. Given by the threats to the NPC. Can be iterated through to determine what to do with this information, e.g what threats to flee from
+
+#### Groups
+**Type:** Dynamic array
+
+Stores pointers to all the [[groups|KAI_NPCGroup]] that the NPC is a part of, useful to actually allow KAI NPCs to read group data and make decisions like if they should follow the group leader, if they should react to certain members being near them, etc.
+
 ## Functions
 - [[Virtual functions]]
 - [[AI functions]]

@@ -89,5 +89,126 @@ Iterates through the _GroupIcons_ array and updates the graphic each icon uses b
 Prints debug information about the groups' data, such as all of its members' pointers, class names, if they're dead, not a KAI NPCs, a player, etc.
 ##### Return:
 Returns the debug group information as a text string.
+#### CreateGroup()
+Note: This is a static function, so it can be called from basically anywhere to form a group !
+##### Parameters:
+- GroupName: The optional cosmetic name to give the NPC group.
+- Members: An array of all the actors that are supposed to be members of the group.
+- Leader: A pointer to the actor that'll be the groups' leader. If this is null, the group will try to set a leader on its' own with _LeaderFallback()_, if that also returns no actor, the group will not form, and return a warning in the console instead.
+- Flags: The flags to pass to the group, these are the groups' _NPCGRP__ flags.
+- GroupClass: The class of the group to spawn, by default this is KAI_NPCGroup, but this allows to spawn your custom NPC group classes too.
+##### Function:
+Creates an NPC group from the specified parameters, handling actions like assigning members, initializing variables etc. It also runs the _PreInitialize()_ virtual before any stock group variables are initialized, and _PostInitialize()_ after all stock variables are set. Allowing you to override those virtuals for your custom group class to initialize your own custom code, and/or to change the group icons.
+##### Return:
+Returns a spawner to the group that was created and added to the _NPCGroups_ map.
+#### CreateGroupACS()
+Note: This is a special static function, it should only really be called by ACS scripts using ScriptCall(), for creating groups with ZScript, just use CreateGroup().
+##### Parameters:
+- Activator: A pointer to the activator of the ACS script this function is called from. The activator will be who is made into the group leader.
+- GroupName: The optional cosmetic name to give the NPC group.
+- MemberTID: Adds all valid actors with this TID to the NPC group.
+- Flags: The flags to pass to the group, these are the groups' _NPCGRP__ flags.
+- GroupClass: The class of the group to spawn, by default this is KAI_NPCGroup, but this allows to spawn your custom NPC group classes too.
+##### Function:
+Used to create an NPC group through ACS with [[ScriptCall()|https://zdoom.org/wiki/ScriptCall]], allowing for maps with the library to make scripted events that form groups, like forming a group that follows the player from the start.
+##### Example
+When the map starts, this ACS script will form a group around the NPC with a tag of 2, and add all NPCs with a tag of 7 as its' members. And give the group the NOMEMBERALERT and NOICONS flags.
+```
+#Import "KAILib.acs"
+#Include "ZCommon.acs"
 
-TODO: Document CreateGroup() and everything that comes after it in Groups.zsc.
+Script "StartMap" OPEN
+{
+	SetActivator (2);
+	ScriptCall ("KAI_NPCGroup","CreateGroupAcs","KAI Example Group",7,NPCGRP_NOMEMBERALERT|NPCGRP_NOICONS);
+}
+```
+##### Return:
+Returns true if the group was successfully created.
+#### AlertMembersOfEvent()
+##### Parameters:
+- EventType: The _GRPEVNT__ event that occured.
+- Affected: The actor that was affected by the event.
+##### Function:
+If the NPCGRP_NOMEMBERALERT flag is off. This function [[alerts individual group members of events that occur to the group|Virtual-functions#handlenpcgroupevent]], only works with KAI NPCs. This is used by the _HandleGroupEvent()_ virtual, and if you make a custom group class, when you override that function, don't forget to include a call to this to allow the custom groups' members to individually pick up events.
+#### GetStrongestMember()
+##### Parameters:
+- NoPlayers: Make [[AssessThreatLevel()]] not consider players automatically more dangerous just because they're players. Passes the _CheckPlayers_ parameter to _AssessThreatLevel()_.
+##### Function/Return:
+Returns a pointer to the member with the highest threat level. Or at least one of them, if multiple members share the same highest threat level (i.e multiple THREAT_VERYDANGEROUS members).
+#### AreWeAllDead()
+##### Function/Return:
+Returns true if every member of the group is dead, used by [[NPCGroupEventHandler|KAI_EventHandler#npcgroupeventhandler]] to turn NPCGRP_EVERYONEDIED on or off whenever the life status of a member changes.
+#### AddNPCToGroup()
+##### Parameters:
+- Recruit: The actor to make a member of the NPC group.
+##### Function:
+Adds _Recruit_ to the NPC group, unless they're already in it, or the _Recruit_ is dead or an [[inanimate object|KAI_CheckFunctions#isinanimateobject]]. And also fires the GRPEVNT_JOIN event and assigns a group icon to the _Recruit_.
+##### Return:
+Returns true if the _Recruit_ was added to the group, false if not.
+#### RemoveNPCFromGroup()
+##### Parameters:
+- Discharged: The actor to remove from the group.
+- NoLeftEvent: Do not trigger the GRPEVNT_LEFT event. Can be used if say, you want members to be removed when they die, so only GRPEVNT_DEATH is fired.
+##### Function:
+Removes _Discharged_ from the group, if they were a member of it. Including removing the actors' assigned icon, firing the member leaving event, etc.
+##### Return:
+Returns true if _Discharged_ was successfully found and removed, false if not.
+#### ChangeLeader()
+##### Parameters:
+- NewLeader: The actor to make the new leader.
+##### Function:
+Makes _NewLeader_ the leader of the group, also firing the GRPEVNT_NEWLEADER event. If _NewLeader_ is not already a member of the group, the function will call _AddNPCToGroup()_ to try adding them, if that fails, the leader changing process also fails and returns false.
+##### Return:
+Returns true if the leader was successfully replaced, false otherwise.
+#### FindGroupsImIn()
+Note: This is a static function, it can be called from anywhere.
+##### Parameters:
+- Who: Who to search for any groups they're in.
+- Groups: A KAI_NPCGroup array passed by reference, any groups _Who_ is in will be passed here.
+##### Function:
+Searches the _NPCGroups_ map in KAI_EventHandler to find all the groups that _Who_ is in.
+##### Return:
+This function has no direct return, instead, all groups that _Who_ is in are added to the _Groups_ array you have to pass to the function.
+## Virtuals
+#### PreInitialize()
+##### Function:
+Executes any code added into it before any of the stock variables in KAI_NPCGroup are initialized (i.e before the _Members_ array is filled).
+##### Default behavior:
+Sets the group icon TextureIDs to the default icon graphics of the library, and sets their scale to (0.75,0.75).
+#### PostInitialize()
+##### Function:
+Like PreInitialize(), but runs only AFTER all the stock variables have been set, i.e if for your custom group, you first need access to all members to initialize your class.
+##### Default behavior:
+Runs no code at all by default.
+#### HandleGroupEvent()
+Note: Don't forget when overriding this virtual, to still include a call to _AlertMembersOfEvent()_, passing down the virtuals' parameters to it. Also don't forget to call _UpdateGroupIcons()_ when any valid event occurs.
+##### Parameters:
+- EventType: What event occured to the group ? Possible event types are:
+  * GRPEVNT_NONE: Nothing happened to the group ? This shouldn't be possible, so it's probably best to just abort virtual if that's the event that triggered it.
+  * GRPEVNT_DEATH: A member was killed.
+  * GRPEVNT_ERASED: A member was deleted from existence (i.e with the Thing_Remove map/script special).
+  * GRPEVNT_REVIVAL: A member was brought back from the dead.
+  * GRPEVNT_JOIN: A new member joined the group.
+  * GRPEVNT_LEFT: An existing member left the group.
+  * GRPEVNT_NEWLEADER: The group has changed leaders to someone else.
+- Affected: The member that was affected by the event, such as the new leader for GRPEVNT_NEWLEADER, or the actor that joined for GRPEVNT_JOIN. If this point is somehow null, the virtual should most likely be aborted.
+##### Function:
+Makes the group handle events that occur around it, and also react to them. Useful for making the group class itself do custom things when something happens. Such as remove members that died (Members erased from existence should be automatically removed from the member list already), reject members that join if they're hostile to the leader etc.
+##### Default behavior:
+By default, the virtual aborts if the event is NONE or affected is null. If that's not the case, then the virtual alerts any members of whatever event occured, and then does the following:
+* When the leader is killed or erased from existence, it uses _ChangeLeader()_ to assign a new one, the leader to assign is determined by _LeaderFallback()_.
+* When a member is revived and is not the group leader, it handles removing said member from the group if it is now hostile to the leader. Such as if the member was resurrected by an enemy archvile.
+* Calls UpdateGroupIcons() to update the icons over all members' heads. (i.e to now check what member died, and switch to their _DeadMemberIcon_ TextureTID).
+#### LeaderFallback()
+##### Function:
+Handles a stock fallback to a different leader, used by the default _HandleGroupEvent()_ code, and when _CreateGroup()_ is called, but the _Leader_ parameter passed to it is null.
+##### Return:
+Returns a pointer to the leader to fall back to, has to be passed to _ChangeLeader()_ to then actually set the leader.
+##### Default behavior:
+By default, all this virtual does is either destroy the group if it has no members left, or if there are still members, use _GetStrongestMember()_ to set the leader to whoever is the most threatening member.
+#### OnDestroy()
+Note: Of course, this is a virtual built into GZDoom for all [[Objects|https://zdoom.org/wiki/Object]]. But it's listed here to warn you that if your custom group class overrides this function, don't forget to either call the original KAI_NPCGroup OnDestroy() using Super., or copy its' code. As KAI_NPCGroup also handles properly disposing of itself from the _NPCGroups_ map when it is removed.
+
+### See also
+* [[NPC groups]]

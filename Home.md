@@ -10,6 +10,9 @@ _**NOTE: It is assumed that you have at least a basic understanding of ZScript a
 ## Using the library in your projects
 For info on how to use the library in your own mods/maps, [[read this page|Mod-interoperability]].
 
+## My Discord server
+For help, suggestions, etc. My Discord server can be found here: https://discord.gg/SxU9Cem3ef
+
 # Classes
 The NPC base classes. For a (Mostly) full list of KAI classes, check the sidebar. The whole concept of NPC types and their layout is vaguely modelled after [[VJ Base|https://github.com/DrVrej/VJ-Base]].
 * [[KAI_Actor]]

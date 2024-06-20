@@ -137,13 +137,15 @@ This is how the function is used by one of the projectiles in my Military Vehicl
 			}
 			Wait;
 ```
+### GetAngleToPos()
+[[Direct copy of the eponymous function from KAI_Actor, due to KAI_BaseProjectile not inheriting from it.|Misc-and-utility-functions#getangletopos]]
 ### IsHostileToShooter()
 #### Parameters:
 - Other: The actor to check if they are hostile to the projectiles' shooter (Stored in the target pointer).
 #### Return type(s):
 - Returns true if _Other_ is hostile to the projectiles' shooter, false otherwise.
 #### Function:
-Checks if the _Other_ actor is an enemy of the projectiles' target. If the projectiles' target is a [[KAI_Actor]], then the [[IsActorHostile()|https://github.com/inkoalawetrust/KAI/wiki/Virtual-functions#isactorhostile]] virtual of the target is called. If they are not a KAI actor, the native [[IsHostile()|https://zdoom.org/wiki/IsHostile]] is called instead.
+Checks if the _Other_ actor is an enemy of the projectiles' target. If the projectiles' target is a [[KAI_Actor]], then the [[IsActorHostile()|Virtual-functions#isactorhostile]] virtual of the target is called. If they are not a KAI actor, the native [[IsHostile()|https://zdoom.org/wiki/IsHostile]] is called instead.
 ### StoreLastRipped()
 #### Parameters:
 - Victim: The actor to store in the LastRipped pointer.

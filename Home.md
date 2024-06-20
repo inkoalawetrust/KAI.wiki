@@ -23,6 +23,10 @@ The NPC base classes. For a (Mostly) full list of KAI classes, check the sidebar
 
 # CVARs
 The library includes the following server-side CVARs.
+#### KAI_DebugPrintMessages
+Allows debugging console messages to actually be printed if on, off by default. Due to ZScript not allowing for passing varargs between functions, there is no generic debug print function. So you must manually check if this CVAR is on before each debug message printed like this:
+
+`If (KAI_DebugPrintMessages) Console.Printf ("aeiou");`
 #### KAI_DebugTurretAim
 Makes [[vehicle turrets|KAI_BaseTurret]] produce 2 particle trace lines every time they call [[AimAtTarget|Turret-functions#aimattarget]]. A white line, that is aimed at the direction the turret wants to traverse to. And a yellow one, aimed at the direction the turret is actually aiming at.
 #### KAI_DebugHitChance

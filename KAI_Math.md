@@ -49,6 +49,16 @@ If this code is put on an actor class, and the actor has a master, then it will 
 		If (Master) SetOrigin (KAI_Math.Vec3OffsetRelative(Master,(128,0,Master.Height)),True);
 	}
 ```
+### Vec3OffsetRelative2()
+#### Parameters:
+- OtherPos: The actor to offset from.
+- Offs: The offsets relative to _OtherPos_.
+- Angles: The angle, pitch, roll (In that vector member order) that _OtherPos_ is aimed at towards _Offs_.
+- NoPortal: Should the function not account for static portals ? Default is false.
+#### Return type(s):
+- Returns a position coordinate that was offset relative to _OtherPos_ and the _Angles_ vector passed to it..
+#### Function:
+Works like Vec3OffsetRelative, except that it only works with vector positions, and the aiming direction of _OtherPos_ is directly specified by passing values to _Angles_.
 ### AngleToVector3D()
 #### Parameters:
 - Angle: The angle to check at.

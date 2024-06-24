@@ -32,6 +32,10 @@ An array of all the actors that are members of the group. This is an _Actor_ arr
 **Type:** Pointer
 A pointer to the actor that is the leader of this group. Pretty much no group should just have no leader.
 
+#### OldLeader
+**Type:** Pointer
+A pointer to the actor that was the leader of this group before the current one.
+
 #### Flags
 **Type:** Integer
 The flags that determine the behavior of this group, this can only be read using GetNPCGroupFlags() and changed with ChangeNPCGroupFlags(). Possible flags are:

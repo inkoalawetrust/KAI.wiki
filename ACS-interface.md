@@ -2,8 +2,11 @@ The KAI library includes several functions that can be called from ACS for the p
 
 ## KAI_DataToken
 These are direct ACS functions that can be used to access and write info to the KAI_DataToken item. Useful for allowing non-KAI mods to add optional KAI support without creating a hard dependency to the library anyway. If these functions are not called from a KAI_DataToken, they'll do nothing.
+
 These functions can either be called from ACS like below:
+
 (Placeholder, add ACS library example here)
+
 Or called from ZScript (i.e for your non-KAI actor to mark itself as a threat) using ACS_ScriptCall() like this:
 ```
 		String TokenString = "KAI_DataToken"; //The token might not exist because KAI is not loaded with my mod.
@@ -35,7 +38,7 @@ This is a list of all the static ZScript functions included in the library, that
 
 ### Functions
 #### KAI_NPCGroup.CreateGroupACS()
-Allows for forming an NPC group from ACS. The group leader will be the scripts' activator. [[More info here.||KAI_NPCGroup#creategroupacs]]
+Allows for forming an NPC group from ACS. The group leader will be the scripts' activator. [[More info here.|KAI_NPCGroup#creategroupacs]]
 
 #### KAI_Actor.ACS_SetNPCOrder()
 Sets the current order for every NPC with a matching TID through ACS. The commander that made the order (If any) will be the activator. More info here. (TODO: Add links to the appropriate pages about the order system once I actually document it.)

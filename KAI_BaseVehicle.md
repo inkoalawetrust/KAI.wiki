@@ -33,8 +33,6 @@ NPC vehicles have a configurable system that allows you to give the vehicle head
 NPC vehicles have the ability to crush corpses they touch, with the maximum dimensions of a corpse they can crush being configurable through properties. Keep in mind that crushing corpses has to manually be handled with [[a function call|Vehicle functions#kai_crushcorpses]] however.
 
 ### Pushing and crushing
-TODO: Crushing hasn't been implemented yet as of 12/7/2023. Also need to add a video.
-
 In addition to being able to crush corpses, KAI vehicles also have the ability to push certain obstacles out of the way, as long as they are thrustable, and can also apply crushing damage to actors below a certain size. This behavior can be modified with several properties. Unlike corpse crushing, this mechanic is automatically handled for vehicles in [[KAI_MoveTowards()]]. It is handled using the 
 
 ### More features

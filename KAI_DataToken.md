@@ -15,6 +15,7 @@ The threat level of the tokens' owner. This is the alternate way to giving an ac
 The owner of the token only moves by [[thrusting themselves around|KAI_CheckFunctions#isteleportingmonster]], like how players move. This is used to mark non-KAI actors so that they are handled by the [[target prediction]] code properly.
 #### Groups
 A dynamic array with pointers to all the [[NPC groups]] the actor is in. Used to allow non-KAI NPCs to keep track of what groups they're in. When a non-KAI NPCs is added to a group, the group they're part of is either added to this variable, or if they don't have the token already, it is given to them to allow for tracking this info.
+
 Note: I'm not actually sure how well this info can even be used by non-KAI mods for OPTIONAL compatibility. Chances are, trying to do anything with this data would create a hard dependency to the library. Since ACS can't be used to get and read this group info, unlike threat levels.
 
 #### See also

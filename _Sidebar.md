@@ -32,6 +32,7 @@
   - [[KAI_DataToken]]
   - [[HazardInfo]]
 * [[Functions]]
+  - [[ACS interface]]
   - Base NPC functions
      - [[Virtual functions]]
         - [[AssessThreatLevel()]]

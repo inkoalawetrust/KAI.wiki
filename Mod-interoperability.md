@@ -28,4 +28,5 @@ Continuing from above, another way of adding KAI support to a non-KAI mod could 
 
 #### See also
 - [[Adding support for KAI NPCs to your non-KAI mod]]
+- [[ACS interface]]
 - [[KAI_DataToken]]

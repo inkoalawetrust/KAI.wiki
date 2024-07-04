@@ -15,7 +15,7 @@ Or called from ZScript (i.e for your non-KAI actor to mark itself as a threat) u
 			If (Token)
 				Token.ACS_ScriptCall("KAIToken_SetThreatLevel",6); //THREAT_ABOVENORMAL //And set his threat level from the token.
 		}
-``
+```
 
 ### ACS Functions/Scripts
 #### KAIToken_SetThreatLevel

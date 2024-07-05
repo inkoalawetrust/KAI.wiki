@@ -82,6 +82,40 @@ Gets the calling NPCs' friendplayer, without running into VM aborts. In most cas
 - Returns true if the NPC is in any particular attack state.
 #### Function:
 This function checks if the caller is in any of the states defined in the [[AttackStates[] array|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor#attackstates]], but first checks if they are within their _MissileState_ or _MeleeState_ states currently.
+### GetFirstPlayerNPCGroup()
+#### Parameters:
+- IgnorePlayerLeaders: Ignore the special precedence of player-led groups, and simply return the first group on the list.
+#### Return type(s):
+- Returns the first NPC group found in the NPCs' Groups[] array where the leader is a player, otherwise it just tries to return the first group in the list, if any.
+
+## Order functions
+These functions are related to the NPCs' [[order system]].
+### SetNPCOrder()
+#### Parameters:
+- Order: The exact order the NPC should switch to. If _Increment_ is true, this is ignored.
+- Increment: Instead of picking a specific order, move to the next order in the list. And loop back around at the end of the list (ORDER_NONE is ignored).
+- Commander: A pointer to the actor who is demanding the order, if any.
+- IgnoreAllegiance: If there IS a specified _Commander_, their order will be ignored if they're hostile to the ordered NPC, unless this is true. Default is false.
+- FromACS: Specifies if the function is [[being called from ACS|ACS-interface#kai_actoracs_setnpcorder]], default is false. This shouldn't be set to true unless you're actually calling the function from ACS.
+#### Function:
+One of the primary functions of the order system. Sets the current built-in order type the NPC is following, or increments through the list. Can also be used to pass a commander making the order in cause it is wanted for any special behavior. The execution of this function can be expanded with OnOrderChange() and AfterOrderChange()
+### ACS_SetNPCOrder()
+#### Parameters:
+- Activator: A pointer to the functions caller from ACS, which would be the script activator. The activator is used as the _Commander_ so make sure there's no activator when this function is called from ACS if you don't want a commander.
+- NPCTID: The TID of all the NPCs whose order will be changed.
+- Order: The exact order the NPC should switch to. If _Increment_ is true, this is ignored.
+- Increment: Instead of picking a specific order, move to the next order in the list. And loop back around at the end of the list (ORDER_NONE is ignored).
+- IgnoreAllegiance: If there IS a specified _Commander_, their order will be ignored if they're hostile to the ordered NPC, unless this is true. Default is false.
+#### Function:
+A version of SetNPCOrder() that can be called from ACS (Such as for scripted sequences) using [[ScriptCall()|https://zdoom.org/wiki/ScriptCall]].
+#### Example
+This is an example of how the function can be used in an Enter ACS script (Where the player entering is the activator). To make all KAI NPCs with a TID of 42 follow the player.
+```
+Script "MapInit" Enter
+{
+	ScriptCall ("KAI_Actor","ACS_SetNPCOrder",45,1,False,False);
+}
+```
 
 ## Hazard functions
 These functions in particular allow NPCs to interact with the [[hazard system]].

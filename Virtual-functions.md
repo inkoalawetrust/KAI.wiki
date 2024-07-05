@@ -83,5 +83,31 @@ Does nothing if the event type is GRPEVNT_NONE, the _Affected_ pointer is null, 
 - Returns a threat level as an enum value.
 #### Function:
 Determines how dangerous the _Other_ actor is. For more information, check the [[AssessThreatLevel()]] article.
+### HandleFollowingActor()
+#### Parameters:
+- BasePos: With the default code, this is the fallback position vector to return if no position or actor to follow is found. On its' own, it could be used for whatever else per-actor, such as being a position to offset from.
+- IgnoreDontFollowPlayers: Used to make the actor ignore +DONTFOLLOWPLAYERS if that flag is relevant in the code.
+#### Return type(s):
+- A Vector3 that is the position of where the NPC should follow, in case it isn't necessarily following an actor pointer. But if an actor IS returned, this vector should be that actors' position!
+- A pointer to the actor the function has determined should be followed.
+#### Function:
+As the name says, handles determining what actor or position the NPC should follow around.
+
+By default it makes the actor follow nothing if the current order isn't ORDER_FOLLOW.
+Otherwise if the actor is hostile, [[it makes them follow the leader of the first group they're in|AI-functions#getfirstplayernpcgroup]], or fall back to following their master pointer (If any). If the actor is friendly, it will try to follow the player through the first group they're in, and if they're not in any player-led groups, follow their friendplayer. If IgnoringPlayers is on, it will follow a similar group follow logic as for hostile NPCs, check for a non-player master to follow if there's no groups its' in, and then finally fall back to the friendplayer if there's nobody else to follow.
+### OnOrderChange()
+#### Parameters:
+- NewOrder: The new order that SetNPCOrder() will give to the NPC.
+- All other parameters are the same as in the SetNPCOrder() call that triggered the virtual.
+#### Return type(s):
+- If it returns true, SetNPCOrder() will run, otherwise, it will abort.
+#### Function:
+Can be used to pass additional logic to NPCs whenever they have an order given. Such as to react in a certain way if ordered by a commander of a specific class type, or do some special behavior if the function was called from ACS and such.
+### AfterOrderChange()
+#### Parameters:
+- OldOrder: The previous order that the NPC had before SetNPCOrder() changed it.
+- All other parameters are the same as in the SetNPCOrder() call that triggered the virtual.
+#### Function:
+Works like OnOrderChange(), except that it is called after all of SetNPCOrder() is called.
 
 *A vector with a value of (Double.NaN,Double.NaN,Double.NaN), or -2147483647 on each member. Which is returned as an empty Vector3 by [[IsEmptyVector3|https://github.com/inkoalawetrust/KAI/wiki/KAI_Math#isemptyvector3]].

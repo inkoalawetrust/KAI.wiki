@@ -26,6 +26,8 @@ These are the flags shared by all KAI NPCs.
 The NPC will never use [[target prediction]] to lead its' shots ahead of its' target. Even if it uses [[the code required|Misc and utility functions#velinterceptex]] [[for that|Misc-and-utility-functions#aimattarget]]
 #### MovesWithVelocity
 The actor only moves by propelling itself with real momentum, like players do. Used to mark such KAI NPCs for the target prediction code to treat them differently, does nothing else by default.
+#### IgnoreOrders
+The actor ignores calls to [[SetNPCOrder()|AI-functions#SetNPCOrder]] entirely.
 ## Properties
 These are the properties shared by all KAI NPCs.
 #### AggressionMultiplier
@@ -38,8 +40,19 @@ Specifies a threshold for a [[threat level|https://github.com/inkoalawetrust/KAI
 A Vector3 variable that specifies the radius of a box in each axis. In which the actors' aim will randomly vary within while [[target prediction|Misc-and-utility-functions#aimattarget]] is enabled. The actor slowly moves to the inaccurate position over time, and once within a tenth of the distance or less of it, a new random position within this box will be set for it to move to. In short, this function allows you to add inaccuracy to actors with predictive aiming.
 #### InaccuracyFrequency
 Determines how fast the actors' aim shifts between inaccurate positions. Default is 0.1.
+#### ActorFollowDist
+Doesn't necessarily do anything on its' own. But can be used to set a distance threshold which if lower (Or higher) changes the behavior of the NPC when following an actor in some way, like making them start going away from who they're following to avoid overcrowding.
 ## Variables
-These are the variables that are shared by all KAI NPCs, excluding [[properties|https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor/_edit#properties]].
+These are the variables that are shared by all KAI NPCs, excluding properties.
+#### CurrentOrder
+**Type:** Integer
+The current order followed by the NPC, should only be changed with [[SetNPCOrder()|AI-functions#SetNPCOrder]]
+Below is a list of all the built in-order enumerations (AKA the available orders.)
+* ORDER_NONE = 0: The NPC isn't following any order at all, the default order type for NPCs.
+* ORDER_FOLLOW = 1: The NPC is supposed to be following someone, most likely the player.
+* ORDER_STAY = 2: The NPC is just sitting in place when idling (Or even when fighting or something). Does nothing on its' own, so you can assign custom behavior to your NPCs when this order is set.
+* ORDER_WANDER = 3: The NPC is just wandering around, most likely when idle. Does nothing on its' own, so it's up to you to assign behavior when this order is on. Perhaps by calling [[KAI_Wander()]] in the NPC's Idle: or See: state if CurrentOrder == ORDER_FOLLOW.
+* ALLORDERS: A special enumeration whose value is whatever the maximum amount of orders in the _NPCOrders_ enum is. Used to loop the orders around if SetNPCOrder() is called with _Increment_.
 #### AttackStates
 **Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
 

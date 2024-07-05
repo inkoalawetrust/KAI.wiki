@@ -41,7 +41,7 @@ This is a list of all the static ZScript functions included in the library, that
 Allows for forming an NPC group from ACS. The group leader will be the scripts' activator. [[More info here.|KAI_NPCGroup#creategroupacs]]
 
 #### KAI_Actor.ACS_SetNPCOrder()
-Sets the current order for every NPC with a matching TID through ACS. The commander that made the order (If any) will be the activator. More info here. (TODO: Add links to the appropriate pages about the order system once I actually document it.)
+Sets the current order for every NPC with a matching TID through ACS. The commander that made the order (If any) will be the activator. [[More info here.|AI-functions#acs_setnpcorder]]
 
 ## See also
 - [[Mod interoperability]]

@@ -5,6 +5,7 @@
   - [[Threat assessment]]
   - [[Hazard system]]
   - [[NPC groups]]
+  - [[Order system]]
   - [[Smooth AI movement]]
   - [[Target prediction]]
   - [[Custom line of fire checks]]

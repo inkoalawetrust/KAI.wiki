@@ -33,6 +33,8 @@ Makes [[vehicle turrets|KAI_BaseTurret]] produce 2 particle trace lines every ti
 Makes [[DetermineHitChance()|Shared-humanoid-and-vehicle-functions#determinehitchance]] print debug information on the values by its' Basic and Smart algorithms, such as what actor called the function. For the latter, it also prints out the start and end position of each trace. Along with showing successful traces in green, and failed ones in red.
 #### KAI_DebugPrintGroupEvents
 Prints info about any events that occur to [[NPC groups]] in the console. Like if an actor in a group was killed, it will print a message of the pointer and class names of both the affected actor, and the group they're in.
+#### KAI_DebugNextMovePos
+Shows the next position that an NPC wants to move to, marked by a plasma ball graphic.
 
 # CCMDs
 #### KAI_GetTargetGroup

@@ -18,6 +18,9 @@ flowchart LR
     Proj(KAI_BaseProjectile)
     click Proj "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseProjectile" "The base projectile class for the library"
     Trail(KAI_Tracer)
+    click Trail "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseProjectile#kai_tracer" "Base visual thinker trail class"
+    TrailActor(KAI_TracerActor)
+    click TrailActor "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseProjectile#kai_traceractor" "Base actor trail class"
     %% Again, technically inherits from a non-actor class, whatever.
     Token(KAI_DataToken)
     click Token "https://github.com/inkoalawetrust/KAI/wiki/KAI_DataToken" "Token used for cross-mod compatibility"
@@ -59,10 +62,10 @@ flowchart LR
     end
 
     subgraph Structs/Data classes
-    MoveParams[MoveToParams]
-    click ProjInfo "https://github.com/inkoalawetrust/KAI/wiki/LOFProjInfo"
+    MoveParams[KAIMoveParams]
     ProjInfo[LOFProjInfo]
-    click MoveParams "https://github.com/inkoalawetrust/KAI/wiki/KAI_MoveTowards%28%29"
+    click ProjInfo "https://github.com/inkoalawetrust/KAI/wiki/LOFProjInfo"
+    click MoveParams "https://github.com/inkoalawetrust/KAI/wiki/KAI_MoveTowards%28%29#kaimoveparams"
     Hazard[HazardInfo]
     click Hazard "https://github.com/inkoalawetrust/KAI/wiki/HazardInfo"
     NPCGroup[KAI_NPCGroup]

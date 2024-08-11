@@ -1,4 +1,4 @@
-## KAI_LandVehicleChase ([Bool WaitState = _Null_, Int Flags = _0_, ChaseFlags = _0_, Double TurnRadius = _10_, Double FollowDist = _384_, MoveToParams Params = _Null_])
+## KAI_LandVehicleChase ([Bool WaitState = _Null_, Int Flags = _0_, ChaseFlags = _0_, Double TurnRadius = _10_, Double FollowDist = _384_, KAIMoveParams Params = _Null_])
 
 #### Parameters
 - WaitState: The state the vehicle should wait in if it stopped at a delayed patrol point. Default is Null, which means that it calls [[SetIdle()|https://zdoom.org/wiki/SetIdle]].
@@ -12,7 +12,7 @@
 - ChaseFlags: The A_Chase() flags to pass to the function, particularly to [[KAI_MoveTowards()]]. CHF_DONTMOVE in particular is useful for vehicle turrets, since it runs all the chase code except for the movement.
 - TurnRadius: How many degrees can the vehicle turn with each call to the function. Default is 10.
 - FollowDist: How close can a friendly vehicle get to its' friendplayer before it stops following them, to prevent dogpiling ? Default is 384 map units.
-- Params: A reference to the _MoveToParams_ struct to pass to the function, for fine tuning [[KAI_MoveTowards()]].
+- Params: A reference to the _KAIMoveParams_ struct to pass to the function, for fine tuning [[KAI_MoveTowards()]].
 
 #### Function:
 This is the chase function used by [[vehicles|KAI_BaseVehicle]]. It has the following unique features, in addition to most normal A_Chase behavior.

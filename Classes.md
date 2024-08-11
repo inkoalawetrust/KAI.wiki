@@ -63,9 +63,9 @@ flowchart LR
 
     subgraph Structs/Data classes
     MoveParams[KAIMoveParams]
+    click MoveParams "https://github.com/inkoalawetrust/KAI/wiki/KAIMoveParams"
     ProjInfo[LOFProjInfo]
     click ProjInfo "https://github.com/inkoalawetrust/KAI/wiki/LOFProjInfo"
-    click MoveParams "https://github.com/inkoalawetrust/KAI/wiki/KAI_MoveTowards%28%29#kaimoveparams"
     Hazard[HazardInfo]
     click Hazard "https://github.com/inkoalawetrust/KAI/wiki/HazardInfo"
     NPCGroup[KAI_NPCGroup]

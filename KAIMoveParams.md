@@ -64,6 +64,19 @@ How many map units in front of the caller to check for obstacles.
 Type: Int
 How many slices around the actor should the code check for obstacles? i.e when set to 16, it'll fire 16 checks in a 360 degree radius, every 22.5 degrees, and pick the first clear check (No obstacles hit) as the position to walk to.
 
+## Example
+#### Example:
+Here is an example of a _KAI_LandVehicleChase() call in a vehicles' See state. With detailed parameters passed to fine tune the movement.
+```php
+				MoveToParams Params;
+				Params.DetourFactor = 0.8;
+				Params.Attempts = 32;
+				Params.StepThreshold = 32;
+				Params.RunRad = 384;
+				
+				KAI_LandVehicleChase ("Spawn",LVC_ATTACKWHENSCARED,turnradius:8,384,Params);
+```
+
 ### See also
 - [[KAI_MoveTowards()]]
 - [[KAI_MoveAway()]]

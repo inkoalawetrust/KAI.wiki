@@ -14,11 +14,14 @@ This is the base class for projectiles made with the KAI library. You do not nee
 
 ## Features
 ### Trail spawning
-![An APC from the Military Vehicles Pack firing.](https://cdn.discordapp.com/attachments/762804188807168010/1103458065908514926/APC_firing.png)
-_KAI_BaseProjectile_ has a custom trail spawning system, which spawns a line of trail actors once the projectile is fired, which then moves relative to it for every tick. Which allows for solid bullet tracer-like trails that work regardless of how fast the projectile is. Unlike FastProjectile trails, which begin breaking up with really fast projectiles like the same shell as in the above image.
-![](https://cdn.discordapp.com/attachments/762804188807168010/1103463627878584370/image.png)
+![The trail of a KAI projectile.](https://github.com/inkoalawetrust/KAI/blob/main/WikiFiles/Shell%20Trail.png)
+
+_KAI_BaseProjectile_ has a custom trail spawning system, which spawns a line of trail Visual Thinkers once the projectile is fired, which then moves relative to it for every tick. Which allows for solid bullet tracer-like trails that work regardless of how fast the projectile is. Unlike FastProjectile trails, which begin breaking up with really fast projectiles like the same shell as in the above image.
+
+![The trail of a really fast projectile using just the stock FastProjectile trails](https://github.com/inkoalawetrust/KAI/blob/main/WikiFiles/Fucked%20Shell%20Trail.png)
 ### Deflection
-![](https://cdn.discordapp.com/attachments/762804188807168010/1103465852411576401/image.png)
+![A KAI vehicle deflecting a bullet projectile](https://github.com/inkoalawetrust/KAI/blob/main/WikiFiles/Deflected.png)
+
 KAI projectiles have the ability to deflect off of actors, complete with a spark visual effect. Especially useful for bullet deflection effects. This works differently from ZDooms normal projectile reflection. Deflection chances, angles, damage penalties etc can be specified on a per-actor basis by overriding SpecialMissileHit().
 ## Flags
 #### NoTrailLine
@@ -33,8 +36,8 @@ Used for ripper projectiles, this flag makes them only rip through each actor th
 How many ticks should it take after the projectile spawns before it begins spawning a trail ? This affects both FastProjectile and KAI trails.
 ### Custom trail properties
 These properties only matter for the custom trail spawning system.
-#### TrailActor
-The actor to use for trail pieces, must be based on [[KAI_Tracer|KAI_BaseProjectile#kai_tracer]].
+#### TrailSprite
+The VisualThinker to use for trail pieces, must be based on [[KAI_Tracer|KAI_BaseProjectile#kai_tracer]].
 #### MaxTrails
 The maximum length of the trail line.
 #### InitialTrailsSkipped
@@ -61,6 +64,17 @@ Stores the last actor that was ripped by a ripper, and the actor before it that 
 Tracks' the projectiles' tracer pointer like [[LastEnemyPosition does for NPCs|KAI_Actor#lastenemyposition-currentenemyposition]].
 
 ## Functions
+### TrailSpawn()
+#### Parameters
+- Trail: A pointer to the _KAI_Tracer_ trail segment spawned.
+#### Function
+Called for every trail segment spawned by the projectile when it is initially created. Only used by the KAI's custom trail line spawning code.
+### ActorTrailSpawn()
+#### Parameters
+- Trail: A pointer to the _KAI_TracerActor_ trail segment spawned.
+#### Function
+Behaves like _TrailSpawn()_ but for spawning more expensive actor-based trails instead, also used by trails spawned with the stock FastProjectile trail code. And of course can also be used for any custom projectile trail code you might wanna make (Just like TrailSpawn() can).
+
 ### DeflectProjectile()
 #### Parameters:
 - Victim: The actor that the projectile is deflecting off of.
@@ -177,9 +191,39 @@ If your ripper projectile has additional conditions that make it ignore an actor
 		Return Result;
 	}
 ```
-
 ## KAI_Tracer
-_KAI_Tracer_ is the trail actor class used by the custom trail spawning code. This actor runs almost no code in its' Tick() virtual, it's purely a visual effect. It does however use existing actor flags and properties to control its' behavior:
+_KAI_Tracer_ is a [[VisualThinker|https://zdoom.org/wiki/Classes:VisualThinker]], and is the object class accepted by KAI_BaseProjectile.TrailSprite. Due to being a visual thinker, it runs about twice as fast as _KAI_TracerActor_ does, running more or less the same code. It has the following variables and functions for controlling its' behavior:
+
+### Variables
+Note: Most of these are really just relevant for trail segments spawned by the projectile trail line code, hence why these are mostly things that are otherwise directly settable with [[VisualThinker.Spawn()|https://zdoom.org/wiki/Classes:VisualThinker#Static]].
+#### DefaultScale
+An FVector2 variable. Used to specify the default scale that the thinker uses. Should ideally be set in _SetProperties()_. The virtual sets this to (0.5,0.5) by default
+#### DefaultSprite
+A TextureID variable. Used to set the graphic that's attached to the thinker. Should also be set in _SetProperties()_.
+
+#### NoWarp
+Boolean flag. Makes the trail segment not warp relative to its' _Owner_ using the specified _WarpOffsets_.
+#### DestroyIfNoOwner
+Boolean flag. Makes the thinker remove itself if it has no _Owner_, or the _Owner_ is a projectile that has detonated.
+
+#### RanPostBeginPlayEarly
+Internal boolean. Just used by the trail line spawning code to run PostBeginPlay() early (Like BeginPlay() in actors, which thinkers don't have in general). To ensure the right order of execution for setting rendering properties like the thinkers' visual scale. The flag is there to ensure PostBeginPlay() doesn't run twice at a later date, when the engine actually calls it.
+#### WarpOffsets
+Vector3 variable. Keeps track of where to warp the trail segment relative to the _Owner_ pointers' position.
+#### SpawnedWhen
+Keeps track of the time the thinker spawned for GetAge(). Like the SpawnTime variable in actors.
+#### Owner
+A pointer to the actor the trail segment is attached to.
+
+####
+### Functions
+#### SetProperties()
+This is the virtual function used by _KAI_Tracer_ to set defaults like what graphic to use, what scale, etc for the thinker. Called by PostBeginPlay(), and should also be called first in PostBeginPlay(), before any of the code that might use the variables it sets the default values of.
+#### GetAge()
+Functions identically to the actor function. Might be useful if if you need something that requires the trails' age, like making it despawn after sometime.
+
+## KAI_TracerActor
+_KAI_TracerActor_ is a trail actor class. Not used on its' own in favor of _KAI_Tracer_. This actor runs almost no code in its' Tick() virtual, it's purely a visual effect. It does however use existing actor flags and properties to control its' behavior:
 - ReactionTime: How long the tracer should exist before being removed, measured in tics.
 - bNeverRespawn: Turning on this flag causes the trail to automatically vanish if it has no master or its' master is dead.
 - bStandStill: The trail will not warp relative to its' target.

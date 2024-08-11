@@ -36,6 +36,16 @@ This is a generic wrapper for A_LookEx(), that includes a fix for monsters not g
 [[For more information, click here.|KAI_MoveTowards()]]
 ### KAI_MoveAway()
 [[For more information, click here.|KAI_MoveAway()]]
+### KAI_AvoidObstacles()
+#### Parameters:
+- CheckDist: How far ahead of the actor to check for obstacles, in map units.
+- CheckSlices: How many slices around the actor should be checked? i.e if this is set to 16, the function will check every 22.5 degrees from the left to right for an obstructions. This is the "resolution" of the check, so to speak.
+- CheckSpacing: Used by IsPosReachable() (Which is what checks each slice), how far apart should the steps be spaced? Normally it makes sense to space them by the movement speed of the caller.
+#### Return type(s):
+- The position the actor should move to, to try and avoid the obstacle(s) ahead, if any. If all slices around the actor are clear, it just returns a NaN/null vector.
+- If the function found an obstruction around the actor.
+#### Function:
+Tries to make the actor avoid any obstacles around it by firing a series of _IsPosReachable()_ checks in a 360 degree field around them. Divided by _CheckSlices_.
 ### KAI_Wander()
 [[For more information, click here.|KAI_Wander()]]
 ### FindRandomMovePos()

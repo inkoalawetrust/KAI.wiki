@@ -77,6 +77,21 @@ Finds the nearest enemy NPC in _Range_ of the caller that is alive, can be targe
 Returns which part of the _Other_ actor the calling NPC can shoot at. Using [[the A_Face() flags|https://zdoom.org/wiki/A_Face]]. By default, it returns FAF_MIDDLE, but if the middle of the _Other_ actor is covered, it will return FAF_TOP, and if that is blocked too, it will return FAF_BOTTOM. If the whole actor is blocked, it falls back to FAF_MIDDLE. Used by [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] and [[KAI_TurretCheckLOF|Turret-functions#kai_turretchecklof]].
 #### Example:
 This is how [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = GetFAFAimPos(Target);
+### KAI_ShareTarget()
+#### Parameters:
+- Sharee: The actor passing their target to the caller.
+- NewTarget: The actor the _Sharee_ wants to pass to the caller.
+- IgnoreAllegiance: The function will set the callers' target to _NewTarget_ even if the _Sharee_ is hostile.
+#### Function:
+Used to pass a target from one KAI NPC to another, working in a similar manner to [[CopyFriendliness()|https://zdoom.org/wiki/CopyFriendliness]]'s target changing code. Does nothing if no _NewTarget_ is passed, if the caller is dormant, if the caller is patrolling with bChaseGoal, or if the _NewTarget_ cannot actually be targeted.
+#### Return type(s):
+- Returns true if the callers' target was successfully set.
+#### Example:
+An NPC can call the function on another KAI NPC like this to change their target:
+
+`OtherNPC.KAI_ShareTarget(Self,Target);`
+
+This will make the _OtherNPC_ change their target to the same one as the NPC doing the target share.
 ### KAI_NPCUseLines()
 #### Return type(s):
 - Returns true if the NPC used a line.

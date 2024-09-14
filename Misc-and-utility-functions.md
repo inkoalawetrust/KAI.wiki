@@ -94,7 +94,7 @@ This function behaves like AngleTo(), with the exception of _AngleLimit_ which i
 - The angle to the target position.
 #### Function:
 This function behaves exactly like [[GetAngleTo()|https://github.com/inkoalawetrust/KAI/wiki/Misc-%26amp%3B-utility-functions#getangleto]], except that instead of needing the position of a specific class, it allows for passing exact Vector3 coordinates.
-### GetSpriteAngleToPos()
+### GetSpriteAngleFromPos()
 #### Parameters:
 - CamPos: The position to look at the callers' sprite from. Usually this is the playerinfo camera of a player.
 - SixteenAngles: Do the callers' sprite have 16 angles instead of 8 ?

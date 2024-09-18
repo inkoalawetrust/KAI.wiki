@@ -4,18 +4,20 @@
 Note: Right click on the linked nodes to use them.
 ```mermaid
 flowchart TD
-    A[KAI_Actor]
-    click A "https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor" "The base NPC class"
-    A --> B[KAI_Creature]
-    click B "https://github.com/inkoalawetrust/KAI/wiki/KAI_Creature" "The base class for most NPCs"
-    B --> C[KAI_Humanoid]
-    click C "https://github.com/inkoalawetrust/KAI/wiki/KAI_Humanoid" "The base class for smarter NPCs"
-    A --> D[KAI_BaseVehicle]
-    click D "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle" "The base class for NPC vehicles"
-    D --> F[KAI_BaseProp]
-    D --> E[KAI_BaseTurret]
-    click E "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret" "The base class for turrets attached to NPC vehicles"
-    E --> H[KAI_BaseTurretProp]
+A[KAI_Actor]
+click A "https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor" "The base NPC class"
+A --> B[KAI_Creature]
+click B "https://github.com/inkoalawetrust/KAI/wiki/KAI_Creature" "The base class for most NPCs"
+B --> C[KAI_Humanoid]
+click C "https://github.com/inkoalawetrust/KAI/wiki/KAI_Humanoid" "The base class for smarter NPCs"
+A --> D[KAI_BaseVehicle]
+click D "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle" "The base class for NPC vehicles"
+A --> G[KAI_EmplacementNPC]
+click G "https://github.com/inkoalawetrust/KAI/wiki/KAI_EmplacementNPC" "The base class for NPC emplacements"
+D --> F[KAI_BaseProp]
+D --> E[KAI_BaseTurret]
+click E "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret" "The base class for turrets attached to NPC vehicles"
+E --> H[KAI_BaseTurretProp]
 ```
 ## Description
 _KAI_Actor_ is the base NPC class of the KAI library. It's the class from which all other NPC types inherit from. And only holds behavior that would be applicable for all kinds of NPCs.

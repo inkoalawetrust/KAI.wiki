@@ -11,7 +11,11 @@ This is an inheritance tree diagram of all (Or most of) the classes that exist i
 %% -.-> connections are between mixins and the classes that use them.
 flowchart LR
     %% Other classes
-    subgraph  
+    subgraph Other Actors
+    PlayerTurret[KAI_EmplacementPlayer]
+    click PlayerTurret "https://github.com/inkoalawetrust/KAI/wiki/KAI_EmplacementPlayer" "The base player morph for when a player uses an emplacement"
+    Turret[KAI_Emplacement]
+    click Turret "https://github.com/inkoalawetrust/KAI/wiki/KAI_Emplacement" "The base emplacement class"
     MixAct(KAI_MixinActor)
     click MixAct "https://github.com/inkoalawetrust/KAI/wiki/KAI_MixinActor" "Mixin actor to make the KAI mixins usable for non-KAI actors"
     %% Technically it should be [] because it inherits from FastProjectile, but whatever.
@@ -49,6 +53,9 @@ flowchart LR
     subgraph NPC Hierarchy
     NPCBase[KAI_Actor]
     click NPCBase "https://github.com/inkoalawetrust/KAI/wiki/KAI_Actor" "The base NPC class"
+    NPCTurret[KAI_EmplacementNPC]
+    click NPCTurret "https://github.com/inkoalawetrust/KAI/wiki/KAI_EmplacementNPC" "The base NPC morph for when an NPC uses an emplacement"
+    NPCBase --> NPCTurret[KAI_EmplacementNPC]
     NPCBase --> Creature[KAI_Creature]
     click Creature "https://github.com/inkoalawetrust/KAI/wiki/KAI_Creature" "The base class for most NPCs"
     Creature --> Humanoid[KAI_Humanoid]

@@ -73,8 +73,6 @@ Here is an example of how to assign attack states, from the PostBeginPlay() of t
 		AttackStates.Push (FindState("EndDeploy",True));
 	}
 ```
-
-BUG: As of 3/5/2023, there is a bug in GZDoom 4.10 where this array causes the game to sometimes hard crash when it closes. There is nothing I can really do about it until it is fixed engine-side, but it doesn't seem to have any effect on the game.
 #### LastEnemyPosition, CurrentEnemyPosition
 **Type(s):** [[Vector3|https://zdoom.org/wiki/ZScript_variables#Types:~:text=Vectors%20(Vector2%2C%20Vector3%2C%20Vector4)]]
 

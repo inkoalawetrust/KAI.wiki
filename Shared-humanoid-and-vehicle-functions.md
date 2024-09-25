@@ -16,8 +16,8 @@ This is a list of all the functions (And variables) that are shared between both
 - Range: The maximum range of the hypothetical attack.
 - TargZOfs: Offsets the vertical position that Smart algorithms' tracers are fired at relative to _Other_. Can be used to pass the value of a function like [[GetTurretAimOffset()|Turret-functions#getturretaimoffset]].
 - Flags:
-   - DHT_HOSTILES: Counts any other actors hit by the Smart check that [[are hostile to the caller|Virtual-functions#isactorhostile]] as successful hits too.
-   - DHT_THRUHOSTILES: Implies DHT_HOSTILES, Smart check traces will go through any enemy actor already hit by another shot tracer.
+   - DHC_HOSTILES: Counts any other actors hit by the Smart check that [[are hostile to the caller|Virtual-functions#isactorhostile]] as successful hits too.
+   - DHC_THRUHOSTILES: Implies DHC_HOSTILES, Smart check traces will go through any enemy actor already hit by another shot tracer.
 #### Return type(s):
 - The number of hypothetical hits that landed on _Other_.
 #### Function:

@@ -1,7 +1,8 @@
-## AssessThreatLevel (Actor _Other_[, Bool _CheckPlayers_ = True])
+## AssessThreatLevel (Actor _Other_[, Bool _CheckPlayers_ = True, Bool _ForceAssess_ = False])
 #### Parameters:
 - Other: The actor whose threat level must be assessed.
 - CheckPlayers: Should players be returned as THREAT_UNSTOPPABLE if they have buddha or god mode. Or be automatically returned as THREAT_DANGEROUS otherwise ? Default is true.
+- ForceAssess: Makes the function ignore any threat level property or token value the actor has, and only heuristically assess their threat level.
 
 AssessThreatLevel() is the special virtual function in the KAI library that handles the [[threat assessment system|Threat assessment]]. It returns an enumerated threat level based on what conditions the _Other_ actor meets. The function can be overwritten to add entirely custom threat assessment logic, or to extend the existing logic.
 

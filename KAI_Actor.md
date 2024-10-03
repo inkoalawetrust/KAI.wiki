@@ -33,6 +33,8 @@ The actor ignores calls to [[SetNPCOrder()|AI-functions#SetNPCOrder]] entirely.
 ## Properties
 These are the properties shared by all KAI NPCs.
 #### AggressionMultiplier
+> WARNING: [[A RECENT GZDOOM COMMIT|y]] HAS EFFECTIVELY ADDED THIS PROPERTY TO ACTORS NATIVELY. SO EXPECT THIS NPC PROPERTY TO BE REMOVED AROUND WHEN GZDOOM 4.12.3/4.13 RELEASES.
+
 How much more aggressive the NPC is, used by [[KAI_CheckMissileRange|AI-functions#kai_checkmissilerange]]. The lower it is the more aggressive the NPC is. Basically a multiplier version of [[MinMissileChance|https://zdoom.org/wiki/Actor_properties#MinMissileChance]], [[+MISSILEMORE|https://zdoom.org/wiki/Actor_flags#MISSILEMORE]], and [[+MISSILEEVENMORE|https://zdoom.org/wiki/Actor_flags#MISSILEMORE]]
 #### ThreatLevel
 The NPCs' threat level, used by the [[threat assessment]] system to determine how dangerous an NPC is. Non-KAI actors can also get a threat level using the [[KAI_DataToken]] item.

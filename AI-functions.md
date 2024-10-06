@@ -56,6 +56,7 @@ Tries to make the actor avoid any obstacles around it by firing a series of _IsP
 - DistCutoff: The amount of map units to trim off the distance between the callers' pos and _TargetPos_. Useful for subtracting the radius of another actor, so that if you are checking if a position to another actor can be reached, the check doesn't return false because the actor itself is in the way.
 - Spacing: Determines how far apart the position checks from the callers' position to _TargetPos_ are. Default is 0, which makes the spacing be the diameter of the callers' hitbox.
 - IgnoreActors: Makes the check ignore any blocking actors in the way by temporarily enabling [[+THRUACTORS|https://zdoom.org/wiki/Actor_flags#THRUACTORS]].
+- Dropoff: Passed to [[TryMove()'s | https://zdoom.org/wiki/TryMove]] dropoff parameter.
 #### Return type(s):
 - Returns true if the caller can move up to _TargetPos_.
 #### Function:

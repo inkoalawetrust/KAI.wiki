@@ -59,7 +59,7 @@ Worst case scenario, the crouching sprites are in different animation frames, in
 #### Return type(s):
 - Returns true if the NPC should climb. While 'ClimbToPos' and 'JumpToPos' act as returns for the positions to climb and/or jump to.
 #### Function:
-Allows the NPC to climb over ledges below a certain height, including blocking actors, solid dead NPCs (Will not climb over living ones), 3D floors, and normal level geometry. In addition, a second height, vector, and state can be specified, that allows the caller to jump and then grab the ledge, for ledges barely out of reach.
+Allows the NPC to climb over ledges below a certain height, including blocking actors, solid dead NPCs (Will not climb over living ones), 3D floors, 3D middle textures, and normal level geometry. In addition, a second height, vector, and state can be specified, that allows the caller to jump and then grab the ledge, for ledges barely out of reach.
 #### Example:
 This is how my [Smart Marine](https://github.com/inkoalawetrust/Smart-Marines/) NPC handles climbing in their [[SM_Chase() function|Custom chase functions]]:
 ```
@@ -72,7 +72,6 @@ This is how my [Smart Marine](https://github.com/inkoalawetrust/Smart-Marines/) 
 'ClimbPos' and 'JumpPos' are the vector3s that keep track of where he should climb and jump to, respectively, and are [passed by reference](https://www.ibm.com/docs/en/i/7.5?topic=calls-pass-by-reference) so that the function can update them.
 
 ### KAI_LineBlocksClimb()
-NOTE: Currently this cannot account for 3D middle textures due to the function for getting the boundaries of midtexes not being exposed to ZScript.
 #### Parameters:
 - Which: The linedef to check.
 #### Return type(s):

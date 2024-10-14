@@ -9,7 +9,7 @@ This is the base class for emplacements, useful for easily creating static* empl
 ### Usable by players and NPCs
 Both NPCs AND players are able to use emplacements. _KAI_Humanoid_ NPCs do so by calling _EnterEmplacement()_ on the emplacement, and players can do so by simply pressing use on the emplacement. Players can exit by simply pressing use again, while NPCs can call _ExitEmplacement()_.
 ### Different morphs for different NPCs
-Since emplacements work through morphs. Different NPCs can (And have to, if you have sprites of multiple said NPCs using the emplacement) be morphed into their own unique morph classes to use the emplacement. Which besides allowing different NPCs to visual use the emplacement. Can also be used to give each NPC different behaviors while on the emplacement.
+Since emplacements work through morphs. Different NPCs can (And have to, if you have sprites of multiple said NPCs using the emplacement) be morphed into their own unique morph classes to use the emplacement. Which besides allowing different NPCs to visually use the emplacement. Can also be used to give each NPC different behaviors while on the emplacement.
 ### Fake operators
 ![](https://github.com/inkoalawetrust/KAI/blob/main/WikiFiles/Emplacements.png)
 ###### A player with a custom skin and color and an Imp on a turret. Since there's no sprites of either that particular skin or Imp using the turret. The emplacement spawns fake operator sprites of those two operators instead.

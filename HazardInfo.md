@@ -39,6 +39,14 @@ A string array, where each string element can be any arbitrary custom tag you wa
 
 ### Functions
 In addition to the actual hazard data, _HazardInfo_ includes a few static functions that can be called from anywhere.
+#### GiveHazard()
+##### Parameters:
+- Other: The actor that the hazard will be passed to.
+- Hazard: The HazardInfo to pass to the _Other_ actor.
+##### Function:
+Pass a hazard to an individual valid actor (Either a KAI_Actor or an actor with a [[KAI_DataToken]]).
+##### Return:
+Returns true if the _Hazard_ is successfully passed.
 #### EmitHazard()
 ##### Parameters:
 - Source: The actor that is the origin of the hazard zone.

@@ -139,7 +139,7 @@ This is an example of how the function can be used in an Enter ACS script (Where
 ```
 Script "MapInit" Enter
 {
-	ScriptCall ("KAI_Actor","ACS_SetNPCOrder",45,1,False,False);
+	ScriptCall ("KAI_Actor","ACS_SetNPCOrder",45,ORDER_FOLLOW,False,False);
 }
 ```
 

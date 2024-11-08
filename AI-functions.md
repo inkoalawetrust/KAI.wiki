@@ -63,6 +63,27 @@ Tries to make the actor avoid any obstacles around it by firing a series of _IsP
 Checks if the caller can move from their current position towards _TargetPos_ without hitting any obstacles along the way. The _Spacing_ parameter can be used to patch up holes in the path check, such as corners being considered possible to cross.
 #### Bugs:
 The function will sometimes return true for positions that are behind drops too tall for the caller. It also doesn't seem to account properly for static portals. The former bug I have no idea how to fix, the latter bug I may be able to fix.
+### CheckSpaceSize()
+#### Parameters:
+- TargetRadius: The maximum radius up to which the function checks for free space at the callers' position.
+- TargetHeight: Ditto, but for the height.
+- Iterations: How many steps between a radius and height of 0 and the target values will be performed, i.e if the radius is 256 and the there's 8 iterations, it'll go like 32, 36, 42, 51, 64, 85, 128, 256. Default is 8 steps.
+- ActorBlock: Should the function also check for blocking actors? Default is false, meaning it's only concerned with level geometry.
+#### Return type(s):
+Note: If the space is wide open at the specified target height and radius, all these returns will be -1.
+- How many iterations/steps the function performed before something blocked the caller, steps are counted down, so the more steps left, the more crammed the area generally is, because the function returned that its' crammed sooner.
+- The radius at which the function returned that the space is blocked.
+- Ditto, but for the height.
+#### Function:
+Does a crude check for how crammed the area around the caller is.
+#### Example
+This code stores all the return values of the function, and checks if the radius at which the space check prematurely ended is less than 192 map units away to arbitrarily determine that the space the caller is in is crammed.
+
+```
+			Int Iterations; Double Rad; Double Eh;
+			[Iterations, Rad, Eh] = CheckSpaceSize (384,384,16);
+			TooCrammed = Rad < 192; //If there's any level geometry blocking us less than 192MU away, we're in a crammed area.
+```
 ### FindNearestEnemy()
 #### Parameters:
 - Range: The range to look for enemies within, if it's 0 or less, no search is performed. Default is 256 map units.

@@ -75,7 +75,7 @@ Note: If the space is wide open at the specified target height and radius, all t
 - The radius at which the function returned that the space is blocked.
 - Ditto, but for the height.
 #### Function:
-Does a crude check for how crammed the area around the caller is.
+Does a crude check for how crammed the area around the caller is. Works by making the callers' hitbox large and large, and checking for collision on every iteration, up to the target size. And returning non -1, -1, 1, value if the check is blocked by level geometry and/or actors that would block the caller along any step of the way.
 #### Example
 This code stores all the return values of the function, and checks if the radius at which the space check prematurely ended is less than 192 map units away to arbitrarily determine that the space the caller is in is crammed.
 

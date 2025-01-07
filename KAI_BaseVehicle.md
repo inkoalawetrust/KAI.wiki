@@ -128,6 +128,9 @@ Same as the MaxPushRadius/Height, but for how large the actors the vehicle can d
 #### CrushDamage
 How much Crush type damage the vehicle does to the actors it pushes away with each of its' steps.
 
+#### SurfaceImpactThreshold
+The negative Z velocity threshold over which [[OnGroundImpact()|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#OnGroundImpact]] will be called when the vehicle hits the ground or any actors. Useful for making the impact logic not just run for any and all drops.
+
 ## Virtual functions
 These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and any of its' descendants.
 
@@ -180,10 +183,14 @@ Here is an abridged example of a StayStillAndShoot() override from one of my (in
 #### Parameters:
 - DeadTurret: The turret that died, normally this should just be the vehicles' turret.
 - Removed: Was the turret killed by being removed entirely ? Default is false.
-#### Return type(s):
-- None
 #### Function:
 Called when the vehicles' turret dies, useful for executing actions when that happens.
+### OnGroundImpact()
+#### Parameters:
+- ImpactVel: The velocity at which the vehicle impacted the ground.
+- InTheWay: An array of all the actors that the vehicle impacted. Generally if it's empty, it means the vehicle hit level geometry.
+#### Function:
+Called when the vehicle impacts the ground or actors at a velocity at or above the [[SurfaceImpactThreshold|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#SurfaceImpactThreshold]]. Mainly useful for making vehicles produce impact effects like shaking the camera and crushing anything beneath them.
 
 ## States
 ### StickAround

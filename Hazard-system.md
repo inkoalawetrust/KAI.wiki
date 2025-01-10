@@ -6,6 +6,8 @@ This feature allows monsters to know when to avoid dangers like attacks, harmful
 
 While what NPCs do with the hazard info they are given is up to them, the cleanup of no longer valid entries (e.g hazards that are now out of range) is handled automatically. In addition, the library itself has 2 built-in hazard emitters that can both be used by ZScript, and also placed on maps.
 
+Hazards can also be picked up by [[KAI_DataToken]] if +AVOIDHAZARDS is on, allowing non-KAI_Actor based classes such as [[KAI_Emplacement]] to listen in on hazards through the token.
+
 ### Hazard Zone
 This is the base hazard zone, it simply warns all KAI NPCs around a specified radius. You can change the nature of the threat it warns of using its' custom arguments. In addition you can pass custom tags as a comma separated list. And making it dormant disables the hazard emission, allowing you to use it for scripted events or time it to specific events, like only activating it when a map trap is triggered.
 

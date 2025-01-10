@@ -109,5 +109,75 @@ Can be used to pass additional logic to NPCs whenever they have an order given. 
 - All other parameters are the same as in the SetNPCOrder() call that triggered the virtual.
 #### Function:
 Works like OnOrderChange(), except that it is called after all of SetNPCOrder() is called.
+### OnProjectileDeflect()
+> NOTE: Due to GZDoom having half broken vector support, the deflection funnel dimensions are output as a function return instead of just being passed by reference.
+
+> NOTE: All parameters besides _Projectile_ are passed by reference, meaning that if you alter the parameter directly, the OnActorDeflect() parameters will directly change.
+#### Parameters:
+- Projectile: The projectile that is going to deflect
+- FailChance: The chance of the deflection failing, this is the random chance OnActorDeflect() calculated for the deflection to fail. NOT the callers' DeflectionChance property. If it goes higher than the aforementioned property, the deflection will not occur.
+- DamFac: The callers' DeflectDamageFactor. Can be altered to change how much damage the caller takes.
+- VelFac: The callers' DeflectSlowDownFactor. Can be altered to change how much the projectile (de/a)ccelerates post-deflection.
+- Funnel: The callers' DeflectionFunnel. Can be altered to change the size and shape of the funnel.
+#### Return type(s):
+- Returns the Vector4 funnel for OnActorDeflect() to use.
+#### Function:
+Called when A projectile detects it can deflect with the caller in [[OnActorDeflect()|KAI_BaseProjectile#onactordeflect]]. This function can be used to just detect when a projectile deflects from the caller, or can also be used to entirely alter the behavior of the deflection. For example, the deflection can be aborted entirely by setting the fail chance super high.
+#### Examples
+This is how my [[Military Vehicles Pack|https://github.com/inkoalawetrust/Military-Vehicles-Pack]] uses this virtual to add deflection effects on impact:
+```
+	//MVP projectile deflections add slight variation to the parameters. Alongside playing deflection sounds and sparks.
+	Override Vector4 OnProjectileDeflect (Actor Projectile, Int &FailChance, Double &DamFac, Double &VelFac, Vector4 Funnel)
+	{
+		Vector4 Ret = Super.OnProjectileDeflect (Projectile, FailChance, DamFac, VelFac, Funnel);
+		If (FailChance >= DeflectionChance) //Not happening.
+			Return Ret;
+		
+		VelFac *= FRandom (0.8,1.0);
+		DamFac *= FRandom (0.8,1.0);
+		Ret.XY *= FRandom (0.8,1.2);
+		Double VertRNG = FRandom (0.8,1.2);
+		Ret.Z *= VertRNG; Ret.W = VertRNG;
+		//MVP Specific effects.
+		TextureID NullTex;
+		For (Int I = 0; I < 24; I++)
+		{
+			Projectile.A_SpawnParticleEx (
+			"yellow",
+			NullTex,
+			STYLE_Add,
+			lifetime:23,
+			size:3,
+			xoff:FRandom (6,-6),
+			yoff:FRandom (6,-6),
+			zoff:FRandom (6,-6),
+			velx:FRandom (1,-1),
+			vely:FRandom (1,-1),
+			velz:FRandom (1,3),
+			accelz: FRandom (-0.1,-0.25)
+			);
+		}
+		A_StartSound (Projectile.BounceSound,flags:CHANF_OVERLAP,1,0.9); //Ricochet sound, uses the BounceSound property, naturally.
+		
+		Return Ret;
+	}
+```
+
+And this is how it can be used to directly alter deflection parameters based on custom conditions:
+```
+	Override Vector4 OnProjectileDeflect (Actor Projectile, Int &FailChance, Double &DamFac, Double &VelFac, Vector4 Funnel)
+	{
+		//This particular damage type makes the projectile more likely to not deflect, but if it does, the funnel  in which it can fly off in is much tighter.
+		If (Projectile.DamageType == 'LargeRifleBullet')
+		{
+			FailChance += 104;
+			Funnel.X = 10; Funnel.Y = -10;
+			Funnel.Z = 10; Funnel.W = -10;
+		}
+		
+		Return Super.OnProjectileDeflect (Projectile, FailChance, DamFac, VelFac, Funnel);
+	}
+
+```
 
 *A vector with a value of (Double.NaN,Double.NaN,Double.NaN), or -2147483647 on each member. Which is returned as an empty Vector3 by [[IsEmptyVector3|https://github.com/inkoalawetrust/KAI/wiki/KAI_Math#isemptyvector3]].

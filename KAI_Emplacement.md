@@ -48,6 +48,11 @@ A pointer to the current morph of the NPC or player using the emplacement. That 
 
 A Vector3 storing the relative position of the operator from the emplacement at the time that the operator had entered. Used when exiting to put the operator back in the same relative position and orientation they had entered from.
 
+#### HazardList
+**Type:** [[KAI_DataToken]]
+
+A pointer to a KAI_DataToken that is given to every emplacement. Its' purpose is to track the hazards around the emplacement. Useful for behaviors such as making NPCs decide not to use the emplacement in question if too dangerous.
+
 ## Virtual functions
 ### EnterEmplacement()
 #### Parameters:

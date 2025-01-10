@@ -42,6 +42,18 @@ A Vector3 variable that specifies the radius of a box in each axis. In which the
 Determines how fast the actors' aim shifts between inaccurate positions. Default is 0.1.
 #### ActorFollowDist
 Doesn't necessarily do anything on its' own. But can be used to set a distance threshold which if lower (Or higher) changes the behavior of the NPC when following an actor in some way, like making them start going away from who they're following to avoid overcrowding.
+
+### Deflection properties
+These properties are used to set parameters for how deflectable KAI projectiles should deflect off of the actor.
+#### DeflectionChance
+The chance of the projectile deflecting from the actor from 0 (Never) to 255 (Always).
+#### DeflectDamageFactor
+The multiplier by which the projectiles' damage is affected if it deflects. i.e at 0.5 the projectile will only do half its' normal damage upon deflection
+#### DeflectSlowDownFactor
+Ditto, but for the velocity of the projectile, i.e at 0.5 the projectile will only fly away half as fast post-deflection
+#### DeflectionFunnel
+The maximum and minimum random bounds by which the projectile is deflected back on the X and Y axes. This is a vector4, where XY are the minimum and maximum X bounds respectively, and ZW the Y bounds.
+
 ## Variables
 These are the variables that are shared by all KAI NPCs, excluding properties.
 #### CurrentOrder

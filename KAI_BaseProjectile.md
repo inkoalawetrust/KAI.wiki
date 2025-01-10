@@ -22,7 +22,10 @@ _KAI_BaseProjectile_ has a custom trail spawning system, which spawns a line of 
 ### Deflection
 ![A KAI vehicle deflecting a bullet projectile](https://github.com/inkoalawetrust/KAI/blob/main/WikiFiles/Deflected.png)
 
-KAI projectiles have the ability to deflect off of actors, complete with a spark visual effect. Especially useful for bullet deflection effects. This works differently from ZDooms normal projectile reflection. Deflection chances, angles, damage penalties etc can be specified on a per-actor basis by overriding SpecialMissileHit().
+KAI projectiles have the ability to deflect off of actors. Especially useful for bullet deflection effects. This works differently from ZDooms normal projectile reflection. Deflection chances, angles, damage penalties etc can be specified on a per-actor basis by setting their [[deflection properties|KAI_Actor#deflection-properties]]. Non-KAI_Actor based classes can [[data tokens|KAI_DataToken#projectile-deflection-parameters]] with the parameters passed for the projectile to deflect from them.
+
+Deflection is handled on [[OnActorDeflect()|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseProjectile]], with a [[OnProjectileDeflect()|Virtual-functions#onprojectiledeflect]] virtual for KAI_Actors about to deflect the projectile.
+
 ## Flags
 #### NoTrailLine
 Make the projectile use the stock FastProjectile trail spawning code instead of the new system.
@@ -30,6 +33,8 @@ Make the projectile use the stock FastProjectile trail spawning code instead of 
 The projectile will not collide with actors friendly to its' shooter.
 #### RipOnce
 Used for ripper projectiles, this flag makes them only rip through each actor they hit once, instead of ripping and applying damage multiple times, which makes handling ripper damage and LOF checks simpler. And also prevents inconsistent damage, like Revenants taking less damage than Arachnotrons due to being smaller.
+#### Deflectable
+Marks the projectile is being affected by actors with deflection properties. AKA it can be deflects. Useful for projectiles like bullets.
 
 ## Properties
 #### TrailDelay
@@ -57,7 +62,7 @@ BUG: This flag might cause issues with tightly spaced actors, like ripping a lot
 
 ## Variables
 #### DontCollide
-The actor to ignore collision with, this is primarily set by DeflectProjectile() to prevent projectiles getting stuck inside actors.
+The actor to ignore collision with, this is primarily set by DoDeflection() to prevent projectiles getting stuck inside actors.
 #### LastRipped, PreLastRipped
 Stores the last actor that was ripped by a ripper, and the actor before it that was ripped. Used by the +RIPONCE flag to stop rippers from ripping the actor they already hit. And handled by StoreLastRipped().
 #### LastTracerPosition, CurrentTracerPosition
@@ -74,40 +79,26 @@ Called for every trail segment spawned by the projectile when it is initially cr
 - Trail: A pointer to the _KAI_TracerActor_ trail segment spawned.
 #### Function
 Behaves like _TrailSpawn()_ but for spawning more expensive actor-based trails instead, also used by trails spawned with the stock FastProjectile trail code. And of course can also be used for any custom projectile trail code you might wanna make (Just like TrailSpawn() can).
+### OnActorDeflect()
+#### Parameters
+- Deflectee: The actor which the projectile hit and might deflect off of.
+#### Function
+Called when a projectile collides with _Deflectee_. Handles the projectile deflection logic:
+- Aborting if the projectile isn't flagged as bDeflectable, or if the _Deflectee_ hit cannot have deflection parameters the projectile must obey (Isn't a KAI_Actor AND doesn't have a KAI_DataToken).
+- Getting the deflection parameters from the KAI_Actor, or if it's not a KAI_Actor but has a KAI_DataToken, the token.
+- Calling the [[OnProjectileDeflect()|Virtual-functions#onprojectiledeflect]] callback if _Deflectee_ is a KAI_Actor. This callback can override the exact parameters of the deflection, such as aborting it, and generally giving the _Deflectee_ more granular control over deflection, such as for making an actor that deflects certain deflectable projectiles more easily.
+- Abort if the _Deflectee_'s deflection chance is lower than the random chance of the deflection not occuring.
+- Call DoDeflection() (See below).
 
-### DeflectProjectile()
+### DoDeflection()
 #### Parameters:
-- Victim: The actor that the projectile is deflecting off of.
-- DeflectionChance: What's the chance that the projectile will deflect ?
-- DamageReductionFactor: How much is the damage the _Victim_ receives by the deflected projectile reduced, relative to its' normal damage ?
-- SlowDownFactor: How much is the projectile slowed down or sped up post deflection ? Default is 1 (No change).
-- RandomAngle: The range in which the projectile can bounce away from the _Victim_, stored in the X and Y components of a Vector2.
-- RandomPitch: Same as _RandomAngle_ put for the projectiles' pitch.
-- Volume: The volume at which the projectiles' [[BounceSound|https://zdoom.org/wiki/Actor_properties#BounceSound]] plays. Default is 1.0.
-- Attentuation: The attenuation at which the projectiles' BounceSound plays.
-#### Return type(s):
-- Returns true if the projectile deflected, false otherwise.
+- FromWhat: The actor that the projectile is deflecting off of.
+- DamFac: How much is the damage the _Victim_ receives by the deflected projectile reduced, relative to its' normal damage ?
+- VelFac: How much is the projectile slowed down or sped up post deflection ? Default is 1 (No change).
+- Funnel: The range in which the projectile can bounce away from the _Victim_. This is a vector4, where XY and why are the min and max horizontal bounds, and ZW the vertical bounds.
+
 #### Function:
-Deflects the projectile off the _Victim_ actor, and also spawns a visual spark effect at the location of the deflection. This function is primarily meant to be used in the projectiles' SpecialMissileHit().
-#### Example
-This is the SpecialMissileHit() override of the 7.62mm round from my Military Vehicles Pack mod.
-```php
-	Override Int SpecialMissileHit (Actor Victim)
-	{
-		If (Super.SpecialMissileHit(Victim) == 1) Return 1;
-		
-		//Always bounce off players with god mode. Or player pawns and monsters with Invulnerable or NoDamage.
-		If ((HasGodMode(Victim) || IsIndestructible(Victim) && !IsInanimateObject(Victim)) && DeflectProjectile (Victim,0,FRandom(0.4,0.6),FRandom (1.,0.7),(10,-10),(10,-10))) Return 1;
-		//Be at least somewhat likely to bounce off if hitting an APC.
-		Else If ((Victim Is "MVP_APC" || Victim Is "MVP_APCProp") && DeflectProjectile (Victim,128,FRandom(0.4,0.6),FRandom (1.,0.7),(10,-10),(10,-10))) Return 1;
-		//Be very likely to bounce off a non-bleeding actor with a lot of health.
-		Else If (Victim.bNoBlood && !IsIndestructible (Victim) && Victim.SpawnHealth() >= 2000 && DeflectProjectile (Victim,64,FRandom(0.5,0.7),FRandom (1.,0.8),(6,-6),(6,-6),attenuation:0.75)) {bRipper = False; Return 1;}
-		
-		
-		Return -1;
-	}
-```
-As you can see, the bullet has different deflection stats based on if it hit an indestructible NPC or player, if it hit an APC specifically, or if it hit a generic durable inorganic actor.
+Deflects the projectile off the _FromWhat_ actor. This function is be used in the projectiles' [[OnActorDeflect()|]]. But is also useful for stuff like more custom deflection logic, such as making a projectile deflect from specific types of actors like indestructible ones.
 ### KAI_SeekerMissile()
 #### Parameters:
 - Threshold: If the projectile is within this FOV of the tracer, it will instantly face the target.

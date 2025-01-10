@@ -21,17 +21,35 @@ Or called from ZScript (i.e for your non-KAI actor to mark itself as a threat) u
 ```
 
 ### ACS Functions/Scripts
-#### KAIToken_SetThreatLevel
+#### KAI_Token_SetThreatLevel
 Sets a threat level for the token attached to the actor.
 
-#### KAIToken_GetThreatLevel
+#### KAI_Token_GetThreatLevel
 Returns the threat level for the token attached to the actor.
 
-#### KAIToken_SetVelocityMonster
+#### KAI_Token_SetVelocityMonster
 Only has one parameter, either true or false. Marking the non-KAI actor as being one that moves by actually changing its' momentum or not for KAI's [[Target prediction]].
 
-#### KAIToken_GetVelocityMonster
+#### KAI_Token_GetVelocityMonster
 Returns whether or not the tokens' VelocityMonster flag is set to true or false.
+
+#### KAI_Token_SetDeflectChance
+Sets the chance of the actor with this token deflecting a deflectable [[KAI_BaseProjectile]].
+
+#### KAI_Token_GetDeflectChance
+Gets the deflection chance of the data token being wielded by the actor.
+
+#### KAI_Token_SetDeflectDamageFactor
+Sets the multiplier by which the damage of the projectile is altered when it impacts the actor.
+
+#### KAI_Token_GetDeflectDamageFactor
+Gets the damage factor from the token on the actors' inventory.
+
+#### KAI_Token_SetDeflectSpeedFactor
+Sets the multiplier by which the velocity of the projectile is altered when it impacts the actor.
+
+#### KAI_Token_GetDeflectSpeedFactor
+Gets the speed factor from the token on the actors' inventory.
 
 ## ScriptCall functions
 This is a list of all the static ZScript functions included in the library, that are meant to be callable from ACS using [[ScriptCall()|https://zdoom.org/wiki/ScriptCall]]. These ones are used for affecting KAI NPCs from ACS, such as for scripted events.

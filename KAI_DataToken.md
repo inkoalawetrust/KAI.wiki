@@ -17,6 +17,20 @@ The owner of the token only moves by [[thrusting themselves around|KAI_CheckFunc
 A dynamic array with pointers to all the [[NPC groups]] the actor is in. Used to allow non-KAI NPCs to keep track of what groups they're in. When a non-KAI NPCs is added to a group, the group they're part of is either added to this variable, or if they don't have the token already, it is given to them to allow for tracking this info.
 
 Note: I'm not actually sure how well this info can even be used by non-KAI mods for OPTIONAL compatibility. Chances are, trying to do anything with this data would create a hard dependency to the library. Since ACS can't be used to get and read this group info, unlike threat levels.
+#### Hazards
+An array that stores all [[hazards| Hazard system]] in range of the tokens' owner, similar to what KAI_Actors do. Useful for non-KAI_Actor derived classes like [[emplacements|KAI_Emplacement]] to pick up hazards. 
+
+**bAvoidHazards must be enabled for the token to pick up hazard zones!**
+### Projectile deflection parameters
+These parameters can be used by KAI projectiles marked as being deflectable, to make them able to deflect from non-KAI_Actor derived classes.
+#### DeflectionChance
+The chance of a projectile deflecting from the token owner, from 0-255.
+#### DeflectDamageFactor
+The multiplier by which the projectile's damage decreases or increases if it deflects from the token owner.
+#### DeflectSlowDownFactor
+Ditto, but for how much the projectiles' speed increases or decreases after deflection.
+#### DeflectionFunnel
+A vector4 that stores the maximum and minimum random bounds on the X and Y axis (Respectively) after the projectile is successfully deflected.
 
 #### See also
 - [[Mod interoperability]]

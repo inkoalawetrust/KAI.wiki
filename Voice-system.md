@@ -19,6 +19,11 @@ As seen here. _Voice_ marks the block as being a voice definition. _Example_ wil
 
 Both the _See_ and _NewType_ types are followed by an = sign, and then a list of comma separated strings in quote marks. These strings NEED to be SNDINFO-defined sounds for the voice type to store.
 
+Here is a list of all the existing voice types supported by KAI_Voice:
+- See: The NPC just saw the player and/or target and is cautiously optimistic.
+- Fear:
+TBD
+
 # ZScript API
 TBD
 

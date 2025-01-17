@@ -1,3 +1,5 @@
+TODO: Man I need to update this soon to also have info on the voice pack and NPC group systems. Can probably skip stuff like emplacements tho, as I said below this is only a list of SOME features.
+
 The KAI library is a host to a ton of features that make it easier and more feasible to create NPCs with advanced and/or intelligent behavior. Most of which are within the [[KAI_Actor]] class, or one of its' subtypes, like [[KAI_BaseVehicle]] allowing for the easy creation of vehicle NPCs that behave differently from normal monsters.
 
 This page is a disambiguation for some of those features, along with some features that don't necessarily require any of the NPC classes.

@@ -77,6 +77,10 @@ flowchart LR
     click Hazard "https://github.com/inkoalawetrust/KAI/wiki/HazardInfo"
     NPCGroup[KAI_NPCGroup]
     click NPCGroup "https://github.com/inkoalawetrust/KAI/wiki/KAI_NPCGroup"
+    VoicePack[KAI_Voice]
+    click VoicePack "https://github.com/inkoalawetrust/KAI/wiki/KAI_Voice"
+    CustomVoiceType[KAI_CustomVoice]
+    click CustomVoiceType "https://github.com/inkoalawetrust/KAI/wiki/KAI_CustomVoice"
     end
 
     %% Code containers

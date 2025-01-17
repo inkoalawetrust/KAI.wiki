@@ -24,6 +24,7 @@ _Voice_ marks the block as being a voice definition. _Example_ is the name of th
 
 These sound names NEED to be SNDINFO-defined sounds for the voice type to store the properly.
 
+### Default voice types
 Here is a list of all the existing voice types supported by KAI_Voice:
 | Type | Intended Purpose |
 | --- | --- |

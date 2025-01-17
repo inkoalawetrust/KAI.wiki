@@ -87,6 +87,16 @@ Handles the generic WorldThingDestroyed/Revived/Died events built into ZScript, 
 Looks through the _NPCVoices_ array to find the NPC group with a name that matches _Name_. Useful for accessing whatever voice pack(s) an NPC is supposed to have access to.
 #### Return:
 - A [[KAI_Voice]] pointer to the found group.
+### GetNPCVoiceList()
+#### Parameters:
+- Sounds: The array to output the found sounds in. This is the actual function return.
+- Type: The voice type to retrieve the sound entries of.
+- Voice: The sound pack to retrieve them from.
+- CustomType: The custom voice type to look for in the _Voice_ pack, if the custom type is not found, the function will instead look for the default _Type_ passed as a fallback.
+#### Function:
+Searches for the specified voice _Type_ or _CustomType_ inside the specified KAI_Voice entry. Then copies the sound files defined in that voice type into the _Sounds_ array.
+#### Return:
+The _Sounds_ array is the return, put a pointer to a _Sound_ type array there. And the array will be filled with those sounds.
 
 ## See also
 - [[KAI_Actor]]

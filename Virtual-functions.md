@@ -53,7 +53,8 @@ Used to determine where the NPC is going to attack at.
 #### Default behavior:
 If the NPC has a target, it returns their position, otherwise it returns a null vector*.
 ### IsActorHostile()
-Note: This is a [ClearScope](https://zdoom.org/wiki/ZScript_variables#Scope_Modifiers) function. So that it can be called from [[KAI_LOFRaycast]] as well.
+> [!NOTE]
+> This is a [ClearScope](https://zdoom.org/wiki/ZScript_variables#Scope_Modifiers) function. So that it can be called from [[KAI_LOFRaycast]] as well.
 #### Parameters:
 - Other: The actor to check if it is hostile.
 #### Return type(s):
@@ -110,9 +111,11 @@ Can be used to pass additional logic to NPCs whenever they have an order given. 
 #### Function:
 Works like OnOrderChange(), except that it is called after all of SetNPCOrder() is called.
 ### OnProjectileDeflect()
-> NOTE: Due to GZDoom having half broken vector support, the deflection funnel dimensions are output as a function return instead of just being passed by reference.
+> [!WARNING]
+> Due to GZDoom having half broken vector support, the deflection funnel dimensions are output as a function return instead of just being passed by reference. Altering _Funnel_ will NOT reflect outside the virtual!
 
-> NOTE: All parameters besides _Projectile_ are passed by reference, meaning that if you alter the parameter directly, the OnActorDeflect() parameters will directly change.
+> [!IMPORTANT]
+> All parameters besides _Projectile_ are passed by reference, meaning that if you alter the parameter directly, the OnActorDeflect() parameters will directly change.
 #### Parameters:
 - Projectile: The projectile that is going to deflect
 - FailChance: The chance of the deflection failing, this is the random chance OnActorDeflect() calculated for the deflection to fail. NOT the callers' DeflectionChance property. If it goes higher than the aforementioned property, the deflection will not occur.
@@ -179,5 +182,33 @@ And this is how it can be used to directly alter deflection parameters based on 
 	}
 
 ```
+### SayVoiceLine()
+#### Parameters:
+- Type: [[The type of voice line|Voice-system#default-voice-types]] the actor will say, default types are:
+  - VOICE_NONE: No voice type uttered at all, can be useful if for example you want a custom voice type spoken, but if it can't be found, the actor just says nothing.
+  - VOICE_SEE, VOICE_PLAYERSEE, VOICE_FEAR, VOICE_IDLE, VOICE_HAZARD, VOICE_PLAYERFEAR, VOICE_ORDERCHANGE, VOICE_GROUPJOIN, VOICE_GROUPLEAVE, VOICE_DEATH, VOICE_ALLYDEATH, VOICE_ALLYPLAYERDEATH, VOICE_ENEMYDEATH, VOICE_ALLYVEHICLEDEATH, VOICE_ENEMYVEHICLEDEATH, VOICE_ALLYREVIVE, VOICE_ENEMYREVIVE, VOICE_REVIVE: [[Check here for the voice types and their normal intended purpose.|Voice-system#default-voice-types]]
+- Voice: A pointer to the [[KAI_Voice]] to use, generally the return of [[GetNPCVoice()|KAI_EventHandler#getnpcvoice]] (Or a cached result) is used here.
+- CustomType: The name of the custom voice type to look for in the _Voice_ pack. Useful for, say, allowing NPCs to comment on more specific things, like a particular species of enemy they encounter.
+- Volume: The volume at which the voice line is said, default is 1.0.
+- Attenuation: The attenuation at which the voice line is said, default is ATTN_NORM.
+- Channel: The sound channel for [[A_StartSound()|https://zdoom.org/wiki/A_StartSound]] to play the voice line at, default is CHAN_VOICE (Duh).
+#### Return type(s):
+- Returns true if the actor said a voice line, false if not.
+#### Function:
+Makes the NPC say a random voice line from the [[voice pack|KAI_VOICE]] and _Type_ (Or _CustomType_) passed.
+
+If a _CustomType_ for SayVoiceLine() to look for is passed, but isn't found because the _Voice_ doesn't have it, the function will instead play the default _Type_ passed, this is useful as fallback voice line for the NPC to say.
+#### Examples
+An example of an NPC using one of the default voice types:
+
+`SayVoiceLine(VOICE_IDLE,KAIHandler.GetNPCVoice(User_Voice),volume:0.35,0.85);`
+
+An NPC saying a custom voice type:
+
+`SayVoiceLine(VOICE_NONE,KAIHandler.GetNPCVoice(User_Voice),"Taunt",0.35,0.85);`
+
+This NPC has a unique voice type for being spooked by demons, but also has VOICE_FEAR passed as the default type, so if the pack being searched for doesn't have a _FearDemon_ voice type, they will instead utter a generic fear line if available.
+
+`SayVoiceLine(VOICE_FEAR,KAIHandler.GetNPCVoice(User_Voice),"FearDemon",0.45,0.85);`
 
 *A vector with a value of (Double.NaN,Double.NaN,Double.NaN), or -2147483647 on each member. Which is returned as an empty Vector3 by [[IsEmptyVector3|https://github.com/inkoalawetrust/KAI/wiki/KAI_Math#isemptyvector3]].

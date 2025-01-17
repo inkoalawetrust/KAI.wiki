@@ -28,3 +28,7 @@ An array that stores all of the arbitrary, custom voice types defined for the pa
 Looks for the voice type with the specified _Name_ in the voice pack.
 #### Return:
 A pointer to the custom voice type with that _Name_. Null if nothing is found.
+
+## See also
+- [[KAI_CustomVoice]]
+- [[Voice system]]

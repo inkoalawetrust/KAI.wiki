@@ -1,3 +1,5 @@
+For more technical information on the voice system, [[check here|KAI_Voice]].
+
 The voice pack system is a feature that allows for creating packs that constitute an NPC's "voice", using a custom lump/file format. These packs can then be accessed by NPCs to speak them to say the defined voice lines of the pack, segregated in different types of voices, such as voice lines for being scared of something, voice lines for joining a [[group|NPC groups]], etcetera.
 
 This page is mainly concerned with the non-technical aspects of the voice system, mainly the KAI_VOICES file itself.
@@ -55,3 +57,7 @@ Of course, the voice system also comes with ZScript functions for using it, the 
 
 ## Notes
 - The actual ZScript voice data ([[KAI_Voice]]) is transient, meaning that it is not saved on game exit, and has to be reparsed every time, allowing voice packs to be modifiable between GZDoom sessions, such as for adding new sounds to a voice definition, or removing and replacing existing ones.
+
+### See also
+- [[KAI_Voice]]
+- [[KAI_CustomVoice]]

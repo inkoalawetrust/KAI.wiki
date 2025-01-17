@@ -69,17 +69,17 @@ flowchart LR
     end
 
     subgraph Structs/Data classes
-    MoveParams[KAIMoveParams]
+    MoveParams(KAIMoveParams)
     click MoveParams "https://github.com/inkoalawetrust/KAI/wiki/KAIMoveParams"
-    ProjInfo[LOFProjInfo]
+    ProjInfo(LOFProjInfo)
     click ProjInfo "https://github.com/inkoalawetrust/KAI/wiki/LOFProjInfo"
-    Hazard[HazardInfo]
+    Hazard(HazardInfo)
     click Hazard "https://github.com/inkoalawetrust/KAI/wiki/HazardInfo"
-    NPCGroup[KAI_NPCGroup]
+    NPCGroup(KAI_NPCGroup)
     click NPCGroup "https://github.com/inkoalawetrust/KAI/wiki/KAI_NPCGroup"
-    VoicePack[KAI_Voice]
+    VoicePack(KAI_Voice)
     click VoicePack "https://github.com/inkoalawetrust/KAI/wiki/KAI_Voice"
-    CustomVoiceType[KAI_CustomVoice]
+    CustomVoiceType(KAI_CustomVoice)
     click CustomVoiceType "https://github.com/inkoalawetrust/KAI/wiki/KAI_CustomVoice"
     end
 

@@ -1,6 +1,6 @@
 # KAI_EventHandler
 
-_KAI_EventHandler_ is the basic [[event handler|https://zdoom.org/wiki/Events_and_handlers]] of the KAI library. Currently, it's only purpose is keeping track of all projectiles currently flying around in the map and vehicles.
+_KAI_EventHandler_ is the basic [[event handler|https://zdoom.org/wiki/Events_and_handlers]] of the KAI library. It is used for tasks like parsing custom lumps, storing lists of all projectiles and vehicles in the map, all NPC groups, voice definitions, etc.
 
 ## Variables
 #### ProjectileList
@@ -24,7 +24,16 @@ Stores pointers to every KAI vehicle in the map, vehicles are only removed from 
 
 An associative map that stores references to all [[NPC groups]] in the level. The event handler also runs a "janitor" operation once every few seconds, to remove any groups still in the map, but that have no members in them.
 
+#### NPCVoices
+**Type:** Dynamic [[KAI_Voice]] array
+> [!IMPORTANT]
+> This array is [transient](https://zdoom.org/wiki/ZScript_data_types#Transient), which means that it is wiped when the game ends, so that the voice definitions can be parsed again for any updates. So any KAI_Voice entries that don't have any pointer elsewhere will be destroyed!
+
+An array that stores a pointer to every KAI_Voice definition parsed by the [[library|Voice-system#kai_voices]].
+
 ## Methods
+> [!NOTE]
+> This section does NOT document the code used by the [[KAI_VOICES|Voice-system#kai_voices]] parser, since it's not all that relevant for mod development, for that info, check the source code in Voices.zsc yourself.
 ### AddToProjectileList ()
 #### Parameters:
 - What: What actor to add to the _ProjectileList_ array ?
@@ -45,8 +54,8 @@ Removes a vehicle from the _AllVehicles_ array. Must be a descendant of [[KAI_Ba
 - Group: The [[KAI_NPCGroup]] instance to add.
 #### Function:
 Handles adding NPC group classes into the _NPCGroups_ map, primarily assigning them a random integer ID to be put in.
-#### Note:
-THIS FUNCTION SHOULD NOT HAVE TO BE CALLED MANUALLY, AS IT SHOULD BE HANDLED BY CREATEGROUP() ALREADY. IT WILL NOT CHECK WHETHER THE SAME GROUP IS IN THE MAP ALREADY !
+> [!CAUTION]
+> THIS FUNCTION SHOULD NOT HAVE TO BE CALLED MANUALLY, AS IT SHOULD BE HANDLED BY CREATEGROUP() ALREADY. IT WILL NOT CHECK WHETHER THE SAME GROUP IS IN THE MAP ALREADY !
 ### FindNPCGroupByID()
 #### Parameters:
 - The ID to search for in _NPCGroups_
@@ -69,8 +78,15 @@ Returns true if any groups with that name were found. The actual return is the _
 - Affected: The actor that was affected by the specified _EventType_.
 #### Function:
 Handles the generic WorldThingDestroyed/Revived/Died events built into ZScript, by alerting the groups _Affected_ is in of them, like if _Affected_ is revived. All groups they're in will receive GRPEVNT_REVIVAL.
-#### Note:
-THERE IS LITTLE REASON TO CALL THIS FUNCTION ON YOUR OWN.
+> [!CAUTION]
+> THERE IS LITTLE REASON TO CALL THIS FUNCTION ON YOUR OWN.
+### GetNPCVoice()
+#### Parameters:
+- Name: The name of the voice pack to look for.
+#### Function:
+Looks through the _NPCVoices_ array to find the NPC group with a name that matches _Name_. Useful for accessing whatever voice pack(s) an NPC is supposed to have access to.
+#### Return:
+- A [[KAI_Voice]] pointer to the found group.
 
 ## See also
 - [[KAI_Actor]]

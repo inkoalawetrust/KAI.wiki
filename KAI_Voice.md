@@ -21,7 +21,7 @@ These are all the Sound type arrays that store every default voice type in a KAI
 An array that stores all of the arbitrary, custom voice types defined for the pack.
 
 ## Functions
-### ChangeNPCGroupFlags()
+### GetCustomType()
 #### Parameters:
 - Name: The name of the custom voice type to look for.
 #### Function:

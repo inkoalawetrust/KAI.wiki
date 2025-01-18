@@ -52,9 +52,9 @@ Here is a list of all the existing voice types supported by KAI_Voice:
 
 # ZScript API
 Of course, the voice system also comes with ZScript functions for using it, the key functions are:
-* SayVoiceLine()(TBD: Link): The function that makes the calling KAI NPC actually say a voice line. Main feature entrypoint.
-* GetNPCVoice(): Used for acquiring a loaded voice pack definition by name.
-* GetCustomType(): Check the calling voice pack to see if it has the specified custom voice type in it, custom voice types are identified by name.
+* [[SayVoiceLine()|Virtual-functions#sayvoiceline]]: The function that makes the calling KAI NPC actually say a voice line. Main feature entrypoint.
+* [[GetNPCVoice()|KAI_EventHandler#getnpcvoice]]: Used for acquiring a loaded voice pack definition by name.
+* [[GetCustomType()|KAI_Voice#getcustomtype]]: Check the calling voice pack to see if it has the specified custom voice type in it, custom voice types are identified by name.
 
 ## Notes
 - The actual ZScript voice data ([[KAI_Voice]]) is transient, meaning that it is not saved on game exit, and has to be reparsed every time, allowing voice packs to be modifiable between GZDoom sessions, such as for adding new sounds to a voice definition, or removing and replacing existing ones.

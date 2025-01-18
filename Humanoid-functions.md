@@ -1,9 +1,11 @@
-> NOTE: For a list of functions shared by both vehicles and [[humanoids|KAI_Humanoid]], [[look here|Shared-humanoid-and-vehicle-functions]] !
+> [!NOTE]
+> For a list of functions shared by both vehicles and [[humanoids|KAI_Humanoid]], [[look here|Shared-humanoid-and-vehicle-functions]] !
 
 These are the ZScript functions available to intelligent non-vehicle NPCs.
 
 ### KAI_HandleCrouching()
-NOTE: This function only handles dynamically changing the actors' height, it doesn't do any necessary visual changes !
+> [!TIP]
+> This function only handles dynamically changing the actors' height, it doesn't do any necessary visual changes !
 #### Parameters:
 - UncrouchedHeight: The standard height at which the actor stays uncrouched at, usually this is simply the actors' Default.Height.
 - CrouchedHeight: The height which the actor can down crouch to.

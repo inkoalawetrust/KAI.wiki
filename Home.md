@@ -1,4 +1,8 @@
-**Note: The library is still heavily WIP !**
+> [!IMPORTANT]
+> Hey [Stefano](https://github.com/StefanoP85), I figure you probably read this wiki whenver you have time to work on your mods, and I can't seem to find any way to get in touch with you because you are kind of a ghost outside your YouTube channel and GitHub. So could you maybe [join my Discord server](https://discord.gg/SxU9Cem3ef) or [DM me on Twitter](https://twitter.com/inkoalawetrust) or something?
+
+> [!NOTE]
+> The library is still WIP !
 
 Welcome to the KAI wiki, the wikis' purpose is to document the KAI (Koala AI) Library and its' usage, serving as a code reference for classes, methods, and variables. It may not be a full substitute for having to look at the libraries' codebase, but it should at least reduce the need to do so.
 

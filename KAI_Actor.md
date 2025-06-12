@@ -30,6 +30,10 @@ The NPC will never use [[target prediction]] to lead its' shots ahead of its' ta
 The actor only moves by propelling itself with real momentum, like players do. Used to mark such KAI NPCs for the target prediction code to treat them differently, does nothing else by default.
 #### IgnoreOrders
 The actor ignores calls to [[SetNPCOrder()|AI-functions#SetNPCOrder]] entirely.
+#### IsFlyer
+This actor is marked as a flying KAI NPC, doesn't do anything on its' own. But should be used (In conjunction with +FLOAT, since that's what both GZDoom and other mods use to detect if something flies) to mark NPCs as such.
+#### CustomFlyer
+Enabling this flag makes all [[KAI_MoveTowards()]] calls with the KMT_3D flag passed use the [[CustomFlyingMovement()|Virtual-functions#CustomFlyingMovement]] virtual. Allowing you to add unto or override the flying logic of the actor entirely.
 ## Properties
 These are the properties shared by all KAI NPCs.
 #### ThreatLevel

@@ -182,6 +182,13 @@ And this is how it can be used to directly alter deflection parameters based on 
 	}
 
 ```
+### CustomFlyingMovement()
+#### Parameters:
+- TargetPos, DetourFactor, AngleLimit, ChaseFlags, Flags, PitchLimit: The virtual takes the same parameters as KAI_MoveTowards() so that the function passes them to it.
+#### Return type(s):
+- Return false to simply have the code run before the stock flight movement. Return true to completely override it.
+#### Function
+Allows for adding unto, or overriding the movement of the KMT_3D flag on [[KAI_MoveTowards()]]. Requires the [[CustomFlyer|KAI_Actor#CustomFlyer]] flag to be turned on for the actor for KAI_MoveTowards() to run the virtual. If the virtual returns false, the stock point-to-point flight runs after the virtual, if it returns true, only the code in the virtual runs and the original flight logic is ignored, for totally custom implementations.
 ### SayVoiceLine()
 #### Parameters:
 - Type: [[The type of voice line|Voice-system#default-voice-types]] the actor will say, default types are:

@@ -39,6 +39,14 @@ Makes [[DetermineHitChance()|Shared-humanoid-and-vehicle-functions#determinehitc
 Prints info about any events that occur to [[NPC groups]] in the console. Like if an actor in a group was killed, it will print a message of the pointer and class names of both the affected actor, and the group they're in.
 #### KAI_DebugNextMovePos
 Shows the next position that an NPC wants to move to, marked by a plasma ball graphic.
+#### KAI_DebugPrintFlyers
+Print information on the flying movement of actors that use [[KAI_MoveTowards()]] with KMT_3D, both from the function itself, and the `KMT_3D_*` sub-functions it calls to move the actor in 3D space. Such as velocity, how far the velocity vector is facing from _TargetPos_'s direction, etc.
+#### KAI_DebugObstacleAvoid
+Visualize what [[KAI_AvoidObstacles()|AI-functions#KAI_AvoidObstacles]] is doing by showing temporary markers on each position it checked around the caller. Valid positions are a normal colored plasma balls, unreachable positions are red plasma balls, and the final return of the function is a large plasma ball. This CVAR sets how long these markers last before vanishing, and value of 0 turns this off entirely.
+#### KAI_Debug3DCornerCheck
+Visualize what [[KAI_CheckCorners3D|AI-functions#KAI_CheckCorners3D]] is doing by spawning temporary markers for each position checked for visibility against _Targ_. This CVAR sets how long the markers last in tics, where 0 turns it off entirely.
+#### KAI_Debug3DObstacleCheck
+Visualizes the traces fired by [[KAI_AvoidObstacles3D|AI-functions#KAI_AvoidObstacles3D]]. Where the plasma ball is the averaged position to go to, green traces are unobstructed ones, and red ones were blocked by something to influence the average. The CVAR is how long the visualization lasts in ticks.
 
 # CCMDs
 #### KAI_GetTargetGroup

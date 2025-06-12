@@ -96,3 +96,12 @@ The current tick fraction can be retrieved using [[System.GetTimeFrac()|https://
 Checks if the actor is within a swimmable 3D floor, and if they are, returns a pointer to it.
 #### Return:
 A pointer to the swimmable 3D floor _Other_ is in, if any.
+
+### Get3DFloorFromModel()
+#### Parameters:
+- Model: The model/control sector of some 3D floor.
+- Where: The sector to check the 3D floors of to find if any of them have _Model_ as their control sector.
+#### Function:
+Finds a 3D floor at _Where_ by seeing if its' control sector is the same as _Model_. This function was made to make sense of the native Blocking3DFloor, which in spite of the name, returns the CONTROL SECTOR of the 3D floor that blocked the actor, instead of the 3D floor itself.
+#### Return:
+A pointer to the actual 3D floor. If the _Model_ is not actually the model of ANY 3D floor at _Where_, it just returns null.

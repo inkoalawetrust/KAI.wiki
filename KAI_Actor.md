@@ -31,7 +31,7 @@ The actor only moves by propelling itself with real momentum, like players do. U
 #### IgnoreOrders
 The actor ignores calls to [[SetNPCOrder()|AI-functions#SetNPCOrder]] entirely.
 #### IsFlyer
-This actor is marked as a flying KAI NPC, doesn't do anything on its' own. But should be used (In conjunction with +FLOAT, since that's what both GZDoom and other mods use to detect if something flies) to mark NPCs as such.
+This actor is marked as a flying KAI NPC, doesn't do anything on its' own besides also being something that [[IsFlying()|KAI_CheckFunctions#IsFlying]] checks for. But should be used (In conjunction with +FLOAT, since that's what both GZDoom and other mods use to detect if something flies) to mark NPCs as such. If you are not overriding the stock flight to replace it with something that uses [[TryMove()|https://zdoom.org/wiki/TryMove]], make sure to also mark your actor as +MovesWithVelocity!
 #### CustomFlyer
 Enabling this flag makes all [[KAI_MoveTowards()]] calls with the KMT_3D flag passed use the [[CustomFlyingMovement()|Virtual-functions#CustomFlyingMovement]] virtual. Allowing you to add unto or override the flying logic of the actor entirely.
 ## Properties

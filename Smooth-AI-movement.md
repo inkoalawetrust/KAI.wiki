@@ -11,5 +11,10 @@ KAI NPCs have more thought and purpose behind their movement than vanilla monste
 
 https://user-images.githubusercontent.com/56005600/236096857-2e0f770e-303c-444e-a88f-db7c90d774d1.mp4
 
+# Flying
+Unlike vanilla movement, which is done through taking small teleportation steps, KAI NPCs fly by actually propelling themselves from point A to B. Allowing them to move as smoothly as possible and also accelerate and decelerate. KAI's flying movement is also entirely different from vanilla while retaining features like scaling obstacles, but implementing better, such as flying KAI NPCs being able to scale down a 3D floor standing in the way, because going down is the quicker way to overcome the 3D floor. Flying movement can also be added upon or entirely replaced by your own point-to-point flying logic.
+
+TBD: Add clip of a full flying NPC.
+
 The movement of KAI monsters is primarily handled through [[KAI_MoveTowards()]] and a handful of movement functions that can be found here:
 ## [[Movement functions]]

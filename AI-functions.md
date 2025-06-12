@@ -46,6 +46,32 @@ This is a generic wrapper for A_LookEx(), that includes a fix for monsters not g
 - If the function found an obstruction around the actor.
 #### Function:
 Tries to make the actor avoid any obstacles around it by firing a series of _IsPosReachable()_ checks in a 360 degree field around them. Divided by _CheckSlices_.
+### KAI_AvoidObstacles3D()
+TBD
+### KAI_CheckCorners()
+#### Parameters:
+- Targ: The actor spot to check if we can be seen by. If the function is used to run from an actor, then _Targ_ can be that actor. But if it's a pure coordinate we are running away from. Then this can instead be something like a KAI_TempPoint at the coordinate we are trying to get out of sight from.
+- Divisions: How many steps between the actors' origin and _Distance_ away to check. For example if _Distance_ is 128MU and this parameter is 8, then a sight check to _Targ_ is ran every 16MU.
+- Distance: How far to the left and right of the actor to check for something to run behind.
+#### Return type(s):
+- Returns a position to the left or right of the caller that they can run behind. If they can't run behind anything, it returns NaN.
+#### Function:
+Performs the 2D corner (Left and right) check used by KAI_MoveAway. Checks both sides up to _Distance_ to find the closest spot along the way from where the actor can't be seen by _Targ_. This function is biased to the right, so if the right side has a 'corner', it'll be picked even if a corner to the left is closer.
+### KAI_CheckCorners3D()
+#### Parameters:
+- Targ: Same deal as KAI_CheckCorners(). This is what we're trying to hide from.
+- Slices: Similar to KAI_AvoidObstacles(), how many slices is the check split by? i.e a value of 8 produces one check around the caller every 45 degrees.
+- Divisions: How much each slice is split up. These are the individual units at which the visibility to _Targ_ is checked at.
+- Distance: How far out to check for a hiding spot.
+- StartUp: By default, the function fires the checks from the bottom up, biasing the function towards the lowest spot found. If true, the highest valid hiding spot found first is picked.
+- Counterclockwise: Similar to _StartUp_ but makes it so the function is biased to the first right-side hiding spot it finds instead of the first to the left.
+#### Return type(s):
+- Returns the first position found that the actor can hide behind in 3D space. If no hiding spot is found within range, it returns NaN.
+#### Function:
+Performs the 3D corner check used by KAI_MoveAway if [[KMT_3D|KAI_MoveTowards()#KMT_3D]] is passed. Unlike its' 2D counterpart, this function checks all around the actor for a potential hiding spot in a clock-like pattern.
+
+This function can be visualized with the KAI_Debug3DCornerCheck CVAR, showing each point it checks the sight to the target from. Especially useful for actually seeing what _StartUp_ and _Counterclockwise_ do if you are struggling to visualize it from this text.
+
 ### KAI_Wander()
 [[For more information, click here.|KAI_Wander()]]
 ### FindRandomMovePos()
@@ -57,12 +83,20 @@ Tries to make the actor avoid any obstacles around it by firing a series of _IsP
 - Spacing: Determines how far apart the position checks from the callers' position to _TargetPos_ are. Default is 0, which makes the spacing be the diameter of the callers' hitbox.
 - IgnoreActors: Makes the check ignore any blocking actors in the way by temporarily enabling [[+THRUACTORS|https://zdoom.org/wiki/Actor_flags#THRUACTORS]].
 - Dropoff: Passed to [[TryMove()'s | https://zdoom.org/wiki/TryMove]] dropoff parameter.
+- Full3D: If set to true, it will instead call IsPosReachable3D() and return the value of that. Passing all relevant parameters.
 #### Return type(s):
 - Returns true if the caller can move up to _TargetPos_.
 #### Function:
 Checks if the caller can move from their current position towards _TargetPos_ without hitting any obstacles along the way. The _Spacing_ parameter can be used to patch up holes in the path check, such as corners being considered possible to cross.
 #### Bugs:
 The function will sometimes return true for positions that are behind drops too tall for the caller. It also doesn't seem to account properly for static portals. The former bug I have no idea how to fix, the latter bug I may be able to fix.
+### IsPosReachable3D()
+#### Parameters:
+- TargetPos, DistCutoff, Spacing, IgnoreActors: Function the same as in IsPosReachable3D().
+#### Return type(s):
+- Returns true if the caller can move towards _TargetPos_.
+#### Function:
+Functions the same as IsPosReachable(), but in 3D space. Used by flying actors. And it's also seemingly more functional than its' 2D counterpart.
 ### CheckSpaceSize()
 #### Parameters:
 - TargetRadius: The maximum radius up to which the function checks for free space at the callers' position.

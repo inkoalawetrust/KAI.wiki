@@ -47,9 +47,22 @@ This is a generic wrapper for A_LookEx(), that includes a fix for monsters not g
 - The position the actor should move to, to try and avoid the obstacle(s) ahead, if any. If all slices around the actor are clear, it just returns a NaN/null vector.
 - If the function found an obstruction around the actor.
 #### Function:
-Tries to make the actor avoid any obstacles around it by firing a series of _IsPosReachable()_ checks in a 360 degree field around them. Divided by _CheckSlices_.
+Tries to make the actor avoid any obstacles around it by firing a series of _IsPosReachable()_ checks in a 360 degree field around them. Divided by _CheckSlices_. If all checks pass, nothing is returned, otherwise, the first clear path is returned as the direction to head to.
 ### KAI_AvoidObstacles3D()
-TBD
+#### Parameters:
+- HorzTraces: How many horizontal traces to fire. Each set of horizontal traces has its' own set of vertical ones.
+- VertTraces: How many vertical traces to fire per horizontal trace. Can be 0 for a purely horizontal check.
+- Distance: How far away each check can reach.
+- Threshold: How far away the averaged distance of all checks must be from the actors' origin to be considered valid. If under this threshold, it returns NaN. This is here because even if no trace hits anything, the average has some noise, instead of being the same as the actors' origin. Default is 5.
+- Magnitude: Multiplier (Relative to actor origin) for the averaged position of all traces. Negative values scale it between the positive version of the value and 1 based on how close the average distance of all traces that hit something is. So the closer the average of all blocked traces is, the higher the magnitude. Default is 1.
+- MinDist: If ANY trace fired is closer than this distance, the function returns NaN. Can be used as a basic way to make it not interfere with actions that require close contact with objects that are otherwise obstacles. Default is 0.
+#### Return type(s):
+- The averaged position of all traces, this is the position for the actor to head to to avoid the obstacle(s).
+- The average distance of all traces that DID hit something. Can be used to get, for example, an approximation of how close to an obstacle the actor is.
+#### Function:
+Fires a sphere (Or just a ring) of traces around the actor, and gets a position by averaging all the end positions of all fired traces. This average can be used to get a position away from any obstacles because if, for example, the left hemisphere of the trace ball is obstructed, then the average would be shifted to the right due to all the prematurely terminated traces on the left hemisphere.
+
+This function is primarily intended for [[KMT_3D|KAI_MoveTowards()#KMT_3D]] flyers, which ([[By default|Virtual-functions#CustomFlyingMovement]]) move by continuously propelling themselves. So unlike KAI_AvoidObstacles(), this method is ideally used more continuously, such as for every step or even every tick, to steadily shove the flyer away from obstacles in its' environment.
 ### KAI_CheckCorners()
 #### Parameters:
 - Targ: The actor spot to check if we can be seen by. If the function is used to run from an actor, then _Targ_ can be that actor. But if it's a pure coordinate we are running away from. Then this can instead be something like a KAI_TempPoint at the coordinate we are trying to get out of sight from.

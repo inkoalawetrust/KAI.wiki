@@ -98,17 +98,27 @@ How many slices around the actor should the code check for obstacles? i.e when s
 #### ObstacleDiv
 Type: Int
 
-TBD
+Ditto, but the vertical slices used to produce a sphere of checks for obstacle avoidance on KMT_3D actors. This can be kept to 0 for a purely horizontal check.
 
 #### ObstacleThreshold
 Type: Double
 
-TBD
+How many map units far away the final position from KAI_AvoidObstacles3D() must be. If it's closer than this threshold, the function returns NaN. This threshold is needed because the function tends to return at least a little bit of noise (i.e even a full unblocked sphere of traces doesn't return an averaged position that's the actors' current position).
 
 #### ObstacleMagnitude
 Type: Double
 
-TBD
+Multiplier for how far the averaged position of KAI_AvoidObstacles3D() is, to for example make the flyer do more extreme turns. Negative values make it linearly scale from 1 to whatever negative value you passed (The value is made positive) based on how close the average distance to obstacles is. Basically, it makes the magnitude increase the closer the actor is to any obstacles. 
+
+#### ObstacleSpeed
+Type: Double
+
+How fast KAI_MoveAway moves the calling KMT_3D actor away from the obstacles, if any, per call.
+
+#### ObstacleMinDist
+Type: Double
+
+Used by the KMT_3D obstacle avoidance, if any trace fired is closer than this threshold, the function returns that there's no obstacle. This minimum distance can be used in KAI_MoveAway() to make the flyer not keep trying to push away from something that it's currently scaling, like if it bumps into a wall and starts climbing. 0 means that no trace is considered too close.
 
 ## Examples
 Here is an example of a _KAI_LandVehicleChase() call in a vehicles' See state. With detailed parameters passed to fine tune the movement.

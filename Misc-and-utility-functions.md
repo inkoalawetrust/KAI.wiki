@@ -24,7 +24,7 @@ Used by the [[Target prediction]] code to estimate the trajectory of normal mons
 #### Return type(s):
 - None
 #### Function:
-This is the function that handles the advanced [[target prediction]] of actors, based on how fast the target is going, and the travel time of the actors' attack. Allowing the NPC to actually move ahead in anticipation of the future trajectory of the target, similar to IRL anti-aircraft guns and CIWS systems.
+This is the function that handles the advanced [[target prediction]] of actors, based on how fast the target is going, and the travel time of the actors' attack. Allowing the NPC to actually move ahead in anticipation of the future trajectory of the target, similar to IRL anti-aircraft guns and CIWS systems. This function can be affected by the [[Inaccuracy|KAI_actor#Inaccuracy]] property.
 ### AimingAheadOfTarget()
 #### Return type(s):
 - Returns true if the actor is ahead of its' target while leading its' shots. Also always returns true if [[target prediction is off|KAI_Actor#notargetprediction]].

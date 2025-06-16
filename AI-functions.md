@@ -110,6 +110,7 @@ The function will sometimes return true for positions that are behind drops too 
 ### IsPosReachable3D()
 #### Parameters:
 - TargetPos, DistCutoff, Spacing, IgnoreActors: Function the same as in IsPosReachable3D().
+- No3DFloor: By default, the function doesn't really return 3D floors as obstructing the path. This flag makes it return false if any of the steps from A to B end up within a solid (Blocking) 3D floor.
 #### Return type(s):
 - Returns true if the caller can move towards _TargetPos_.
 #### Function:

@@ -1,4 +1,4 @@
-## KAI_LandVehicleChase ([Bool WaitState = _Null_, Int Flags = _0_, ChaseFlags = _0_, Double TurnRadius = _10_, Double FollowDist = _384_, KAIMoveParams Params = _Null_])
+## KAI_LandVehicleChase ([StateLabel WaitState = _Null_, Int Flags = _0_, ChaseFlags = _0_, Double TurnRadius = _10_, Double FollowDist = _384_, KAIMoveParams Params = _Null_])
 
 #### Parameters
 - WaitState: The state the vehicle should wait in if it stopped at a delayed patrol point. Default is Null, which means that it calls [[SetIdle()|https://zdoom.org/wiki/SetIdle]].

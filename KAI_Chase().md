@@ -122,3 +122,10 @@ Class KAI_TestImp : KAI_Humanoid
 	}
 }
 ```
+
+### See also
+- [[Custom chase functions]]
+- [[KAIMoveParams]]
+- [[KAI_MoveTowards()]]
+- [[KAI_MoveAway()]]
+- [[KAI_Wander()]]

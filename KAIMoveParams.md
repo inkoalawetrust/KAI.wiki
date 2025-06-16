@@ -29,7 +29,7 @@ How much the actor can turn per step to face the position it's moving to.
 #### PitchLimit:
 Type: Double
 
-Works the same as _AngleLimit_ but vertically, for [[KMT_3D|KAI_MoveTowards#KMT_3D]]. Used by KAI_MoveAway() to pass a pitch turn rate for its' KAI_MoveTowards() calls.
+Works the same as _AngleLimit_ but vertically, for [[KMT_3D|KAI_MoveTowards()#KMT_3D]]. Used by KAI_MoveAway() to pass a pitch turn rate for its' KAI_MoveTowards() calls.
 #### ChaseFlags
 Type: Int
 

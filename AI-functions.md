@@ -32,6 +32,8 @@ This function is a ZScript version of [[CheckMissileRange()|https://zdoom.org/wi
 - None
 #### Function:
 This is a generic wrapper for A_LookEx(), that includes a fix for monsters not going to their See state when they already have a target, and also makes friendly monsters not begin moving when they hear a player by default.
+### KAI_Chase()
+[[See here.|KAI_Chase()]]
 ### KAI_MoveTowards()
 [[For more information, click here.|KAI_MoveTowards()]]
 ### KMT_3D_ScaleObstacle(), KMT_3D_DecelWrongVector(), KMT_3D_SpeedLimit(), KMT_3D_MoveBlocked()

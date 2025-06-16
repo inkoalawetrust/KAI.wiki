@@ -96,7 +96,6 @@ The current tick fraction can be retrieved using [[System.GetTimeFrac()|https://
 Checks if the actor is within a swimmable 3D floor, and if they are, returns a pointer to it.
 #### Return:
 A pointer to the swimmable 3D floor _Other_ is in, if any.
-
 ### Get3DFloorFromModel()
 #### Parameters:
 - Model: The model/control sector of some 3D floor.
@@ -105,3 +104,18 @@ A pointer to the swimmable 3D floor _Other_ is in, if any.
 Finds a 3D floor at _Where_ by seeing if its' control sector is the same as _Model_. This function was made to make sense of the native Blocking3DFloor, which in spite of the name, returns the CONTROL SECTOR of the 3D floor that blocked the actor, instead of the 3D floor itself.
 #### Return:
 A pointer to the actual 3D floor. If the _Model_ is not actually the model of ANY 3D floor at _Where_, it just returns null.
+### IsInside3DFloor()
+#### Parameters:
+- Where: The position where we're checking for a 3D floor.
+- Height: The height of the check. If checking for an actor instead of point in space, this would make the check return positive if the actors' height is within the boundaries of a 3D floor.
+- IgnoreSwimmable: Treat being within non-solid 3D floors as not being inside of it. If we only care for blocking ones.
+#### Function:
+Returns the first 3D floor that the function finds that the specified position (And optionally height) are within.
+### IsHarmfulSector()
+> [!NOTE]
+> Due to ZScript confusing "Floor" the sector thinker with floor() the math builtin. This function CAN'T check for crushing floors, only crushing ceilings.
+#### Parameters:
+- Sec: The sector to check.
+- Whom: The specific actor we're checking if the sector is harmful to, used by the hurtfloor checks. Default is null.
+#### Function:
+Returns if the specified sector is harmful. Either generically (A crusher currently coming down to crush) or specifically harmful to an actor, such as a sector that's harmful to monsters.

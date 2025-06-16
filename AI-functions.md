@@ -237,6 +237,16 @@ Returns the distance to _Hazard_, either the hazards' _Origin_, or if it's an at
 - Returns the origin of _Hazard_. Returns an empty/NaN vector if _Hazard_ is null.
 #### Function:
 Gets the origin position of the specified hazard, regardless of type, since different hazard types have different actual origin positions.
+### GetNearestHazard()
+#### Parameters:
+- HazardList: An array of all the hazards to check.
+#### Function:
+Returns the hazard closest to the caller from the list.
+### GetStrongestHazard()
+#### Parameters:
+- HazardList: An array of all the hazards to check.
+#### Function:
+[[Returns the most dangerous hazard from the list.|HazardInfo#Level]]
 
 ## See also:
 - [[Chase functions]]

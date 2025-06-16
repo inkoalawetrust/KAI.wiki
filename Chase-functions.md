@@ -37,7 +37,7 @@ Handles changing the NPCs' target if it has none left, and going to its' idle st
 Port of: https://sourcegraph.com/github.com/ZDoom/gzdoom/-/blob/src/playsim/p_enemy.cpp?L2486-2535
 #### Parameters:
 - WaitState: The state the NPC should go to when it reaches a [[delayed patrol point|https://zdoom.org/wiki/Classes:PatrolPoint#Arguments]]. Default is null, which means it should just call [[SetIdle()|https://zdoom.org/wiki/SetIdle]] to find a state to wait to.
-- DetourFactor, AngleLimit, ChaseFlags, Flags: Parameters passed to [[KAI_MoveTowards()]] while the NPC is heading towards the next goal point.
+- DetourFactor, AngleLimit, ChaseFlags, Flags, PitchLimit: Parameters passed to [[KAI_MoveTowards()]] while the NPC is heading towards the next goal point.
 #### Return type(s):
 - Returns a boolean that is true if the function switched to the next patrol point in a route. False otherwise.
 - Returns a second boolean that is true if the NPC has a goal that it took one steps towards with KAI_MoveTowards. Basically returning if the function made the NPC move to a goal or not.

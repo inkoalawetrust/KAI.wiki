@@ -25,8 +25,8 @@ This is the chase function used by [[vehicles|KAI_BaseVehicle]]. It has the foll
 - Can only look for its' target for an amount of time defined by the [[SearchTime|KAI_BaseVehicle#searchtime]] property.
 - Supports ZDoom's [[patrol routes|https://zdoom.org/wiki/Monster_path]], friendly vehicles target whoever attacked their player, and Hexen boss strafing (If you want it for some reason).
 
-#### MoveToParams:
-The function can also have a reference passed to a _MoveToParams_ struct, which passes detailed parameters to [[KAI_MoveTowards()]] and [[KAI_MoveAway()]]. Allowing you to fine tune how your vehicle moves exactly. The struct has the following passable parameters that _KAI_LandVehicleChase()_ uses:
+#### KAIMoveParams:
+The function can also have a reference passed to a [[KAIMoveParams]] struct, which passes detailed parameters to [[KAI_MoveTowards()]] and [[KAI_MoveAway()]]. Allowing you to fine tune how your vehicle moves exactly. The struct has the following passable parameters that _KAI_LandVehicleChase()_ uses:
 - RunRad: The radius around which the vehicle will try to find new points to move away to when calling KAI_MoveAway(). Default is 256.
 - DetourFactor: The detour factor to use when calling KAI_MoveTowards(), this does not affect the detour factor of vehicles driving away. Default is 0.5 for driving away, and 1.0 for driving towards something.
 - Attempts: How many random positions to check for the vehicle to drive away to when calling KAI_MoveAway(). Default is 32.
@@ -36,7 +36,7 @@ Note: _AngleLimit_ is not passable through this struct, it's handled by _TurnRad
 #### Example:
 Here is an example of a _KAI_LandVehicleChase() call in a vehicles' See state. With detailed parameters passed to fine tune the movement.
 ```php
-				MoveToParams Params;
+				KAIMoveParams Params;
 				Params.DetourFactor = 0.8;
 				Params.Attempts = 32;
 				Params.StepThreshold = 32;

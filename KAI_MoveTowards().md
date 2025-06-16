@@ -15,6 +15,9 @@
 #### Function:
 Makes the NPC move to _TargetPos_. This is THE main movement function for KAI NPCs, all other built-in functions use this to move, and are basically wrappers for it. The function also supports the [[+CANTLEAVEFLOORPIC|https://zdoom.org/wiki/Actor_flags#CANTLEAVEFLOORPIC]] flag, treating sectors with different floor textures as obstacles, and using monster pushable and usable lines.
 ##### KMT_3D
+> [!IMPORTANT]
+> The vanilla +FLOAT logic has a code snippet that adjusts the height of floaters to match their targets' height. This snippet can only be turned off with the [[+INFLOAT|https://zdoom.org/wiki/Actor_flags#INFLOAT]] flag, which KMT_3D turns on with every "step" already. Because this piece of logic runs every tick (It's part of the movement of ALL actors instead of AI code for some ungodly reason), you should also make sure to turn the flag on in your actors' Default{} block. It can also be unset from successful [[TryMove()|https://zdoom.org/wiki/TryMove]] calls, so keep that in mind.
+
 By default, KMT is meant for 2D ground based movement, and works by calling [[TryMove()|https://zdoom.org/wiki/TryMove]] to move the actor to _TargetPos_.
 The KMT_3D flag completely changes point-to-point movement, by making the function actually propel the actor in 3D space towards _TargetPos_, allowing them to fly around like how +FLOAT works with the vanilla GZDoom movement.
 

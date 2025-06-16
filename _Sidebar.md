@@ -39,6 +39,7 @@
      - [[KAI_HitChanceTracer]]
   - [[KAI_DataToken]]
   - [[HazardInfo]]
+  - [[KAIMoveParams]]
 * [[Functions]]
   - [[ACS interface]]
   - Base NPC functions
@@ -46,6 +47,7 @@
         - [[AssessThreatLevel()]]
      - [[AI functions]]
         - [[FindRandomMovePos()]]
+        - [[KAI_Chase()]]
      - [[Movement functions]]
         - [[KAI_MoveTowards()]]
         - [[KAI_MoveAway()]]

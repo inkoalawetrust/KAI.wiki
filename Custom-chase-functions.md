@@ -1,12 +1,13 @@
-NOTE: As of 4/5/2023, there is no full replacement for [[A_Chase|https://zdoom.org/wiki/A_Chase]] in the library, but I will be making one eventually.
-
 As part of the KAI library's AI features, you can not only use all the functions, properties, classes etc provided by the library for your NPCs. But A_Chase() is also practically deprecated (However you can still use it if you want or need it, of course). Not only does the library include chase functions for each NPC type (TBD), but you can also easily create your own custom chase functions. Allowing you to make your own new NPC types with unique chase behavior. Or to make unique chase functions for your individual NPCs even, giving them entirely unique behavior each.
 
 ## Built-in chase functions
-Here is a list of all the chase functions included in the KAI currently:
+Here is a list of all the chase functions included in KAI currently:
 
 ### [[A_Chase()|https://zdoom.org/wiki/A_Chase]]
 Not really part of the KAI, but the stock A_Chase can still be used by KAI NPCs, there is no set in stone recipe for making a KAI NPC after all.
+
+### [[KAI_Chase()]]
+Basic generic replacement for A_Chase(). Supports most of the major features of the function while adding some KAI specific ones as well, such as [[detecting and running from hazards|Hazard system]] and [[speaking|Voice system]].
 
 ### [[KAI_LandVehicleChase()]]
 The chase function used by ground based NPC vehicles.

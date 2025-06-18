@@ -36,7 +36,7 @@ Used by KMT_3D to make the actor slow down every step based on how much their cu
 - SpeedLimit: The rough max speed the actors' velocity vector can reach in length.
 - ExtraVel: The velocity we want to add on top of the actors' existing velocity.
 #### Function:
-This function is what KMT_3D actually uses to make the actor fly from point to point. Besides just slapping _ExtraVel_ on top of _Vel_. It also handles limiting the overall velocity of the actor by slowing it down. Ensuring the actor won't fly around too fast, such as accelerating to insane speeds over time so that it can reach whatever destination.
+This function is what KMT_3D actually uses to make the actor fly from point to point. Besides just slapping _ExtraVel_ on top of _Vel_. It also handles limiting the overall velocity of the actor by slowing it down. Ensuring the actor won't fly around too fast, such as accelerating to insane speeds over time so that it can reach whatever destination. [[FlightAcceleration|KAI_actor#FlightAcceleration]] controls how fast it will reach the speed limit.
 
 ## See also
 - [[Smooth AI movement]]

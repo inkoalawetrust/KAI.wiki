@@ -46,6 +46,8 @@ A Vector3 variable that specifies the radius of a box in each axis. In which the
 Determines how fast the actors' aim shifts between inaccurate positions. Default is 0.1.
 #### ActorFollowDist
 Doesn't necessarily do anything on its' own. But can be used to set a distance threshold which if lower (Or higher) changes the behavior of the NPC when following an actor in some way, like making them start going away from who they're following to avoid overcrowding.
+#### FlightAcceleration
+Used by [[flying NPCs|KAI_MoveTowards()#KMT_3D]], controls how fast they accelerate up to their speed property in [[KMT_3D_SpeedLimit|Movement-functions#KMT_3D_SpeedLimit]]. Default is 1.
 
 ### Deflection properties
 These properties are used to set parameters for how deflectable KAI projectiles should deflect off of the actor.

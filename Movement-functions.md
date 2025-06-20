@@ -29,14 +29,15 @@ Returns true if the caller is blocked at _Where_. Used by KMT_3D movement and so
 #### Return type(s):
 - Returns a factor for how much to slow down the actor every KMT_3D step.
 #### Function:
-Used by KMT_3D to make the actor slow down every step based on how much their current velocity is facing away from the target position, the more it faces away, the closer to 0 the value is. This is used by the stock flying movement to make flyers slow down over time when blasted away from their destination, so they can resume heading to it.
+Used by KMT_3D to make the actor slow down every step based on how much their current velocity is facing away from the target position at a (Roughly) 90 degree diagonal angle, the closer the to a diagonal angle there is, the fuller the extent of the actors' [[FlightDeceleration|KAI_Actor#FlightDeceleration]] is used as a counterforce. In other words, the more it faces away, the stronger it brakes to course correct.
+This is used by the stock flying movement to make flyers slow down over time to correct from flying away from the target (Such as when it moves or the caller is blasted away), so they can resume heading to it.
 
 ### KMT_3D_SpeedLimit()
 #### Parameters:
 - SpeedLimit: The rough max speed the actors' velocity vector can reach in length.
 - ExtraVel: The velocity we want to add on top of the actors' existing velocity.
 #### Function:
-This function is what KMT_3D actually uses to make the actor fly from point to point. Besides just slapping _ExtraVel_ on top of _Vel_. It also handles limiting the overall velocity of the actor by slowing it down. Ensuring the actor won't fly around too fast, such as accelerating to insane speeds over time so that it can reach whatever destination. [[FlightAcceleration|KAI_actor#FlightAcceleration]] controls how fast it will reach the speed limit.
+This function is what KMT_3D actually uses to make the actor fly from point to point. Instead of just slapping _ExtraVel_ on top of _Vel_, it ensures that the composite velocity is not over the _SpeedLimit_, if it is, the _ExtraVel_ is rounded down by 99% until it does not exceed the speed limit, being reduced to zero if needed. In addition, the function handles overall slowing the actor using [[FlightDeceleration|KAI_Actor#FlightDeceleration]] if it's going too fast.
 
 ## See also
 - [[Smooth AI movement]]

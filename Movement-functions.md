@@ -29,7 +29,7 @@ Returns true if the caller is blocked at _Where_. Used by KMT_3D movement and so
 #### Return type(s):
 - Returns a factor for how much to slow down the actor every KMT_3D step.
 #### Function:
-Used by KMT_3D to make the actor slow down every step based on how much their current velocity is facing away from the target position at a (Roughly) 90 degree diagonal angle, the closer the to a diagonal angle there is, the fuller the extent of the actors' [[FlightDeceleration|KAI_Actor#FlightDeceleration]] is used as a counterforce. In other words, the more it faces away, the stronger it brakes to course correct.
+Used by KMT_3D to make the actor slow down every step based on how much their current velocity is facing away from the target position at a (Roughly) 90 degree diagonal angle, the closer the to a diagonal angle there is, the fuller the extent of the actors' [[FlightDeceleration|KAI_Actor#FlightDeceleration]] is used as a counterforce. In other words, the more it faces away, the stronger it brakes to course correct. The function also has a [[FlightWrongDirFactor|KAI_Actor#FlightWrongDirFactor]] multiplier for controlling the strength of this use of braking specifically. And can also be set to 0 to turn the function off.
 This is used by the stock flying movement to make flyers slow down over time to correct from flying away from the target (Such as when it moves or the caller is blasted away), so they can resume heading to it.
 
 ### KMT_3D_SpeedLimit()

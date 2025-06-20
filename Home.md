@@ -49,8 +49,10 @@ Visualize what [[KAI_CheckCorners3D|AI-functions#KAI_CheckCorners3D]] is doing b
 Visualizes the traces fired by [[KAI_AvoidObstacles3D|AI-functions#KAI_AvoidObstacles3D]]. Where the plasma ball is the averaged position to go to, green traces are unobstructed ones, and red ones were blocked by something to influence the average. The CVAR is how long the visualization lasts in ticks.
 
 # CCMDs
-#### KAI_GetTargetGroup
-Prints information about all the groups the actor in front of the player is in, if any, easy way to check for group info on particular actors.
+#### KAI_GetTargetGroups
+Prints information about all the groups the actor in front of the player is in, if any, easy way to check for group info from particular actors.
+#### KAI_GetTargetHazards
+Prints information about all the hazards the actor in front of the player is in range of, if any.
 
 # Guides
 * [[Loading the library/Using it in your projects]]

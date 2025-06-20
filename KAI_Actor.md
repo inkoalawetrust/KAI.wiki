@@ -51,7 +51,7 @@ Used by [[flying NPCs|KAI_MoveTowards()#KMT_3D]], the flyers' velocity is increm
 #### FlightDeceleration
 Used by [[KMT_3D|KAI_MoveTowards()#KMT_3D]] to decelerate the actor per step when it's generally moving too fast, or when it's not moving towards the desired position. Default is 1.25.
 #### FlightWrongDirFactor
-Also used by [[KMT_3D|KAI_MoveTowards()#KMT_3D]], this property functions as a multiplier specifically for how much the actor should brake when going the wrong way, independent of other logic that uses _FlightDeceleration_. Therefore it can be used if you want a flyer to brake even harder when going the wrong way than they otherwise would.
+Also used by [[KMT_3D|KAI_MoveTowards()#KMT_3D]], this property functions as a multiplier specifically for how much the actor should brake when going the wrong way, independent of other logic that uses _FlightDeceleration_. Therefore it can be used if you want a flyer to brake even harder when going the wrong way than they otherwise would. Or set to 0 if you effectively want to turn [[that logic|Movement-functions#KMT_3D_DecelWrongVector]] off without writing custom flight logic. Default is 1 (Use the full _FlightDeceleration_).
 
 ### Deflection properties
 These properties are used to set parameters for how deflectable KAI projectiles should deflect off of the actor.

@@ -40,7 +40,7 @@ A pointer to the actor that was the leader of this group before the current one.
 **Type:** Integer
 The flags that determine the behavior of this group, this can only be read using GetNPCGroupFlags() and changed with ChangeNPCGroupFlags(). Possible flags are:
 * NPCGRP_EVERYONEDIED: Turned on when all members are dead, useful for quickly check if that is the case.
-* NPCGRP_NOMEMBERALERT: KAI NPCs in the group will not be individually alert of any events affecting the group.
+* NPCGRP_NOMEMBEREVENT: KAI NPCs in the group will not be individually alerted of any events affecting the group.
 * NPCGRP_NOICONS: The group will not render and update icons over the members' heads. The icon visual thinkers will still spawn, but simply become dormant until this flag is disabled.
 
 #### MemberIcon, DeadMemberIcon, LeaderIcon, DeadLeaderIcon, PlayerIcon, DeadPlayerIcon

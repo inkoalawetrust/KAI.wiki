@@ -47,7 +47,11 @@ Determines how fast the actors' aim shifts between inaccurate positions. Default
 #### ActorFollowDist
 Doesn't necessarily do anything on its' own. But can be used to set a distance threshold which if lower (Or higher) changes the behavior of the NPC when following an actor in some way, like making them start going away from who they're following to avoid overcrowding.
 #### FlightAcceleration
-Used by [[flying NPCs|KAI_MoveTowards()#KMT_3D]], controls how fast they accelerate up to their speed property in [[KMT_3D_SpeedLimit|Movement-functions#KMT_3D_SpeedLimit]]. Default is 1.
+Used by [[flying NPCs|KAI_MoveTowards()#KMT_3D]], the flyers' velocity is incremented by this amount for every KAI_MoveTowards() call until the speed limit (The actors' built-in speed property) is reached. Default is 1.25.
+#### FlightDeceleration
+Used by [[KMT_3D|KAI_MoveTowards()#KMT_3D]] to decelerate the actor per step when it's generally moving too fast, or when it's not moving towards the desired position. Default is 1.25.
+#### FlightWrongDirFactor
+Also used by [[KMT_3D|KAI_MoveTowards()#KMT_3D]], this property functions as a multiplier specifically for how much the actor should brake when going the wrong way, independent of other logic that uses _FlightDeceleration_. Therefore it can be used if you want a flyer to brake even harder when going the wrong way than they otherwise would.
 
 ### Deflection properties
 These properties are used to set parameters for how deflectable KAI projectiles should deflect off of the actor.

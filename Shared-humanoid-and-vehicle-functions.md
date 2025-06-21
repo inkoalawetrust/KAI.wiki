@@ -32,7 +32,7 @@ This full auto zombieman fires 10 hitscans at his enemies, but will not shoot if
 		If (DetermineHitChance (Target, False, dumbspread:2, 10, range:MaxTargetRange) >= 5)
 		{
 			If (!NoStateJump)
-				SetStateLabel (SeeState);
+				SetStateLabel (MissileState);
 			
 			Return True;
 		}

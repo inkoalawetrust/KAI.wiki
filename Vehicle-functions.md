@@ -92,6 +92,7 @@ Checks if the player the vehicle is following is within _MaxDist_, if they are t
    - RVHF_NOTARGETCHANGE: Don't actually change the callers' target to the hull of the turret they are targeting, only return if the retarget SHOULD occur.
    - RVHF_NOTRANSFERDAMAGECHECK: Don't retarget if the turret has [[+TRANSFERDAMAGE|KAI_BaseTurret#transferdamage]], and the hull its' attached to is bigger than the turret itself.
    - RVHF_NOWEAKHULLCHECK: Don't retarget if the vehicle the turret is attached to is weaker than the turret itself.
+   - RVHF_STRONGERHULL: Retarget the hull if it has more health than the turret. Essentially targeting the strongest part of the vehicle.
 #### Return type(s):
 - Returns true if the callers' target is a vehicle turret, and targeting the vehicle the turret is attached to would be more advantageous instead.
 #### Function:

@@ -61,7 +61,7 @@ Used by the [[StayStillAndShoot|https://github.com/inkoalawetrust/KAI/wiki/KAI_B
 #### RetreatState
 **Type:** State
 
-The vehicles' _Retreat_ state label, used by [[KAI_LandVehicleChase()]]. This works like the _SeeState_ of actors, so simply give your vehicle a state called called Retreat.
+The vehicles' _Retreat_ state label, used by [[KAI_LandVehicleChase()]]. This works like the _SeeState_ of actors, so simply give your vehicle a state called Retreat.
 #### Headlights
 **Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
 

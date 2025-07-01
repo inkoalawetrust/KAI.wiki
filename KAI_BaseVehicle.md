@@ -46,7 +46,7 @@ These are the variables shared by all vehicles and turrets.
 ### Constants
 - DEFAULT_HEARDISTANCE = 4096: The default hear distance the vehicles' and turrets' [[KAI_Look()|AI functions#kai_look]] calls use.
 - DEFAULT_SEEDISTANCE = 8192: The default sight distance the vehicles' and turrets' [[KAI_Look()|AI functions#kai_look]] calls use.
-#### NearestEnemy
+#### StrongestHazard
 **Type:** [[Hazard|HazardInfo]] pointer
 
 A pointer to the strongest hazard in range of the vehicle, if any. Used in [[KAI_LandVehicleChase()]] to make vehicles avoid hazards.

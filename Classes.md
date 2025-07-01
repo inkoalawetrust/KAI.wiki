@@ -62,10 +62,8 @@ flowchart LR
     click Humanoid "https://github.com/inkoalawetrust/KAI/wiki/KAI_Humanoid" "The base class for smarter NPCs"
     NPCBase --> VehicleBase[KAI_BaseVehicle]
     click VehicleBase "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle" "The base class for NPC vehicles"
-    VehicleBase --> VehicleProp[KAI_BaseProp]
     VehicleBase --> VehicleTurretBase[KAI_BaseTurret]
     click VehicleTurretBase "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret" "The base class for turrets attached to NPC vehicles"
-    VehicleTurretBase --> VehicleTurretProp[KAI_BaseTurretProp]
     end
 
     subgraph Structs/Data classes

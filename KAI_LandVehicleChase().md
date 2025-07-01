@@ -1,4 +1,4 @@
-## KAI_LandVehicleChase ([StateLabel WaitState = _Null_, Int Flags = _0_, Int ChaseFlags = _0_, Double TurnRadius = _10_, Double FollowDist = _384_, KAIMoveParams Params = _Null_])
+## KAI_LandVehicleChase ([StateLabel WaitState = _Null_, Int Flags = _0_, Int ChaseFlags = _0_, Double TurnRadius = _10_, Double FollowDist = _384_, KAIMoveParams Params = _Null_, Int MinHazard = _HazardInfo.HAZARD_HARMLESS_])
 
 #### Parameters
 - WaitState: The state the vehicle should wait in if it stopped at a delayed patrol point. Default is Null, which means that it calls [[SetIdle()|https://zdoom.org/wiki/SetIdle]].
@@ -13,10 +13,12 @@
 - TurnRadius: How many degrees can the vehicle turn with each call to the function. Default is 10.
 - FollowDist: How close can a friendly vehicle get to its' friendplayer before it stops following them, to prevent dogpiling ? Default is 384 map units.
 - Params: A reference to the _[[KAIMoveParams]]_ struct to pass to the function, for fine tuning [[KAI_MoveTowards()]].
+- MinHazard: The minimum threat level a hazard has to be at to be considered for avoidance. Default is HAZARD_HARMLESS which means never run from hazards.
 
 #### Function:
 This is the chase function used by [[vehicles|KAI_BaseVehicle]]. It has the following unique features, in addition to most normal A_Chase behavior.
 - Can drive away if its' target is [[+FRIGHTENING|https://zdoom.org/wiki/Actor_flags#FRIGHTENING]] or it's [[+FRIGHTENED|https://zdoom.org/wiki/Actor_flags]], like A_Chase() does. But will also drive away if its' target is above its' [[threat level threshold|KAI_Actor#threatlevelthreshold]], keeping 4 times its' [[RetreatRange|KAI_BaseVehicle#retreatrange]] than with normal enemies. None of this occurs if the vehicle has [[+NOFEAR|https://zdoom.org/wiki/Actor_flags#NOFEAR]], or if it's patrolling and has [[bChaseGoal|https://zdoom.org/wiki/Actor_flags#CHASEGOAL]].
+- Has a _MinHazard_ property that can make it move away from any hazards it's in range of that are at or over this threshold. Picking the [[strongest one|KAI_BaseVehicle#StrongestHazard]] to run from.
 - Cam maintain _FollowDist_ from the player it is allied to, if friendly.
 - Stays away from all nearby enemies, allowing the vehicle to have an easier time attacking, and to also not charge head on to enemies like vanilla monsters. The distance it maintains is determined by [[RetreatRange|KAI_BaseVehicle#retreatrange]].
 - If the vehicle has a [[turret|KAI_BaseTurret]], and the turrets' current target is [[too high for the turret to shoot at it|KAI_BaseTurret#elevationstate]]. Then the vehicle will begin to drive away from the turrets' target, to allow the turret to gun it down.

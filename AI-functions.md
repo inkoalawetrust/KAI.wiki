@@ -103,6 +103,7 @@ This function can be visualized with the KAI_Debug3DCornerCheck CVAR, showing ea
 - Full3D: If set to true, it will instead call IsPosReachable3D() and return the value of that. Passing all relevant parameters.
 #### Return type(s):
 - Returns true if the caller can move up to _TargetPos_.
+- Returns a Vector3 to where the check was blocked. If the position from A to B is fully reachable, it returns NaN instead.
 #### Function:
 Checks if the caller can move from their current position towards _TargetPos_ without hitting any obstacles along the way. The _Spacing_ parameter can be used to patch up holes in the path check, such as corners being considered possible to cross.
 #### Bugs:
@@ -113,6 +114,7 @@ The function will sometimes return true for positions that are behind drops too 
 - No3DFloor: By default, the function doesn't really return 3D floors as obstructing the path. This flag makes it return false if any of the steps from A to B end up within a solid (Blocking) 3D floor.
 #### Return type(s):
 - Returns true if the caller can move towards _TargetPos_.
+- Returns a Vector3 to where the check was blocked. If the position from A to B is fully reachable, it returns NaN instead.
 #### Function:
 Functions the same as IsPosReachable(), but in 3D space. Used by flying actors. And it's also seemingly more functional than its' 2D counterpart.
 ### CheckSpaceSize()

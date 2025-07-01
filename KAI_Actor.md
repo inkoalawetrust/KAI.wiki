@@ -14,10 +14,8 @@ A --> D[KAI_BaseVehicle]
 click D "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle" "The base class for NPC vehicles"
 A --> G[KAI_EmplacementNPC]
 click G "https://github.com/inkoalawetrust/KAI/wiki/KAI_EmplacementNPC" "The base class for NPC emplacements"
-D --> F[KAI_BaseProp]
 D --> E[KAI_BaseTurret]
 click E "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseTurret" "The base class for turrets attached to NPC vehicles"
-E --> H[KAI_BaseTurretProp]
 ```
 ## Description
 _KAI_Actor_ is the base NPC class of the KAI library. It's the class from which all other NPC types inherit from. And only holds behavior that would be applicable for all kinds of NPCs.

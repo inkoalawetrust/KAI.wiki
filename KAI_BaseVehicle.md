@@ -78,10 +78,6 @@ Returns if the headlights should currently be on, this updates every tick based 
 **Type:** [[KAI_BaseTurret]] pointer
 
 A pointer to the vehicles' turret, if any.
-#### TurretOffsets
-**Type:** Vector3
-
-The relative offsets to pass on top of the turrets' own attachment offsets. Turrets stick to the top of the vehicle's hitbox, so this is a useful property to perform micro-adjustments to the attachment height to fix small sprite clipping issues. Should be set before [[SpawnVehicleTurret()|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#spawnvehicleturret]] is called. This will be made into a property once GZDoom 4.11 releases.
 #### LightsOnAlready
 **Type:** Boolean
 
@@ -134,6 +130,9 @@ How much Crush type damage the vehicle does to the actors it pushes away with ea
 
 #### SurfaceImpactThreshold
 The negative Z velocity threshold over which [[OnGroundImpact()|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#OnGroundImpact]] will be called when the vehicle hits the ground or any actors. Useful for making the impact logic not just run for any and all drops.
+
+#### TurretOffsets
+The relative offsets to pass on top of the turrets' own attachment offsets. Turrets stick to the top of the vehicle's hitbox, so this is a useful property to perform micro-adjustments to the attachment height to fix small sprite clipping issues. Should be set before [[SpawnVehicleTurret()|KAI_BaseVehicle#SpawnVehicleTurret]] is called.
 
 ## Virtual functions
 These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and any of its' descendants.

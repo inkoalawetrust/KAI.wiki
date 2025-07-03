@@ -2,11 +2,11 @@
 
 These are the ZScript functions shared by all vehicles and turrets.
 
-### SpawnVehicleTurret()
+### SpawnTurret()
 #### Parameters:
 - TurretClass: The class of the turret to spawn, must be based on [[KAI_BaseTurret]]
 #### Return type(s):
-- None, for a pointer to the spawned turret, just check the _[[Turret|KAI_BaseVehicle#turret]]_ pointer.
+- None, for a pointer to the spawned turret, just check the _[[Turret|KAI_BaseVehicle#Turret]]_ pointer.
 #### Function:
 This function handles the basic tasks for spawning a vehicle turret, like setting its' allegiance, passing the vehicles [[spawn flags|https://zdoom.org/wiki/HandleSpawnFlags]] to the turret, etc. Useful if you have custom turret spawning logic in [[SpawnVehicleTurret()|KAI_BaseVehicle#spawnvehicleturret]], such as a vehicle that can have different turrets through [[a user variable|https://zdoom.org/wiki/Using_user_variables_in_ZScript]].
 ### SpawnVehicleHeadlight()

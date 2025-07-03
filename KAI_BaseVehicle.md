@@ -141,7 +141,7 @@ These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and an
 #### Return type(s):
 - None
 #### Function:
-Handles spawning a turret for the vehicle based on the value of [[VehicleTurret|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#vehicleturret]]. And stores it in the vehicles' [[turret|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#turret]] pointer.
+Handles spawning a turret for the vehicle based on the value of [[VehicleTurret|KAI_BaseVehicle#VehicleTurret]]. And stores it in the vehicles' [[turret|KAI_BaseVehicle#Turret]] pointer. By default this just checks if the vehicle has a _VehicleTurret_ class, and spawns that with [[SpawnTurret()|Vehicle functions#SpawnTurret]].
 
 ### SpawnHeadlights()
 #### Return type(s):

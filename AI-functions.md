@@ -153,6 +153,12 @@ Finds the nearest enemy NPC in _Range_ of the caller that is alive, can be targe
 Returns which part of the _Other_ actor the calling NPC can shoot at. Using [[the A_Face() flags|https://zdoom.org/wiki/A_Face]]. By default, it returns FAF_MIDDLE, but if the middle of the _Other_ actor is covered, it will return FAF_TOP, and if that is blocked too, it will return FAF_BOTTOM. If the whole actor is blocked, it falls back to FAF_MIDDLE. Used by [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] and [[KAI_TurretCheckLOF|Turret-functions#kai_turretchecklof]].
 #### Example:
 This is how [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = GetFAFAimPos(Target);
+### GetFAFPosOffset()
+#### Parameters:
+- Other: The actor to get the relative aim position to.
+- AimPos: The FAF_ position we want to get the actual relative coordinates of.
+#### Function:
+Returns a relative height to _Other_ based on the _AimPos_ passed. For example if FAF_Middle is passed, the result of `Other.Height/2` is returned. Can be used in conjunction with [[TurretAimPos|KAI_BaseTurret#TurretAimPos]] to get an actual position relative to whatever the turret is aiming, for it to fire at.
 ### KAI_ShareTarget()
 #### Parameters:
 - Sharee: The actor passing their target to the caller.

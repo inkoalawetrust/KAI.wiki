@@ -10,6 +10,7 @@ Returns if the turret is too high up or low down over its' pitch limits.
 - Other: The actor to check the pitch to.
 - ZOfs: The Z offset to use on the calling turret, normally this should be the spawn height of its' attack.
 - TargZOfs: The Z offset to use on the _Other_ actor, such as to check the pitch to the top of their hitbox.
+- Padding: Additional padding to both the Min and MaxPitch of the turret. Useful if you want something that goes over the turrets' normal pitch limit.
 #### Return type(s):
 - Returns an elevation state based on if _Other_ is to high or under the turrets' elevation limits.
 #### Function:

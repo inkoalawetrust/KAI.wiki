@@ -47,6 +47,8 @@ Visualize what [[KAI_AvoidObstacles()|AI-functions#KAI_AvoidObstacles]] is doing
 Visualize what [[KAI_CheckCorners3D|AI-functions#KAI_CheckCorners3D]] is doing by spawning temporary markers for each position checked for visibility against _Targ_. This CVAR sets how long the markers last in tics, where 0 turns it off entirely.
 #### KAI_Debug3DObstacleCheck
 Visualizes the traces fired by [[KAI_AvoidObstacles3D|AI-functions#KAI_AvoidObstacles3D]]. Where the plasma ball is the averaged position to go to, green traces are unobstructed ones, and red ones were blocked by something to influence the average. The CVAR is how long the visualization lasts in ticks.
+#### KAI_DebugCoverCheck
+Prints information and visual traces about [[KAI_HasCoverHere()|Shared-humanoid-and-vehicle-functions#KAI_HasCoverHere]] and [[KAI_FindNearbyCover|Shared-humanoid-and-vehicle-functions#KAI_FindNearbyCover]]. Red traces are the hip level, and white traces are the eye level.
 
 # CCMDs
 #### KAI_GetTargetGroups

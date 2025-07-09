@@ -40,3 +40,28 @@ This full auto zombieman fires 10 hitscans at his enemies, but will not shoot if
 		Return False;
 	}
 ```
+### KAI_HasCoverHere()
+> [!IMPORTANT]
+> This function (And KAI_FindNearbyCover()) ONLY handle finding potential cover from something. It's up to you to make your NPC actually do something with this information, like going behind said cover.
+#### Parameters:
+- Other: The actor to check if we can take cover from.
+- InCoverAlready: Is the function being called while already in cover? If yes, it will fire longer traces than normal, to prevent the function from returning that there's no cover too easily.
+- MinDist: If _Other_ is within this distance to the caller, the function automatically returns false. Default is 72, setting this to 0 turns it off.
+- TraceDist: The distance of the traces to fire, X is the normal trace distance, Y is the distance to use if _InCoverAlready_ is true. Default is (48,128).
+- Heights: The heights relative to the caller to fire the traces from, X is the eye level, and Y the hip level. Default is (50, 18).
+- ActorCover: If the cover check finds an inanimate prop in the way. It must meet these conditions to count as cover. X is the minimum radius, Y is the minimum height, and Z is the minimum health. Default is (32, 40, 30). Setting all 3 to -1 turns off taking cover behind objects entirely.
+- From: Only return that this is valid cover if _From_ has a line of sight to _Other_. Default is Null, which means no sight check is done.
+#### Return type(s):
+- Returns true if the actor can take cover here.
+- Returns a non-NaN vector3 of the actual cover position if the check passes.
+#### Function:
+Checks if the caller can take cover from _Other_ at its' current position. This works by firing two traces at _Other_, one for the "eyes" of the caller and another for their "hip", if the eye check is unobstructed but the hip check is, then that the actor is covered at this location. This can be used to check if actors are in a position where they can hide from enemies while still being able to attack themselves.
+### KAI_FindNearbyCover()
+#### Parameters:
+- SideDist: How far away to the left and right to check for cover.
+- Spacing: How spaced apart within each _SideDist_ the checks are. i.e if the spacing is set to 8 and distance to 192, a check is done every 24 map units on each side.
+- Other, InCoverAlready, TraceDist, Heights, ActorCover, From: All the arguments to pass to KAI_HasCoverHere().
+#### Return type(s):
+- Returns the closest position to the left or right that is covered from _Other_. If none is found it returns a NaN vector.
+#### Function:
+This function is basically a wrapper for KAI_HasCoverHere(), that checks to the left and right of the caller for cover, if cover to both the left and right is found, it will pick the closest of the two. And it also still checks for cover directly in front of the caller, which if it finds will not run the side checks. This is useful for if you want to locate cover not just in front of the caller, but also to their sides.

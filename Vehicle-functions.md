@@ -87,18 +87,7 @@ Handles the vehicles' [[SearchTime|KAI_BaseVehicle#searchtime]] property. Used b
 #### Function:
 Checks if the player the vehicle is following is within _MaxDist_, if they are then the function turns [[+DONTFOLLOWPLAYERS|https://zdoom.org/wiki/Actor_flags#DONTFOLLOWPLAYERS]] on, otherwise it turns it off. This is used by [[KAI_LandVehicleChase()]] to try and prevent friendly vehicles from dogpiling the player and blocking their way.
 ### RetargetVehicleHull()
-#### Parameters:
-- Flags: The flags to use for the retarget. These are mostly flags for not running specific retarget conditions.
-   - RVHF_NOTARGETCHANGE: Don't actually change the callers' target to the hull of the turret they are targeting, only return if the retarget SHOULD occur.
-   - RVHF_NOTRANSFERDAMAGECHECK: Don't retarget if the turret has [[+TRANSFERDAMAGE|KAI_BaseTurret#transferdamage]], and the hull its' attached to is bigger than the turret itself.
-   - RVHF_NOWEAKHULLCHECK: Don't retarget if the vehicle the turret is attached to is weaker than the turret itself.
-   - RVHF_STRONGERHULL: Retarget the hull if it has more health than the turret. Essentially targeting the strongest part of the vehicle.
-#### Return type(s):
-- Returns true if the callers' target is a vehicle turret, and targeting the vehicle the turret is attached to would be more advantageous instead.
-#### Function:
-Checks if the callers' target is a vehicle turret, and changes it if it would be more advantageous to target the vehicle itself, this function checks for several conditions to determine if it would be better/easier to target the vehicle rather than its' turret:
-- If the turret has [[+TRANSFERDAMAGE|KAI_BaseTurret#transferdamage]], and is overall smaller than the vehicle it's on. Then it would make more sense to target the bigger hull, since both actors share the same health pool.
-- If the turret does not have +TRANSFERDAMAGE, but the vehicle it's attached to is weaker than 80% of the turrets' current health. Meaning that it should be easier and quicker to destroy the vehicle itself than its' turret, which it can probably function without anyway.
+[[See here|AI functions#RetargetVehicleHull]]
 ### KAI_CrushCorpses()
 #### Parameters:
 - RadiusMultiplier: The amount to multiply the crushing radius of the vehicle by. Default is 1.0, which only crushes corpses the vehicle is touching.

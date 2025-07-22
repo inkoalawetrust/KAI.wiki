@@ -73,6 +73,10 @@ Below is a list of all the built in-order enumerations (AKA the available orders
 * ORDER_STAY = 2: The NPC is just sitting in place when idling (Or even when fighting or something). Does nothing on its' own, so you can assign custom behavior to your NPCs when this order is set.
 * ORDER_WANDER = 3: The NPC is just wandering around, most likely when idle. Does nothing on its' own, so it's up to you to assign behavior when this order is on. Perhaps by calling [[KAI_Wander()]] in the NPC's Idle: or See: state if CurrentOrder == ORDER_FOLLOW.
 * ALLORDERS: A special enumeration whose value is whatever the maximum amount of orders in the _NPCOrders_ enum is. Used to loop the orders around if SetNPCOrder() is called with _Increment_.
+#### SpriteFrameIndices
+**Type:** Enum
+
+This is a useful enum for translating [[sprite frame numbers|https://zdoom.org/wiki/Structs:State#Fields]] like the _frame_ variable in all actors into frames, for example instead of doing `frame = 12;` and trying to remember what frame letter that corresponds to, you can just do `frame = FRAME_M;` instead, which is used for reading an actors' sprite frame or dynamically altering it. The enum has FRAME_# for all english letters in alphabetic order, and the special _[ / ]_ are FRAME_BRACKETOPEN, FRAME_SLASH, and FRAME_BRACKETCLOSE.
 #### AttackStates
 **Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
 

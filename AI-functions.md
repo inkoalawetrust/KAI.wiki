@@ -151,6 +151,33 @@ This code stores all the return values of the function, and checks if the radius
 Checks if the callers' target is a vehicle turret, and changes it if it would be more advantageous to target the vehicle itself, this function checks for several conditions to determine if it would be better/easier to target the vehicle rather than its' turret:
 - If the turret has [[+TRANSFERDAMAGE|KAI_BaseTurret#transferdamage]], and is overall smaller than the vehicle it's on. Then it would make more sense to target the bigger hull, since both actors share the same health pool.
 - If the turret does not have +TRANSFERDAMAGE, but the vehicle it's attached to is weaker than 80% of the turrets' current health. Meaning that it should be easier and quicker to destroy the vehicle itself than its' turret, which it can probably function without anyway.
+### KAI_NPCRefire()
+#### Parameters:
+- Chance, AbortState: These parameters work the same as in [[A_MonsterRefire()|https://zdoom.org/wiki/A_MonsterRefire]].
+- DontFaceTarget: Do not call [[A_FaceTarget()|https://zdoom.org/wiki/A_FaceTarget]] when the function runs, which is what _A_MonsterRefire()_ does. Default is false.
+- RetargetCheckChance: The chance of the function also calling [[RetargetVehicleHull()|AI functions#retargetvehiclehull]], works the same as the refire chance itself. Default is -1, which means the function never runs.
+- RetargetCheckFlags: The flags to pass to RetargetVehicleHull() if it decides to run.
+- AimPos: If _DontFaceTarget_ is false. This determines what FAF_ position to use for looking at the target.
+#### Return type(s):
+- Returns the _AbortState_ if _Chance_ is met, returns Null otherwise. If this is called from a vehicle turret, it also updates its' [[TurretAimPos|KAI_BaseTurret#TurretAimPos]]
+### KAI_CheckLOF()
+#### Parameters:
+- Other: The actor to check. This is used for secondary checks like the _SplashRadius_ below, by default the check is aimed at wherever the turret is aiming, not at where _Other_ is. Default is null as it is optional unless _TLOF_FaceOther_ is on.
+- PropHealthThreshold: If an obstacle in the actors' way is a prop that can be destroyed, and has this much health or less, then don't consider it an obstacle. Useful to make actors still fire at obstacles that they can blow through in a timely manner, to prevent cheesing by actions like an enemy hiding behind a small destructible table. Default is 400.
+- SplashRadius: If the LOF check misses _Other_, but the target would still be caught within this radius, then still return the LOF as valid.  Useful for NPCs with explosive attacks, since it can make them still shoot if they'd do splash damage to the _Other_. Default is 0, which means this check doesn't run.
+- CheckOffsets: How much to offset the starting position of the check relative to the callers' origin, this is a Vector3 parameter. Default is (0,0,32).
+- Flags:
+   - TLOF_FaceOther: Instead of firing the check at wherever the actor is facing, firing it at a direction facing _Other_. This makes the check behave more like [[A_CheckLOF()|https://zdoom.org/wiki/A_CheckLOF]].
+   - TLOF_DoStayAround: If the caller is an NPC turret. The function won't turn on [[+DONTSTAYAROUND|KAI_BaseTurret#dontstayaround]] if the LOF is bad. This is done by default so if the vehicle the turret is on is [[sitting around|KAI_BaseVehicle#staystillandshoot]] to let its' turret shoot. Then it will get moving again if the turret cannot actually fire at its' target.
+   - TLOF_FriendlyFire: The attack the check is running for can hurt monsters friendly to the shooter, meaning that it should stop if an ally is in the LOF.
+   - TLOF_OnlyAhead: Only return a good LOF if the NPC is successfully leading their shot ahead of the target. Useful for LOF checks for infrequent attacks, such as firing a rocket.
+- ProjCls: The name of the projectile we're looking to fire. [[Passing this will look for the specified projectile and allow the tracer to do more advanced checks|LOFProjInfo]]. Such as checking penetration for KAI rippers (If the ripper will rip through obstacles in the way based on the RipLevel and RipDepth, and stopping the trace at +BOSS actors if the projectile has the stock +NOBOSSRIP flag by default). And also accounts for +HITOWNER so that the shooter won't hit themselves.
+- AimPos: The FAF_ position to vertically aim the trace at, useful for partially obstructed actors.
+#### Return type(s):
+- Returns true if the LOF is valid, false otherwise.
+#### Function:
+The primary function used to do line of fire checks for actors, it works for most normal projectile attacks, and can also check if KAI [[+RIPONCE|KAI_BaseProjectile#riponce]] rippers can hit a target, such as if the ripper can go through another actor the target is behind. The check also includes special handling for if the _Other_ actor is behind weak cover, and if the check misses but _Other_ would still be caught in the blast. However, the _SplashRadius_ check automatically fails if _Other_ is [[immune to blast damage|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]]. For NPC turrets, it also calls [[GetFAFAimPos()|AI-functions#getfafaimpos]] before firing the trace, to be able to aim at partially covered enemies by updating [[TurretAimPos|KAI_BaseTurret#turretaimpos]], which it uses in lieu of the _AimPos_ parameter.
+This function is basically a wrapper for creating a [[KAI_LOFProjectileCheck]] tracer.
 ### FindNearestEnemy()
 #### Parameters:
 - Range: The range to look for enemies within, if it's 0 or less, no search is performed. Default is 256 map units.
@@ -163,9 +190,9 @@ Finds the nearest enemy NPC in _Range_ of the caller that is alive, can be targe
 - Other: The actor to get the proper aim position to.
 - Offsets: The Vector3 offsets relative to the caller to fire the line of sight checks from. Default is (0,0,0).
 #### Function:
-Returns which part of the _Other_ actor the calling NPC can shoot at. Using [[the A_Face() flags|https://zdoom.org/wiki/A_Face]]. By default, it returns FAF_MIDDLE, but if the middle of the _Other_ actor is covered, it will return FAF_TOP, and if that is blocked too, it will return FAF_BOTTOM. If the whole actor is blocked, it falls back to FAF_MIDDLE. Used by [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] and [[KAI_TurretCheckLOF|Turret-functions#kai_turretchecklof]].
+Returns which part of the _Other_ actor the calling NPC can shoot at. Using [[the A_Face() flags|https://zdoom.org/wiki/A_Face]]. By default, it returns FAF_MIDDLE, but if the middle of the _Other_ actor is covered, it will return FAF_TOP, and if that is blocked too, it will return FAF_BOTTOM. If the whole actor is blocked, it falls back to FAF_MIDDLE. Used by [[KAI_NPCRefire()|AI functions#KAI_NPCRefire]] and [[KAI_CheckLOF|AI functions#kai_checklof]].
 #### Example:
-This is how [[KAI_TurretRefire()|Turret-functions#kai_turretrefire]] uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = GetFAFAimPos(Target);
+This is how [[KAI_NPCRefire()|AI functions#KAI_NPCRefire]] uses the function after every attack to update what part of the target the turret should aim at: `TurretAimPos = GetFAFAimPos(Target);
 ### GetFAFPosOffset()
 #### Parameters:
 - Other: The actor to get the relative aim position to.

@@ -37,7 +37,7 @@ Does the projectile have [[+RIPONCE|KAI_BaseProjectile#riponce]] ?
 Checks if the class has a _Projectile_ class reference. And if does, gets the above flags and properties from it and stores them in the variables.
 
 ## Usage
-This is how [[KAI_TurretCheckLOF()|Turret-functions#kai_turretchecklof]] passes the class and its' info to [[KAI_LOFProjectileCheck]] for it to use:
+This is how [[KAI_CheckLOF()|AI functions#KAI_CheckLOF]] passes the class and its' info to [[KAI_LOFProjectileCheck]] for it to use:
 ```csharp
 		Check.ProjInfo = New ('LOFProjInfo'); //Assign data class.
 		Check.ProjInfo.Projectile = ProjCls; //Pass projectile class to class.

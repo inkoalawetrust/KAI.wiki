@@ -105,13 +105,7 @@ Performs the combat traverse code that is ran every tick when the turret is in a
 #### Function:
 Checks if the _Other_ actor is within the specified cone relative to the caller. This function has a super broken falloff formula that tried to make the cone retain the same relative size the further _Other_ is from the caller. This function should not really be used for anything, or at least the falloff shouldn't at all, so always set it to 0 if you are going to use this function. 
 ### KAI_TurretRefire()
-#### Parameters:
-- Chance, AbortState: These parameters work the same as in [[A_MonsterRefire()|https://zdoom.org/wiki/A_MonsterRefire]].
-- DontFaceTarget: Do not call [[A_FaceTarget()|https://zdoom.org/wiki/A_FaceTarget]] when the function runs, which is what _A_MonsterRefire()_ does. Default is false.
-- RetargetCheckChance: The chance of the function also calling [[RetargetVehicleHull()|Vehicle functions#retargetvehiclehull]], works the same as the refire chance itself. Default is -1, which means the function never runs.
-- RetargetCheckFlags: The flags to pass to RetargetVehicleHull() if it decides to run.
-#### Return type(s):
-- Returns the _AbortState_ if _Chance_ is met, returns Null otherwise.
+[[See here|AI functions#KAI_NPCRefire]]. This wrapper automatically passes the turrets' _TurretAimPos_ into the _AimPos_ parameter. Therefore it DOESN'T have that parameter.
 #### Function:
 This is essentially an extended version of A_MonsterRefire for turrets, with optional support for RetargetVehicleHull() to make turrets able to decide to fire at an enemy turrets' vehicle if more advantageous.
 ### PickDifferentTarget()
@@ -125,48 +119,7 @@ This is essentially an extended version of A_MonsterRefire for turrets, with opt
 #### Function:
 Forcibly finds a new target for the caller to chase that is not the _Avoid_ actor, by searching in a range around _Origin_ for one. The target must be a targetable, visible enemy that is in range. This function is useful if you want two actors to not share the same target, such as if you want the turret to always have a different target from their vehicle if their targets' are the same.
 ### KAI_TurretCheckLOF()
-#### Parameters:
-- Other: The actor to check. This is actually for secondary checks like the _SplashRadius_ below, by default the check is aimed at wherever the turret is aiming, not at where _Other_ is. Default is null as it is optional unless _TLOF_FaceOther_ is on.
-- PropHealthThreshold: If an obstacle on the turrets' way is a prop that can be destroyed, and has this much health or less, then don't consider it an obstacle. Useful to make turrets still fire at obstacles that they can blow through in a timely manner, to prevent cheesing by actions like an enemy hiding behind a small destructible table. Default is 400.
-- SplashRadius: If the LOF check misses _Other_, but the target would still be caught within this radius, then still return the LOF as valid.  Useful for turrets with explosive attacks, since it can make them still shoot if they'd do splash damage to the _Other_. Default is 0, which means this check doesn't run.
-- CheckOffsets: How much to offset the starting position of the check relative to the callers' origin, this is a Vector3 parameter. Default is (0,0,32).
-- Flags:
-   - TLOF_FaceOther: Instead of firing the check at wherever the turret is facing, firing it at a direction facing _Other_. This makes the check behave more like [[A_CheckLOF()|https://zdoom.org/wiki/A_CheckLOF]].
-   - TLOF_DoStayAround: The function won't turn on [[+DONTSTAYAROUND|KAI_BaseTurret#dontstayaround]] if the LOF is bad. This is done by default so if the vehicle the turret is on is [[sitting around|KAI_BaseVehicle#staystillandshoot]] to let its' turret shoot. Then it will get moving again if the turret cannot actually fire at its' target.
-   - TLOF_FriendlyFire: The attack the check is running for can hurt monsters friendly to the shooter, meaning that it should stop if an ally is in the LOF.
-   - TLOF_OnlyAhead: Only return a good LOF if the turret is successfully leading its' shot ahead of the target. Useful for LOF checks for infrequent attacks, such as a cannon shot.
-#### Return type(s):
-- Returns true if the LOF is valid, false otherwise.
-#### Function:
-The primary function used to do line of fire checks for turrets, it works for most normal projectile attacks, except for special projectiles like [[rippers|https://zdoom.org/wiki/Actor_flags#RIPPER]] as it does not account for any penetration. The check also includes special handling for if the _Other_ actor is behind weak cover, and if the check misses but _Other_ would still be caught in the blast. However, the _SplashRadius_ check automatically fails if _Other_ is [[immune to blast damage|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]]. It also calls [[GetFAFAimPos()|AI-functions#getfafaimpos]] before firing the trace, to be able to aim at partially covered enemies.
-This function is basically a wrapper for creating a [[KAI_LOFProjectileCheck]] tracer.
-### GetTurretAimOffset()
-#### Function:
-Gets the height offset to use relative to the target for LOF and LOS checks based on the value of [[TurretAimPos|KAI_BaseTurret#turretaimpos]].
-#### Example:
-This is how KAI_TurretCheckLOF() uses the function to determine the height to check the turrets' target at:
-```php
-		TurretAimPos = GetFAFAimPos (Target);
-		
-		//If not aiming ahead of the target
-		If (Flags & TLOF_OnlyAhead && !AimingAheadOfTarget())
-			Return False;
-		
-		Vector3 Direction;
-		If (!(Flags & TLOF_FaceOther))
-			Direction = (AngleToVector(Angle, Cos(Pitch)), -Sin(Pitch));
-		Else
-		{
-			If (Other)
-			{
-				Double PitchTo = PitchTo (Other,Height/2,GetTurretAimPosOffset());
-				Direction = (AngleToVector(AngleTo(Other), Cos(PitchTo)), -Sin(PitchTo));
-			}
-			Else
-				Return False; //Actor stopped existing, so no need to fire.
-		}
-
-```
+[[See here.|AI functions#KAI_CheckLOF]] This wrapper function however does NOT have KAI_CheckLOF()'s _AimPos_ parameter, and instead uses the turrets' _TurretAimPos_. Which it also automatically updates before running the check.
 ### KAI_FindInLOF()
 #### Parameters:
 - Flags:

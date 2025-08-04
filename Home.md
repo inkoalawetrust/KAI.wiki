@@ -1,6 +1,3 @@
-> [!IMPORTANT]
-> Hey [Stefano](https://github.com/StefanoP85), I figure you probably read this wiki whenever you have time to work on your mods, and I can't seem to find any way to get in touch with you because you are kind of a ghost outside your YouTube channel and GitHub. So could you maybe [join my Discord server](https://discord.gg/SxU9Cem3ef) or [DM me on Twitter](https://twitter.com/inkoalawetrust) or something?
-
 > [!CAUTION]
 > The library is still WIP !
 

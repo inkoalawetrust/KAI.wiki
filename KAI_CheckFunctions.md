@@ -51,6 +51,11 @@ Returns true if _Other_ is within the specified state sequence, false otherwise.
 - Other: The actor to check.
 #### Function:
 Returns true if the _Other_ actor can be targeted. If they have NOTARGET, but the _Caller_ is already targeting them, it will still return true unless they have [[+NEVERTARGET|https://zdoom.org/wiki/Actor_flags#NEVERTARGET]].
+### CanTakeFallDamage()
+#### Parameters:
+- Other: The actor to check.
+#### Function:
+Returns true if _Other_ is personally (And based on the map and gameplay settings) capable of taking fall damage, and not on a sector set to negate it.
 ### IsFast()
 Returns true if _Other_ is [[fast|https://zdoom.org/wiki/Fast_monsters]], false otherwise.
 ### IsNecromancer()

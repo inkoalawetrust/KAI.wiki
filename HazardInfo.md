@@ -49,14 +49,16 @@ Pass a hazard to an individual valid actor (Either a KAI_Actor or an actor with 
 Returns true if the _Hazard_ is successfully passed.
 #### EmitHazard()
 ##### Parameters:
-- Source: The actor that is the origin of the hazard zone.
+- Source: The actor that is the origin of the hazard zone. And also the actor marked as the hazards' _Origin_.
 - Range: The range of the hazard zone (Both the range in which the _HazardInfo_ is given to eligible actor, and the value of its' _Range_ variable.)
 - Type: The type of the hazard.
 - HazLevel: How big the danger is.
 - Flags: The hazards' attributes.
 - Tags: The hazards' custom tags, this is an array of strings to pass as its' _CustomTags_.
+- Pos: The position that is the origin of the hazard. Set as the hazards' _Position_.
+- UsePos: Instead of using the _Source_ as the origin of the hazard zone, use the _Pos_ parameter itself. This is especially useful for attack type hazards, where the _Position_ is just where the attack goes and the _Source_/_Origin_ its' shooter, allowing the function to emit from where the attack will hit instead.
 ##### Function:
-Creates a _HazardInfo_ with the specified parameters. And emits it to every KAI NPC around _Source_ using a blockmap iterator.
+Creates a _HazardInfo_ with the specified parameters. And emits it to every KAI NPC around _Source_ using a blockmap iterator, or if _UsePos_ is enabled, around the _Pos_.
 #### AreHazardsIdentical()
 ##### Parameters:
 - Haz1, Haz2: The 2 _HazardInfo_ classes to compare.

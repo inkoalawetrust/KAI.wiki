@@ -37,18 +37,20 @@ An array that stores a pointer to every KAI_Voice definition parsed by the [[lib
 ### AddToProjectileList ()
 #### Parameters:
 - What: What actor to add to the _ProjectileList_ array ?
+- Force: Forcibly add _What_ into the array, even if it's not a damaging projectile. Use at your own peril.
 #### Function:
 Used to add projectiles to the projectile list. The actor in question must be a [[+MISSILE|https://zdoom.org/wiki/Actor_flags#MISSILE]] and do more than 0 damage. There shouldn't really be any reason to use this function, since it's already automatically handled every time an actor spawns.
 ### RemoveFromProjectileList ()
 #### Parameters:
 - What: What actor to remove from the _ProjectileList_ array ?
+- Force: Forcibly remove _What_ from the array, even if it's not a projectile. Use at your own peril, but generally this'll be used if you force-added a non-projectile in there.
 #### Function:
 Removes the specified actor from the projectile list if it was present there.
 ### RemoveFromVehicleList ()
 #### Parameters:
 - Who: What vehicle to remove from the _AllVehicles_ array ?
 #### Function:
-Removes a vehicle from the _AllVehicles_ array. Must be a descendant of [[KAI_BaseVehicle]]. Again, no reason to use this directly.
+Removes a vehicle from the _AllVehicles_ array. Must be a descendant of [[KAI_BaseVehicle]]. Again, little reason to use this directly most of the time.
 ### AddNPCGroup()
 #### Parameters:
 - Group: The [[KAI_NPCGroup]] instance to add.

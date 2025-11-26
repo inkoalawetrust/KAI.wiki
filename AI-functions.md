@@ -281,7 +281,7 @@ Returns the distance to _Hazard_, either the hazards' _Origin_, or if it's an at
 ### GetHazardOriginPos()
 #### Parameters:
 - Hazard: [[The hazard to check.|HazardInfo]]
-- AttackerIsOrigin: If it's a HAZARD_ATTACK type hazard, considering the origin to be the hazards' _Origin_ pointer (The shooter), instead of its' _Position_ vector (Where the attack will land)/
+- AttackerIsOrigin: If it's a HAZARD_ATTACK type hazard, considere the origin to be the hazards' _Origin_ pointer (The shooter), instead of its' _Position_ vector (Where the attack will land).
 #### Return type:
 - Returns the origin of _Hazard_. Returns an empty/NaN vector if _Hazard_ is null.
 #### Function:

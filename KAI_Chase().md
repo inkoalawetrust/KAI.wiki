@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This function is fairly basic and formulaic on its' own. Ideally for more complicated NPCs you should be [[creating your own chase loops instead|Custom-chase-functions]], which using this function and [[KAI_LandVehicleChase()]] can be useful for.
+
 ## KAI_Chase ([StateLabel Melee = _Null_, StateLabel Missile = _Null_, StateLabel Wait = _Null_, Int Flags = _0_, Int FlagsEx= _0_, Double RetreatRange = _0_, Double StrafeDist = _64*10_, String Voice = _""_, KAIMoveParams Extra = _Null_])
 
 #### Parameters

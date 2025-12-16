@@ -6,7 +6,7 @@ Welcome to the KAI wiki, the wikis' purpose is to document the KAI (Koala AI) Li
 Aside from code reference. The wiki also contains a few guides on tasks like setting up the library, and using it to make custom NPCs with it. (TBD)
 
 
-_**NOTE: It is assumed that you have at least a basic understanding of ZScript and/or GZDoom. If you do not, then it is suggested that you read [Agent Ash's ZScript guide](https://jekyllgrim.github.io/ZScript_Basics/) first, before trying to use the KAI or any other ZScript library.**_
+_**NOTE: It is assumed that you have at least a decent understanding of ZScript and/or UZDoom. If you do not, then it is suggested that you read [Agent Ash's ZScript guide](https://jekyllgrim.github.io/ZScript_Basics/) first, before trying to use the KAI or any other ZScript library.**_
 
 ## Using the library in your projects
 For info on how to use the library in your own mods/maps, [[read this page|Mod-interoperability]].

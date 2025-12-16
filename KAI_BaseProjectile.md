@@ -57,6 +57,8 @@ How much should the alpha scale from each next piece. Positive amounts increase 
 How spaced apart should the trail pieces be, in map units.
 #### RipDepth
 How many rips the ripper projectile can perform before stopping.
+#### Iterations
+KAI projectiles build on FastProjectiles, which means that after every tick, the projectiles' movement is broken down into sub-steps to better handle collision at high speeds. This property controls how many substeps are usesd, lower values can potentially help performance, especially if the projectile isn't travelling that fast (How many substeps a projectile will need for its' speed is up to you to decide). Default is 8 substeps.
 
 BUG: This flag might cause issues with tightly spaced actors, like ripping a lot more actors or doing additional damage. I've tried a few solutions but they either didn't work or made things worse.
 

@@ -1,6 +1,11 @@
 > [!CAUTION]
 > The library is still WIP !
 
+> [!IMPORTANT]
+> As a rule of thumb and unless otherwise stated, the library is basically a bag of individual code pieces and features that don't do much on their own, it's up to you (Using the ZScript/coding knowledge you already have) to make use for them how you want. Some examples:
+> - The [[Order system]] basically does nothing on its' own, you decide how and when you want your monster to act based on its' current order, how it reacts when receiving them.
+> - While there's some basic built-in chase functions you are somewhat expected, and it'd be ideal if, you write your own custom chase loops, or if you want you could also still just use A_Chase() or some custom function that makes use of nothing from KAI.
+
 Welcome to the KAI wiki, the wikis' purpose is to document the KAI (Koala AI) Library and its' usage, serving as a code reference for classes, methods, and variables. It may not be a full substitute for having to look at the libraries' codebase, but it should at least reduce the need to do so.
 
 Aside from code reference. The wiki also contains a few guides on tasks like setting up the library, and using it to make custom NPCs with it. (TBD)

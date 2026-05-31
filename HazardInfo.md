@@ -1,6 +1,6 @@
 ## Description
 
-This is the data container which contains the information for a singular hazard. [[KAI NPCs can store any arbitrary number of these|KAI_Actor#hazards]] when given to them. This data does nothing on its' own, it's up to the NPCs themselves to decide what to do with this information, like if they should run away from the biggest threat on the list.
+This is the data container which contains the information for a singular hazard. [[KAI NPCs can store any arbitrary number of these|KAI_Actor#hazards]] when given to them, as can [[KAI_DataTokens for non KAI actors|KAI_DataToken#hazards]]. This data does nothing on its' own, it's up to the NPCs themselves to decide what to do with this information, like if they should run away from the biggest threat on the list.
 
 ## Variables
 #### Position

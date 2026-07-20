@@ -57,6 +57,8 @@ Prints information and visual traces about [[KAI_HasCoverHere()|Shared-humanoid-
 Prints information about all the groups the actor in front of the player is in, if any, easy way to check for group info from particular actors.
 #### KAI_GetTargetHazards
 Prints information about all the hazards the actor in front of the player is in range of, if any.
+#### KAI_GetThreatLevel
+Prints the threat level of the actor in front of the player using the stock AssessThreatLevel() virtual.
 
 # Guides
 * [[Loading the library/Using it in your projects]]

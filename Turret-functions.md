@@ -114,10 +114,11 @@ This is essentially an extended version of A_MonsterRefire for turrets, with opt
 - Origin: The actor to find a different target around, normally this will just be the _Avoid_ actor too.
 - CheckRange: The range to try and find a different target within.
 - MinAlternateTargetRange: How far the potential new target must be from _Avoid_ to be a valid candidate. Default is -1, which means no such distance restriction is applied.
+- NoCustomHostileCheck: Do not check for [[IsActorHostile()|Virtual-functions#IsActorHostile]] on potential targets. Saves up performance.
 #### Return type(s):
 - A pointer to the alternate actor for the caller to target instead. Returns Null if nothing is found.
 #### Function:
-Forcibly finds a new target for the caller to chase that is not the _Avoid_ actor, by searching in a range around _Origin_ for one. The target must be a targetable, visible enemy that is in range. This function is useful if you want two actors to not share the same target, such as if you want the turret to always have a different target from their vehicle if their targets' are the same.
+Forcibly finds a new target for the caller to chase that is not the _Avoid_ actor, by searching in a range around _Origin_ for one. This function is useful if you want two actors to not share the same target, such as if you want the turret to always have a different target from their vehicle if their targets' are the same.
 ### KAI_TurretCheckLOF()
 [[See here.|AI functions#KAI_CheckLOF]] This wrapper function however does NOT have KAI_CheckLOF()'s _AimPos_ parameter, and instead uses the turrets' _TurretAimPos_. Which it also automatically updates before running the check.
 ### KAI_FindInLOF()

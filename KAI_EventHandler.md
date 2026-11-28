@@ -21,6 +21,8 @@ Stores pointers to every KAI vehicle in the map, vehicles are only removed from 
 
 #### NPCGroups
 **Type:** [[Associative map|https://zdoom.org/wiki/Associative_maps]] with <Int,[[KAI_NPCGroup]]> pairs.
+> [!NOTE]
+> The Key 0 is treated as a reserved value that means "no group key" internally. So it should never have a Value pair.
 
 An associative map that stores references to all [[NPC groups]] in the level. The event handler also runs a "janitor" operation once every few seconds, to remove any groups still in the map, but that have no members in them.
 
@@ -57,7 +59,7 @@ Removes a vehicle from the _AllVehicles_ array. Must be a descendant of [[KAI_Ba
 #### Function:
 Handles adding NPC group classes into the _NPCGroups_ map, primarily assigning them a random integer ID to be put in.
 > [!CAUTION]
-> THIS FUNCTION SHOULD NOT HAVE TO BE CALLED MANUALLY, AS IT SHOULD BE HANDLED BY CREATEGROUP() ALREADY. IT WILL NOT CHECK WHETHER THE SAME GROUP IS IN THE MAP ALREADY !
+> THIS FUNCTION SHOULD NOT HAVE TO BE CALLED MANUALLY, AS IT SHOULD BE HANDLED BY CREATEGROUP() ALREADY.
 ### FindNPCGroupByID()
 #### Parameters:
 - The ID to search for in _NPCGroups_

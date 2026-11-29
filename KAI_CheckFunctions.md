@@ -124,3 +124,24 @@ Returns the first 3D floor that the function finds that the specified position (
 - Whom: The specific actor we're checking if the sector is harmful to, used by the hurtfloor checks. Default is null.
 #### Function:
 Returns if the specified sector is harmful. Either generically (A crusher currently coming down to crush) or specifically harmful to an actor, such as a sector that's harmful to monsters.
+### IsRoughDamageType()
+> [!IMPORTANT]
+> For an exhaustive list of each damage type every list includes, check the function source code in OtherCode.zsc, since the type lists can be subject to change.
+#### Parameters:
+- Dmg: The damage type that needs checking.
+- RoughType: What list of damage types to compare against, the following lists are available:
+  - DAM_EXPLOSIONS: Explosion damage types.
+  - DAM_HOT: "Hot" damage sources, like fire and napalm.
+  - DAM_MELEES: Melee damage sources, like punches and crashes and knifes.
+  - DAM_ENERGY: "Energy" attacks, like electricity, lasers and plasma.
+  - DAM_BALLISTIC: Ballistic weapons like railguns, generic bullets and shrapnel.
+  - DAM_SCIFI: General futuristic weapons like rail/coilguns, particles beams and BFGs.
+  - DAM_MEDIEVALMELEE: Pre-gunpowder melee weapons like spears, swords, and some of their assorted damage methods.
+  - DAM_MEDIEVALRANGE: Pre-gunpowder weapons like bows and slings.
+  - DAM_MAGIC: Magic-specific damage, like morph, life draining, or a literal "Magic" damage type.
+  - DAM_COLD: "Cold" damage like freezing and frostbite.
+  - DAM_TOXIC: Poisonous damage like, well, poison, acid, radiation, etc.
+  - DAM_ENVIRONMENT: Environmental damage like the "exit" damage type, falling, quakes, wind, etc.
+  - DAM_SPECIAL: Special damage types like InstantDeath and Massacre (i.e that one is used by the kill all/baddies commands) damage.
+#### Function:
+Returns true if _Dmg_ matches the damage type in the list it was checked against. So for example, if "ExplosiveImpact" is in the DAM_EXPLOSIONS list, it will return true.

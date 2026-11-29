@@ -1,7 +1,7 @@
 ## AssessThreatLevel (Actor _Other_[, Bool _CheckPlayers_ = True, Bool _ForceAssess_ = False])
 #### Parameters:
 - Other: The actor whose threat level must be assessed.
-- CheckPlayers: Should players be returned as THREAT_UNSTOPPABLE if they have buddha or god mode. Or be automatically returned as THREAT_DANGEROUS otherwise ? Default is true.
+- CheckPlayers: Should player-specific cheats and ReadyWeapon flags be checked? Default is true.
 - ForceAssess: Makes the function ignore any threat level property or token value the actor has, and only heuristically assess their threat level.
 - CheckDead: Assess the other actors' threat level even if they're already dead (Which normally means they'd be THREAT_NONE).
 
@@ -33,8 +33,11 @@ For a more detailed breakdown, check the definition of the AssessThreatLevel() v
 That being said, if the actor has a preset threat level specified, through the property or the KAI_DataToken variable. Then the function will simply spit out that threat level. Allowing you to define specific threat levels for NPCs.
 
 ### Checking players
-In addition to assessing the threat level of NPCs. The function is also assesses the threat level of players. If _Other_ is a player with any of the god or buddha mode cheats enabled, they will be returned as _THREAT_UNSTOPPABLE_ like invulnerable NPCs are. But if not cheating, players will still be automatically returned as _THREAT_DANGEROUS_, since they are not mere NPCs, the only exception is if the players' username is _inkoalawetrust_, yes, I'm serious, you can check the source code.
-None of these player checks will run if the _CheckPlayers_ parameter is set to false.
+The function also assesses the threat level of players (if _CheckPlayers_ isn't set to false). If _Other_ is a player with any of the god or buddha mode cheats enabled, they will be returned as _THREAT_UNSTOPPABLE_ like invulnerable NPCs are*. When not invulnerable, players will still be flagged as _THREAT_SUPERDANGER_ if they have a weapon flagged as bBFG (like the BFG itself), or _THREAT_VERYDANGEROUS_ if holding a bExplosive weapon. 
+
+Even when not holding a ReadyWeapon with either flags, players will still be automatically returned as _THREAT_DANGEROUS_, since they are not mere NPCs, the only exception is if the players' username is _inkoalawetrust_, yes, I'm serious, you can check the source code (an idiot with a rocket launcher is still dangerous though).
+
+*Players are still treated as unstoppable if they took PowerInvulnerable, since that just turns on the generic bInvulnerable actor flag.
 
 ### Dynamic threat levels
 Since the ThreatLevel property on KAI actors is simply an integer, you can change it dynamically to alter how dangerous other KAI NPCs perceive your actor as being. For example, you can make an Archvile with a normal threat level of _THREAT_DANGEROUS_, but also give it a secondary AOE resurrect attack, and while it is in its' AOE state, it will have its' threat level changed to _THREAT_VERYDANGEROUS_ until the end of that state sequence.

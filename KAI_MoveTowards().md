@@ -9,6 +9,7 @@
    - KMT_ZIGZAG: Causes the NPC to zig-zag when moving around, in a manner similar to [[KAI_MoveTowards()]] and A_Chase. Instead of moving towards the _TargetPos_ in a straight line.
    - KMT_NOLINEUSE: The NPC will not use any monster push and use lines it collides with. This can be used to allow monsters to run their own line use code.
    - KMT_3D: Make the actor take a flying movement step. This is the flag you pass if you want the actor to fly around instead of walking along the ground.
+   - KMT_DROPOFFMOBJ: At the moment of taking a step, +DROPOFF will be turned on if the NPC is standing on top of an actor, that is itself sitting on the ground, preventing the NPC from just getting stuck and spinning around on top of the actor.
 - PitchLimit: Same as _AngleLimit_, but for the actors' pitch. Used by KMT_3D to define a vertical turn speed.
 #### Return type(s):
 - None

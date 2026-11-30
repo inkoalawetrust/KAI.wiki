@@ -12,6 +12,8 @@ Makes the NPC pick random positions around _RunRad_ for them to head to, wanderi
 Actors reach the position they are supposed to go to once they are within [[MeleeRange|https://zdoom.org/wiki/Actor_properties#MeleeRange]] of it, similar to ZDoom patrol points.
 
 Like A_Wander() it also handles making friendly monsters follow players instead of wandering, unless +DONTFOLLOWPLAYERS is on.
+
+Additional code can be ran before KAI_Wander() using the [[OnWander()|Virtual-functions#OnWander]] virtual.
 #### Example
 This stupid Pinky just pointlessly wanders around.
 ```php

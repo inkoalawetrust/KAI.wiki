@@ -117,13 +117,22 @@ A pointer to the actual 3D floor. If the _Model_ is not actually the model of AN
 #### Function:
 Returns the first 3D floor that the function finds that the specified position (And optionally height) are within.
 ### IsHarmfulSector()
-> [!NOTE]
-> Due to ZScript confusing "Floor" the sector thinker with floor() the math builtin. This function CAN'T check for crushing floors, only crushing ceilings.
+> [!TIP]
+> Without _Whom_, the function just checks if the specified sector is a crusher, since it has no other context to work with. Like if it's checking for monster hurtfloors.
 #### Parameters:
 - Sec: The sector to check.
-- Whom: The specific actor we're checking if the sector is harmful to, used by the hurtfloor checks. Default is null.
+- Whom: The specific actor we're checking if the sector is harmful to. Default is null.
+- Check3D: Should the function check for 3D floors? Default is true.
 #### Function:
-Returns if the specified sector is harmful. Either generically (A crusher currently coming down to crush) or specifically harmful to an actor, such as a sector that's harmful to monsters.
+Returns if and how the specified sector is harmful, either generically, or to a specified player or monster. The function has the following named enum returns (and hence generic sector hazards it detects):
+- IHS_SAFE: No danger. This equals 0, so you can just use the function like a boolean return if you don't care about what way the sector is dangerous.
+- IHS_HURTFLOOR: The sector is standard sector hurtfloor.
+- IHS_HURTFLOORAIR: The sector is a hurtfloor with SECMF_HARMINAIR, meaning it hurts to be within the sector, period.
+- IHS_CEILCRUSH: The sector contains a ceiling crusher.
+- IHS_FLOORCRUSH: The sector contains a floor crusher.
+- IHS_IN3DFLOOR: _Whom_ is within a harmful 3D floor, be it a swimmable 3D hurtfloor or a non-solid 3D volume.
+- IHS_MONSTERSLAYER: The sector is set to instantly kill NPCs. Obviously this is only relevant if _Whom_ is an NPC. 
+- IHS_ON3DFLOOR: _Whom_ is sitting on top of a 3D floor hurtfloor, like a 3D platform whose control sector is set to hurt players and/or NPCs.
 ### IsRoughDamageType()
 > [!IMPORTANT]
 > For an exhaustive list of each damage type every list includes, check the function source code in OtherCode.zsc, since the type lists can be subject to change.

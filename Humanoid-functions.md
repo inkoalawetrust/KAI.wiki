@@ -52,27 +52,41 @@ Worst case scenario, the crouching sprites are in different animation frames, in
 ```
 ### KAI_HandleClimbing()
 #### Parameters:
-- ClimbToPos: A reference to a vector3 which will be set to the position the function has determined the caller needs to climb up to. Pass Null to this if it's not needed, for some reason.
-- JumpToPos: Ditto, but with the position the caller should jump too if the ledge is 'just' out of reach.
 - ClimbState: The state the NPC should go to so they can climb up, if any, default is `Climb`. Passing Null (No quotes) will not trigger a jump.
 - JumpState: Ditto, but with a state for the actor to jump to (As in, an actual jump sequence, not a state to go to).
 - ClimbMul: If the ledges' height is under the callers' height * ClimbMul, the actor will pass a `ClimbToPos` and go to the `ClimbState`. Default is 1.1.
 - JumpClimbMul: If the ledges' height is above `Height*ClimbMul`, but at or under this multiplier of the NPCs' height, they will use their `JumpToPos` and `JumpState` to reach close to the height first.
 #### Return type(s):
-- Returns true if the NPC should climb. While 'ClimbToPos' and 'JumpToPos' act as returns for the positions to climb and/or jump to.
+- A bool, which is true if the function registered that the actor should jump or climb.
+- The Vector3 position for the actor to climb to. If none, returns NaN.
+- Ditto, but for the jump position.
 #### Function:
 Allows the NPC to climb over ledges below a certain height, including blocking actors, solid dead NPCs (Will not climb over living ones), 3D floors, 3D middle textures, and normal level geometry. In addition, a second height, vector, and state can be specified, that allows the caller to jump and then grab the ledge, for ledges barely out of reach.
 #### Example:
-This is how my [Smart Marine](https://github.com/inkoalawetrust/Smart-Marines/) NPC handles climbing in their [[SM_Chase() function|Custom chase functions]]:
+This is how my [Smart Marine](https://github.com/inkoalawetrust/Smart-Marines/) NPC handls climbing in their [[SM_Chase() function|Custom chase functions]]:
 ```
-				If (!Crouching)
-				{
-					If (KAI_HandleClimbing(ClimbPos,JumpPos,"Climb","Jump.Up",1.1,1.75))
-						MovedAlready = True;
-				}
-```
-'ClimbPos' and 'JumpPos' are the vector3s that keep track of where he should climb and jump to, respectively, and are [passed by reference](https://www.ibm.com/docs/en/i/7.5?topic=calls-pass-by-reference) so that the function can update them.
+					If (!Crouching && !SM_IsRestricted (RESTRICT_CLIMBING))
+					{
+						Bool Climbing;
+						//Wiki note: ClimbPos and JumpPos are member variables of the actor itself in this example.
+						[Climbing,ClimbPos,JumpPos] = KAI_HandleClimbing ("Climb","Jump.Up",1.1,1.75);
+						If (Climbing) MovedAlready = True;
+					}
 
+```
+>[!IMPORTANT]
+>The function sets the state of the actor (if a state to go to is specified) BEFORE the function returns its values. So if you have got a setup where the actor goes to a dedicated _Climb_ state, for example. Then that state needs to have a tick delay before using any of the vectors it may return. Like this example, also from my Smart Marines:
+```
+		Climb:
+			#### # 1; //HACK: WAIT FOR A TICK FOR KAI_HANDLECLIMBING() TO RETURN AND SET CLIMBPOS.
+			MARA F 6 Fast Slow //Stop the marines momentum and turn on no gravity, to allow him to ledge grab when jumping, or if the sector below him begins moving down.
+			{
+				SetOrigin ((ClimbPos.XY,Pos.Z),True); //Wiki note: NOW we can use the value KAI_HandleClimbing() returned.
+				Crouching = False;
+				A_Stop();
+				bNoGravity = True;
+			}
+```
 ### KAI_LineBlocksClimb()
 #### Parameters:
 - Which: The linedef to check.

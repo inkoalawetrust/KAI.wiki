@@ -93,7 +93,8 @@ Checks if the _Blocking_ line would stop the attack the raycast is being used fo
 NOTE: There is a bug where this function does not work well with [[single plane 3D floors|https://zdoom.org/wiki/Structs:F3DFloor#Flags:~:text=lower%20sidedef%20instead.-,FF_THINFLOOR,-%2D%20This%203D%20floor]], this is a problem with GZDoom, and I don't know how to fix it.
 
 #### Parameters:
-- Results: The [[TraceResults|https://zdoom.org/wiki/Classes:LineTracer#Fields]] struct of the line tracer. Needed to check all hit data to see if in the [[current callback|https://zdoom.org/wiki/TraceCallback]], the trace hit any actor and hitscan blocking level geometry.
+- Result: The [[TraceResults|https://zdoom.org/wiki/Classes:LineTracer#Fields]] struct of the line tracer. Needed to check all hit data to see if in the [[current callback|https://zdoom.org/wiki/TraceCallback]], the trace hit any actor and hitscan blocking level geometry.
+- NotProjectile: The check is not needed for a projectile. So it doesn't treat 3D midtexes as passable even if they are set to let projectiles through. Used for example for the collision in [[KVT_Base]].
 #### Return type(s):
 - Returns true if the trace hit level geometry, false otherwise.
 #### Function:

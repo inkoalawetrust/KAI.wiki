@@ -1,0 +1,1 @@
+Hello, I am testing the special footer page. Here's a link to the PZD page for KAI: [![KAI on PlanetZDoom](https://planetzdoom.com/badges/58/views.svg)](https://planetzdoom.com/mods/58/kai)

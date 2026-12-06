@@ -11,7 +11,7 @@ This is an inheritance tree diagram of all (Or most of) the classes that exist i
 %% -.-> connections are between mixins and the classes that use them.
 flowchart LR
     %% Other classes
-    subgraph Other Actors
+    subgraph Other Classes
     PlayerTurret[KAI_EmplacementPlayer]
     click PlayerTurret "https://github.com/inkoalawetrust/KAI/wiki/KAI_EmplacementPlayer" "The base player morph for when a player uses an emplacement"
     Turret[KAI_Emplacement]
@@ -21,6 +21,8 @@ flowchart LR
     %% Technically it should be [] because it inherits from FastProjectile, but whatever.
     Proj(KAI_BaseProjectile)
     click Proj "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseProjectile" "The base projectile class for the library"
+    VT(KVT_Base)
+    click VT "https://github.com/inkoalawetrust/KAI/wiki/KVT_Base" "Base generic visual thinker class"
     Trail(KAI_Tracer)
     click Trail "https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseProjectile#kai_tracer" "Base visual thinker trail class"
     TrailActor(KAI_TracerActor)
@@ -39,6 +41,7 @@ flowchart LR
     BaseRay --> FindRay
     BaseRay --> LOFCheck
     BaseRay --> HitChanceRay
+    BaseRay --> VTPhysRay
     SeeRay[KAI_BasicSightCheck]
     click SeeRay "https://github.com/inkoalawetrust/KAI/wiki/KAI_BasicSightCheck" "A CheckSight() like tracer for sight checks"
     FindRay[KAI_LOFActorFinder]
@@ -47,6 +50,8 @@ flowchart LR
     click LOFCheck "https://github.com/inkoalawetrust/KAI/wiki/KAI_LOFProjectileCheck" "The basic LOF check tracer for projectiles"
     HitChanceRay[KAI_HitChanceTracer]
     click HitChanceRay "https://github.com/inkoalawetrust/KAI/wiki/KAI_HitChanceTracer" "The tracer fired by DetermineHitChance()'s Smart algorithm"
+    VTPhysRay[KVT_ColliderRay]
+    click VTPhysRay "https://github.com/inkoalawetrust/KAI/wiki/KVT_ColliderRay" "The tracer fired by KVT_Base for simple world and actor physics collisions"
     end
 
     %% The NPC class tree, the star of the show.
@@ -97,6 +102,7 @@ flowchart LR
         CheckFunctions -.-> NPCBase
         CheckFunctions -.-> MixAct
         CheckFunctions -.-> Proj
+        CheckFunctions -.-> VT
         click CheckFunctions "https://github.com/inkoalawetrust/KAI/wiki/KAI_CheckFunctions" "Basic checks that can be used by any play or data scope class"
         end
     end

@@ -26,3 +26,8 @@ The flags that determine the VT's behavior. The following flags are available.
 **Type:** [[KVT_ColliderRay]] pointer
 
 Stores a pointer to a _KVT_ColliderRay_ instance, to save on the additional overhead of creating a new instance every tick.
+
+#### Owner
+**Type:** Actor pointer
+
+Stores a pointer to an actor for the _Ray_ to ignore when tracing. This is useful for situations like an actor spills gibs which you don't want to get stuck inside the actor.

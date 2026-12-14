@@ -91,3 +91,11 @@ Checks if _Vec_ is (0,0,0).
 - The _Vec_ rotated X angles around _Origin_
 #### Function:
 Rotates a vector around a relative origin, as opposed to [[RotateVector()|https://zdoom.org/wiki/RotateVector]], which only rotates vectors relative to the world origin itself, and which this function is a wrapper for.
+### GetNearestCardinalAngle()
+#### Parameters:
+- Angle: The angle to snap.
+- SixteenAngles: If the returned angle should snap in 16 increments, for 16-angled sprites.
+#### Return type(s):
+- A normalized angle that matches the nearest sprite angle.
+#### Function:
+This takes the specified angle (like an actors' angle), and returns the [[sprite angle|https://zdoom.org/wiki/Sprite#Angles]] that angle is the closest to. For example, if the angle is currently 78 degrees, the function will return a 90 degree angle, since that's the closest sprite angle.

@@ -74,10 +74,8 @@ Checks if the specified position relative to the caller is valid (Does not inter
 ### GetNearestCardinalAngle()
 #### Parameters:
 - SixteenAngles: If the returned angle should snap in 16 increments, for 16-angled sprites.
-#### Return type(s):
-- A normalized angle that matches the nearest sprite angle.
 #### Function:
-This function gets the callers' angle, and returns the [[sprite angle|https://zdoom.org/wiki/Sprite#Angles]] that the callers' angle is the closest to. For example, if the callers' angle is currently 78 degrees, the function will return a 90 degree angle, since that's the closest sprite angle.
+Compatibility wrapper for [[the KAI_Math function|KAI_Math#GetNearestCardinalAngle]]. Uses the actors' own angle.
 ### GetAngleTo()
 #### Parameters:
 - Other: The actor to get the angle too.

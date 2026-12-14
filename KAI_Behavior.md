@@ -1,3 +1,15 @@
 Parent class: [[Behavior|https://zdoom.org/wiki/Classes:Behavior]]
 
-The base class that behaviors using KAI inherit from. Currently it is simply stub that includes the [[KAI_CheckFunctions]] mixin, allowing behaviors to use the checks included in that mixin. More features for all behaviors to use might be added in the future, so if you are using KAI, it's probably best to inherit your behaviors from here instead of the native behavior class. This also allows BehaviorIterators to find all KAI behaviors in an actor.
+## Description
+The base class that behaviors using KAI inherit from, it includes the [[KAI_CheckFunctions]] mixin. If you are using KAI, it's best to inherit your behaviors from here instead of the native behavior class, since this also allows BehaviorIterators to find all KAI behaviors in an actor.
+
+## Variables
+#### SpawnTime
+**Type:** Integer
+
+The tick that the behavior was created in. Registered in Initialize(), but keep in mind it is not reset in Reinitialize() unless you make it do so.
+
+## Functions
+### GetAge()
+#### Function:
+Returns how many ticks the behavior has existed for.

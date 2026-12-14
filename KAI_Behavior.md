@@ -1,0 +1,3 @@
+Parent class: [[Behavior|https://zdoom.org/wiki/Classes:Behavior]]
+
+The base class that behaviors using KAI inherit from. Currently it is simply stub that includes the [[KAI_CheckFunctions]] mixin, allowing behaviors to use the checks included in that mixin. More features for all behaviors to use might be added in the future, so if you are using KAI, it's probably best to inherit your behaviors from here instead of the native behavior class. This also allows BehaviorIterators to find all KAI behaviors in an actor.

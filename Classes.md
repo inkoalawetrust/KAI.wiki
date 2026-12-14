@@ -31,6 +31,15 @@ flowchart LR
     Token(KAI_DataToken)
     click Token "https://github.com/inkoalawetrust/KAI/wiki/KAI_DataToken" "Token used for cross-mod compatibility"
     end
+    
+    %% Behaviors
+    subgraph Behaviors
+    Behavior(KAI_Behavior)
+    click Behavior "https://github.com/inkoalawetrust/KAI/wiki/KAI_Behavior" "Base KAI behavior class"
+    Headlights[KAI_HeadlightSystem]
+    click Headlights "https://github.com/inkoalawetrust/KAI/wiki/KAI_HeadlightSystem" "General attachable headlight system, for vehicles or otherwise"
+    Behavior --> Headlights
+    end
 
     %% Raycasters
     subgraph Raycasters

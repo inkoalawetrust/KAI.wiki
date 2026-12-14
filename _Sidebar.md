@@ -22,6 +22,8 @@
   - [[KAI_CheckFunctions]]
   - [[KAI_MixinActor]]
   - [[KVT_Base]]
+  - [[KAI_Behavior]]
+     - [[KAI_HeadlightSystem]]
   - [[KAI_Actor]]
      - [[KAI_Creature]]
         - [[KAI_Humanoid]]

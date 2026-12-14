@@ -10,33 +10,6 @@ These are the ZScript functions shared by all vehicles and turrets.
 - None, for a pointer to the spawned turret, just check the _[[Turret|KAI_BaseVehicle#Turret]]_ pointer.
 #### Function:
 This function handles the basic tasks for spawning a vehicle turret, like setting its' allegiance, passing the vehicles [[spawn flags|https://zdoom.org/wiki/HandleSpawnFlags]] to the turret, etc. Useful if you have custom turret spawning logic in [[SpawnVehicleTurret()|KAI_BaseVehicle#spawnvehicleturret]], such as a vehicle that can have different turrets through [[a user variable|https://zdoom.org/wiki/Using_user_variables_in_ZScript]].
-### SpawnVehicleHeadlight()
-#### Parameters:
-- AttachTo: The actor to attach the lights to, normally a vehicle.
-- Offsets: The Vector3 offsets relative to _AttachTo_'s origin at which the light should spawn.
-- Flags:
-   - VHSF_BACKLIGHT: The spawned headlight is a backlight.
-   - VHSF_SPRITEROT: The headlight takes its targets' [[SpriteRotation|https://zdoom.org/wiki/Actor_properties#SpriteRotation]] into account.
-   - VHSF_CARDINALS: The headlights snaps to the nearest of 8 [[sprite angles|https://zdoom.org/wiki/Sprite#Angles]] relative to the vehicle. To take the limited amount of rotations into account.
-   - VHSF_16ANGLES: Used in conjunction with VHSF_CARDINALS to snap the light to the nearest of 16 angles instead of 8, for 16 angle sprites.
-- LightColor: The color of the headlight, because this uses [[dynamic light actors|https://zdoom.org/wiki/Controlling_dynamic_lights]], this is a Vector3 that stores the R, G, and B colors of the the light, respectively, can be any value between 0 and 255. Is white by default (255, 255, 255).
-- Intensity: How strong the headlight is, default is 256.
-- SpotlightAngles: A Vectpr2 that stores the inner (X) and outer (Y) angles of the headlight.
-#### Return type(s):
-- Returns a [[KAI_Headlight]] pointer to the spawned light. For storing to the [[headlights|KAI_BaseVehicle#headlights]] array.
-#### Function:
-Spawn a vehicle headlight, vehicle headlights are spotlight actors. Normally called in the [[SpawnHeadlights()|KAI_BaseVehicle#spawnheadlights]] virtual to spawn and store the vehicle's headlights when it spawns.
-#### Example
-This is how the function is used by one of the vehicles from the [[Military Vehicles Pack|https://github.com/inkoalawetrust/Military-Vehicles-Pack]].
-```php
-	Override Void SpawnHeadlights ()
-	{
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,28,8),intensity:384));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,-28,8),intensity:384));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
-		Headlights.Push(SpawnVehicleHeadlight(Self,(128,-28,8),VHSF_BACKLIGHT,(255,0,0),32,(40,80)));
-	}
-```
 ### KAI_VehiclePushActors()
 #### Note:
 This function must be called before the actor moves, but after the position to move to has been decided, to push any obstacles out of the way. Refer to how it's used in [[KAI_MoveTowards()]] as an example.
@@ -94,15 +67,6 @@ Checks if the player the vehicle is following is within _MaxDist_, if they are t
 - RadiusMultiplier: The amount to multiply the crushing radius of the vehicle by. Default is 1.0, which only crushes corpses the vehicle is touching.
 #### Function:
 Handles [[crushing|https://zdoom.org/wiki/ZScript_virtual_functions#:~:text=bool-,Grind,-(bool%20items)]] any non-flying corpses the vehicle is touching. Useful for making vehicles that can crush corpses they drive or walk over. Like tanks. Must be called every time the vehicle moves ideally, to crush the corpses after every move. Does nothing if [[bNoCrushing|KAI_BaseVehicle#nocrushing]] is true.
-## Headlight functions
-These functions handle the vehicles' [[headlight system|KAI_BaseVehicle#headlights]].
-### TurnHeadlightsOn()
-Turn the vehicle's headlights on if they aren't already, and increases its [[light level|https://zdoom.org/wiki/Actor_properties#LightLevel]] by 64, along with the light level of any turret attached on it.
-### TurnHeadlightsOff()
-Turns the headlights off and sets the vehicles and turrets' light levels back to 0.
-### RemoveHeadlights()
-Removes all the vehicles' headlights. Called when vehicles die or are erased from existence.
-
 ## See also
 - [[KAI_BaseVehicle]]
 - [[Turret functions]]

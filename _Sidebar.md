@@ -12,6 +12,7 @@
   - [[Target prediction]]
   - [[Custom line of fire checks]]
   - [[Custom chase functions]]
+  - [[Custom behaviors]]
 * [[Classes]]
   - [[KAI_EventHandler]]
   - [[KAI_NPCGroup]]

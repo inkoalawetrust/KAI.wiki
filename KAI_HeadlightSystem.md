@@ -156,7 +156,15 @@ Called when the headlights are turned off by TurnHeadlightsOff(). The _OffSound_
 ## Functions
 ### AddHeadlight()
 #### Parameters:
-- TBD: Parameters!
+- Offsets: The Vector3 offsets of the headlight relative to the owner. Keep in mind that HSF_BACKLIGHT flips these to the back of the actor, so using a negative X coordinate like you would for Y (to have lights to the left and right side of a car for example) is unnecessary.
+- Flags:
+  - HSF_BACKLIGHT: Flip the facing angle and offsets of the light to behind the Owner, instead of in front of them.
+  - HSF_SPRITEROT: The headlight takes into account its owners' SpriteRotation property.
+  - HSF_CARDINALS: The [[headlight snaps its' angle to the nearest 8-direction cardinal angle|KAI_Math#GetNearestCardinalAngle]] instead of freely rotating. This allows the lights' angle to match with the sprites of its' owner. For example a KAI_Humanoid using the headlight system as a flashlight would have the lights' angle snap to where its sprites are facing.
+  - HSF_16ANGLES: Ditto, but with 16 angles instead, for sprites with 16 angles.
+- LightColor: The RGB value of the headlight, passed as a Vector3. Default is white, so (255,255,255).
+- Intensity: How strong the light is. Default is 256.
+- SpotlightAngles: The inner (X) and outer (Y) angle of the headlight. Default is (10,25), the default of the native DynamicLight class.
 #### Return type(s):
 - Returns the created KAI_Headlight instance.
 #### Function:

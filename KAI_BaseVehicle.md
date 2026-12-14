@@ -26,7 +26,9 @@ For more information on turrets, [[click here|KAI_BaseTurret]].
 
 https://user-images.githubusercontent.com/56005600/236366393-81a31df9-5ba4-4c02-bfae-520da907fe63.mp4
 
-NPC vehicles have a configurable system that allows you to give the vehicle headlights, which it will turn on and off when it is inside dark sectors. The size, color, cone etc of the headlight can be customized as well, along with how dark a sector needs to be for the vehicle to turn its' headlights on.
+Vehicles (actually _any actor_) can be assigned a custom [behavior|https://zdoom.org/wiki/Classes:Behavior]] that gives them a headlight system. It can be used to give them headlights that, by default, will turn on and off based on how dark the vehicles' sector light level is, however turning them off when the actor dies is up to you. You can customize the size, behavior, and offsets of the headlights or use your own custom headlights instead, or use your own logic for when the headlights should be toggled.
+
+For more information [[click here|KAI_HeadlightSystem]].
 
 ### Corpse crushing
 ![Corpse crushing](https://user-images.githubusercontent.com/56005600/236369658-b4cd2939-6c05-4ece-8b76-b4ccd7d29467.png)
@@ -66,31 +68,15 @@ Used by the [[StayStillAndShoot|https://github.com/inkoalawetrust/KAI/wiki/KAI_B
 **Type:** State
 
 The vehicles' _Retreat_ state label, used by [[KAI_LandVehicleChase()]]. This works like the _SeeState_ of actors, so simply give your vehicle a state called Retreat.
-#### Headlights
-**Type:** [[Dynamic array|https://zdoom.org/wiki/Dynamic_arrays]]
-
-A dynamic array that stores pointers to each of the vehicle's headlights. Only accepts pointers to [[KAI_Headlight]] actors. Used to keep track of the headlights to turn them on or off or remove them when needed.
-#### HeadlightsOn
-**Type:** Boolean
-
-Returns if the headlights should currently be on, this updates every tick based on if the current sectors' light level is below the [[HeadlightLevel|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#headlightlevel]], so it should not be touched, only read.
 #### Turret
 **Type:** [[KAI_BaseTurret]] pointer
 
 A pointer to the vehicles' turret, if any.
-#### LightsOnAlready
-**Type:** Boolean
-
-Used in the [[headlight control functions|Vehicle functions#headlight-functions]] to prevent the headlights from being turned on and off every tick. Like _HeadlightsOn_ this should not be modified, only read.
-
 ## Flags
 These are the flags shared by all vehicles and turrets.
 
 #### Transport
 Does nothing by default. Just marks the vehicle as being able to transport/spawn NPCs.
-
-#### NoHeadlights
-Disables the headlight system for the vehicle entirely.
 
 #### PassThreatLevelToTurrets
 If the vehicle has a [[threat level|KAI_Actor#threatlevel]], and its' turret doesn't. Then the vehicles' threat level will be passed to the turret.
@@ -103,9 +89,6 @@ These are properties shared by all vehicles and turrets.
 
 #### VehicleTurret
 The class name of the vehicle turret to attach to the vehicle. This can only be an actor based on [[KAI_BaseTurret]].
-
-#### HeadlightLevel
-If the light level of the sector the vehicle is currently in is below this threshold, the vehicle will turn on its' headlights. Default is 104.
 
 #### RetreatRange
 If an enemy is within this range of the vehicle, [[KAI_LandVehicleChase()]] should make it drive away from them. This range is 4 times longer for targets over the vehicle's [[ThreatLevelThreshold|KAI_Actor#threatlevelthreshold]]. If this is 0 or less, the vehicle will not drive away from enemies at all. Default is 768.
@@ -142,12 +125,6 @@ These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and an
 - None
 #### Function:
 Handles spawning a turret for the vehicle based on the value of [[VehicleTurret|KAI_BaseVehicle#VehicleTurret]]. And stores it in the vehicles' [[turret|KAI_BaseVehicle#Turret]] pointer. By default this just checks if the vehicle has a _VehicleTurret_ class, and spawns that with [[SpawnTurret()|Vehicle functions#SpawnTurret]]. This function can be overridden and replaced or added on to change turret spawning behavior, modify the resulting _Turret_ pointer after Super.SpawnVehicleTurret() has been called, etc.
-
-### SpawnHeadlights()
-#### Return type(s):
-- None
-#### Function:
-Override this to spawn headlights for your vehicle with [[SpawnVehicleHeadlight()|Vehicle functions#spawnvehicleheadlight]].
 
 ### StayStillAndShoot()
 #### Parameters:

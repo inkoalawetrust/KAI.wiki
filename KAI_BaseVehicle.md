@@ -60,10 +60,7 @@ A pointer to the enemy that is closest to the vehicle, if any. Used in [[KAI_Lan
 **Type:** Integer
 
 How long the vehicle has been chasing its' target for since it last saw it. Used in conjunction with the [[SearchTime|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#searchtime]] property.
-#### StayStillDelay
-**Type:** Integer
 
-Used by the [[StayStillAndShoot|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#staystillandshoot]]  virtual function to put a cap on how long until the vehicle can decided to stand around and shoot again.
 #### RetreatState
 **Type:** State
 
@@ -126,39 +123,7 @@ These are the virtual functions that can be accessed by _KAI_BaseVehicle_ and an
 #### Function:
 Handles spawning a turret for the vehicle based on the value of [[VehicleTurret|KAI_BaseVehicle#VehicleTurret]]. And stores it in the vehicles' [[turret|KAI_BaseVehicle#Turret]] pointer. By default this just checks if the vehicle has a _VehicleTurret_ class, and spawns that with [[SpawnTurret()|Vehicle functions#SpawnTurret]]. This function can be overridden and replaced or added on to change turret spawning behavior, modify the resulting _Turret_ pointer after Super.SpawnVehicleTurret() has been called, etc.
 
-### StayStillAndShoot()
-#### Parameters:
-- CheckSightFrom: The actor to check their sight to their target.
-#### Return type(s):
-- Returns true if the vehicle should stay still. False otherwise.
-#### Function:
-Checks if the vehicle should stay still to let its' turret shoot. By default this just checks if the vehicle has a turret that can shoot, and then checks if the vehicle is further from [[the enemy closest to it|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#nearestenemy]] than its' [[RetreatRange|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#retreatrange]]. If these conditions are met, it returns true.
 
-If you plan to make a vehicle that actually stays still to shoot, it is suggested that you use the base version of this virtual to just run the basic sight and distance checks, and write your own custom checks around it. The actual status changes, like putting the vehicle in its' [[StickAround|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#stickaround]] state, should also be handled inside the virtual, similar to [[ShouldAttack()|Virtual functions#shouldattack]]
-#### Example
-Here is an abridged example of a StayStillAndShoot() override from one of my (inkoalawetrust) mods. Showing how it's meant to be used by also applying status changes:
-```php
-	Override Bool StayStillAndShoot (Actor CheckSightFrom)
-	{
-		//Other custom code
-		
-		//And at last, run the standard KAI vehicle checks.
-		If (KAI_BaseVehicle.StayStillAndShoot(CheckSightFrom))
-		{
-			A_StopSound (CHAN_MOVING);
-			A_StartSound("Vehicle/ArmyCar/Idle",CHAN_IDLING,CHANF_LOOPING,attenuation:0.8);
-			//For the example, these are the important bits.
-			//ChaseTimer is how long the vehicle will stay in StickAround.
-			//And StayStillDelay is how much time the vehicle much wait before deciding to stop again.
-			ChaseTimer = Random (16,32);
-			StayStillDelay = ChaseTimer+(Random (2,4)*GameTicRate);
-			SetStateLabel ("StickAround");
-			Return True;
-		}
-		
-		Return False;
-	}
-```
 ### OnTurretDeath()
 #### Parameters:
 - DeadTurret: The turret that died, normally this should just be the vehicles' turret.

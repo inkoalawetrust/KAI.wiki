@@ -10,9 +10,6 @@ These are flags shared by all vehicle turrets.
 #### FallOnDeath
 The turret should be detached from its' vehicle when it is destroyed. Useful for making turrets that snap off their vehicle.
 
-#### DontStayAround
-If the turret has this flag, it tells its' vehicles [[StayStillAndShoot|KAI_BaseVehicle#staystillandshoot]] to return false.
-
 #### TransferDamage
 All damage the turret receives should be transferred to the vehicle it is attached to instead. Useful for vehicles where the turret is supposed to be an necessary part of the vehicle, like a tank. NOTE: Turrets with this flag must all have [[+NORADIUSDMG|https://zdoom.org/wiki/Actor_flags#NORADIUSDMG]], otherwise the damage the vehicle will receive will be doubled !!!!!
 

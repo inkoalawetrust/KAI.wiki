@@ -24,7 +24,6 @@ This is the chase function used by [[vehicles|KAI_BaseVehicle]]. It has the foll
 - If the vehicle has a [[turret|KAI_BaseTurret]], and the turrets' current target is [[too high for the turret to shoot at it|KAI_BaseTurret#elevationstate]]. Then the vehicle will begin to drive away from the turrets' target, to allow the turret to gun it down.
 - If targeting an enemy vehicles' turret, [[it will target the actual enemy vehicle instead, if it would be more advantageous to do so|Vehicle functions#retargetvehiclehull]].
 - [[Can decide to stop and let its' turret fire, if it has one|KAI_BaseVehicle#staystillandshoot]].
-- Can only look for its' target for an amount of time defined by the [[SearchTime|KAI_BaseVehicle#searchtime]] property.
 - Supports ZDoom's [[patrol routes|https://zdoom.org/wiki/Monster_path]], friendly vehicles target whoever attacked their player, and Hexen boss strafing (If you want it for some reason).
 
 #### KAIMoveParams:

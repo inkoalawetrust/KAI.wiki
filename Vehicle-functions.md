@@ -48,11 +48,6 @@ Performs crushing (The exact "Crush" damage type used by actual sector crushers)
 Makes the vehicle retreat from _Other_, unlike [[KAI_MoveAway()]], this function picks the furthest _Distance_ away from the other actor, [[instead of a random spot that is the furthest|FindRandomMovePos()]]. Even more unlike KAI_MoveAway(), this function will attempt to make the vehicle avoid hitting any obstacles that are _CheckDistance_ ahead of the vehicle.
 ### KAI_LandVehicleChase()
 [[See here.|KAI_LandVehicleChase()]]
-### HandleChaseTimer()
-#### Return type(s):
-- None
-#### Function:
-Handles the vehicles' [[SearchTime|KAI_BaseVehicle#searchtime]] property. Used by [[KAI_LandVehicleChase()]] and can also be called independently on turrets if you want them to be able to stop chasing their target and switch to a new one.
 ### FollowPlayerControl()
 #### Parameters:
 - MaxDist: The distance to check if the vehicles' friendplayer is within. Default is 384 map units.

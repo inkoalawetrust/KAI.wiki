@@ -26,6 +26,7 @@
   - [[KAI_Behavior]]
      - [[KAI_HeadlightSystem]]
         - [[KAI_Headlight]]
+     - [[KAI_TargetForgetTimer]]
   - [[KAI_Actor]]
      - [[KAI_Creature]]
         - [[KAI_Humanoid]]

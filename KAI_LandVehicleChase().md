@@ -53,7 +53,6 @@ And here is a more straightforward call to the function:
 ### See also
 - [[Custom chase functions]]
 - [[RetreatRange|KAI_BaseVehicle#retreatrange]]
-- [[SearchTime|KAI_BaseVehicle#searchtime]]
 - [[KAIMoveParams]]
 - [[KAI_MoveTowards()]]
 - [[KAI_MoveAway()]]

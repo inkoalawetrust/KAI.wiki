@@ -1,4 +1,4 @@
-# KAI_BaseVehicle
+# # KAI_BaseVehicle
 Parent class: [[KAI_Actor]]
 
 Child classes:
@@ -26,7 +26,7 @@ For more information on turrets, [[click here|KAI_BaseTurret]].
 
 https://user-images.githubusercontent.com/56005600/236366393-81a31df9-5ba4-4c02-bfae-520da907fe63.mp4
 
-Vehicles (actually _any actor_) can be assigned a custom [behavior|https://zdoom.org/wiki/Classes:Behavior]] that gives them a headlight system. It can be used to give them headlights that, by default, will turn on and off based on how dark the vehicles' sector light level is, however turning them off when the actor dies is up to you. You can customize the size, behavior, and offsets of the headlights or use your own custom headlights instead, or use your own logic for when the headlights should be toggled.
+Vehicles (actually _any actor_) can be assigned a custom [[behavior|https://zdoom.org/wiki/Classes:Behavior]] that gives them a headlight system. It can be used to give them headlights that, by default, will turn on and off based on how dark the vehicles' sector light level is, however turning them off when the actor dies is up to you. You can customize the size, behavior, and offsets of the headlights or use your own custom headlights instead, or use your own logic for when the headlights should be toggled.
 
 For more information [[click here|KAI_HeadlightSystem]].
 
@@ -40,8 +40,6 @@ In addition to being able to crush corpses, KAI vehicles also have the ability t
 ### More features
 - Stay away from enemies by default instead of charging headfirst like Doom monsters normally do. And can retreat from targets above [[a certain threshold|KAI_Actor#threatlevelthreshold]].
 - Friendly vehicles keep some amount of distance between themselves and the player when following them. So players aren't dogpiled by multiple vehicles.
-- Can stay in place to let their turrets fire.
-- Can stop chasing their target after not seeing it for a certain amount of time, in case they get stuck trying to head to an unreachable enemy.
 
 ## Variables
 These are the variables shared by all vehicles and turrets.
@@ -56,11 +54,6 @@ A pointer to the strongest hazard in range of the vehicle, if any. Used in [[KAI
 **Type:** Actor pointer
 
 A pointer to the enemy that is closest to the vehicle, if any. Used in [[KAI_LandVehicleChase()]] to make vehicles keep a set distance from all enemies.
-#### ChaseTimer
-**Type:** Integer
-
-How long the vehicle has been chasing its' target for since it last saw it. Used in conjunction with the [[SearchTime|https://github.com/inkoalawetrust/KAI/wiki/KAI_BaseVehicle#searchtime]] property.
-
 #### RetreatState
 **Type:** State
 
@@ -89,9 +82,6 @@ The class name of the vehicle turret to attach to the vehicle. This can only be 
 
 #### RetreatRange
 If an enemy is within this range of the vehicle, [[KAI_LandVehicleChase()]] should make it drive away from them. This range is 4 times longer for targets over the vehicle's [[ThreatLevelThreshold|KAI_Actor#threatlevelthreshold]]. If this is 0 or less, the vehicle will not drive away from enemies at all. Default is 768.
-
-#### SearchTime
-How long does the vehicle keep chasing its' target after losing sight of it, before giving up ? If this is 0 or less, vehicles never stop chasing their target after it goes out of sight, like normal Doom monsters. Keep in mind that this timer updates every time [[KAI_LandVehicleChase()]] is called, not every tick !
 
 #### MaxCorpseRadius, MaxCorpseHeight
 The maximum radius and height, respectively, of a corpse that the vehicle will be able to crush, anything over this will be uncrushable. Remember that corpse crushing has to be handled manually with the [[KAI_CrushCorpses()|Vehicle-functions#kai_crushcorpses]] function.

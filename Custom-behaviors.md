@@ -12,3 +12,6 @@ KAI currently has the following behaviors:
 An actor-agnostic behavior that adds vehicle-like headlights to any actor, these headlights can then move and rotate around relative to the actor, and the behavior can be used to control them. You can create both your own custom KAI_HeadlightSystem and [[KAI_Headlight]] to further customize it.
 
 It is especially useful, as you can probably imagine, for giving [[vehicles|KAI_BaseVehicle]] headlights, but can also be used on any other actor. Such as for giving KAI_Humanoids flashlights, or making an addon that uses KAI to give non-KAI actors working headlights (such as to the enemies from [[Rampancy|https://forum.zdoom.org/viewtopic.php?f=43&t=67193]]).
+
+## [[KAI_TargetForgetTimer]]
+A simple timer which resets when the owner sees or hears their current target, once it reaches zero, [[A_ClearTarget|https://zdoom.org/wiki/A_ClearTarget]] is called and they lose track of it. This one can pretty much be set and configured on any actor from any mod.

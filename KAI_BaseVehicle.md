@@ -1,4 +1,4 @@
-# # KAI_BaseVehicle
+# KAI_BaseVehicle
 Parent class: [[KAI_Actor]]
 
 Child classes:
